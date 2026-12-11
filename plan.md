@@ -49,18 +49,24 @@ Máy giữ task **không đổi**: đổi vòng thì **người** sang ngồi m�
 
 Cách đẩy: mỗi người commit **chỉ file mình làm chủ** rồi `git pull --rebase` trước khi `git push`. Hai mốc tag `lock-d25` và `submit-d25` **chỉ P1 đặt**, mỗi tag một lần.
 
-## 4. Lịch theo giờ
+## 4. Lịch theo giờ (cập nhật 11/12: hạn nộp 12:00 ngày 12/12)
 
-| Giờ | Chặng | P1 (Lead) | P2 | P3 | P4 | P5 |
+Coach lùi hạn nộp sang **12:00 ngày 12/12**. Kế hoạch `audit_plan.md` đã push đúng hạn 15:00; các mốc còn lại dời như dưới. Ai trễ mốc thì báo P1 ngay để dồn việc.
+
+| Mốc | Chặng | P1 (Lead) | P2 | P3 | P4 | P5 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 14:00–14:10 | Nhận lô | Mở gói đủ 6 lô (máy chung), tạo task lo1, lo2, chốt `TEAM.md` | Tạo task lo3 | Tạo task lo4 | Tạo task lo5 | Tạo task lo6, bật đồng hồ |
-| 14:10–14:40 | T1 đo mốc | Cùng P5 đo 1 frame Day 24 (`prelabel.py cost`), viết `prelabel_report.md` | Đọc `batch_checks.py`, phác `batch_rule_*` | Chép mẫu `audit_log.csv`, `fix_log.csv`, `tickets/` | Đọc `qc_sample.py`, chuẩn bị chia QC | Đo T1 cùng P1 |
-| 14:40–15:00 | T2 kế hoạch | `check_setup.py --counts`, chốt `audit_plan.md`, **push trước 15:00** | Góp ngưỡng | Góp chia ngân sách | Góp luật dừng | Nhắc 14:55 |
-| 15:00–15:50 | T3 script | Xem `batch_report.json`, rà ngưỡng so với kế hoạch | **Viết luật**, xuất `batch_report.json`, `flags.csv`, `script_note.md` | Hỗ trợ đọc evidence | Hỗ trợ đối chiếu Bảng 4.3 | Nhắc 15:45 |
-| 15:50–16:45 | T4 ba vòng | Theo bảng vòng; cuối chặng gom `_fixed.json`, chạy báo cáo sau sửa | Theo bảng vòng | **Gộp nhật ký**, chạy `audit_report.py` | Theo bảng vòng | Báo đổi vòng ~16:08, ~16:26 |
-| 16:45–17:10 | T5 báo cáo lỗi | Nguyên nhân gốc từng lô | Số liệu theo class × khoảng cách | **`model_defect_report.md` + ≥ 3 phiếu** | Bắt đầu rút mẫu QC | Khung slide |
-| 17:10–17:25 | T6 QC + khóa | `diagnosis.json`, `labkit --checkpoint lock`, **tag `lock-d25` lúc 17:25** | QC box lô đang giữ | QC box lô đang giữ | **Rút mẫu, tổng hợp `qc.csv`, `decision.md`** | QC box lô đang giữ |
-| 17:25–18:00 | T7–T8 | Trình bày + `verdict_revised.json` nếu đổi; **tag `submit-d25`** | Trả lời câu hỏi về script | Trả lời câu hỏi về ngân sách | Trả lời câu hỏi về QC | **`present.pdf` 5 slide** |
+| ✅ 11/12 15:00 | T1–T2 | Đã push `TEAM.md`, `plan.md`, `audit_plan.md`, `prelabel_report.md`; tạo task lo1, lo2 | Tạo task lo3 | Tạo task lo4 | Tạo task lo5 | Tạo task lo6 |
+| 11/12 **20:00** | T3 script | Rà `batch_report.json` so với ngưỡng kế hoạch | **Push** `batch_checks.py`, `batch_report.json`, `flags.csv`, `script_note.md` | Chép mẫu `audit_log.csv`, `fix_log.csv` | Đọc `qc_sample.py` | Theo dõi mốc |
+| 11/12 20:00–20:45 | T4 vòng 1 · đọc báo cáo script | lo1, lo2 | lo3 | lo4 | lo5 | lo6 |
+| 11/12 20:45–21:45 | T4 vòng 2 · mở box, sửa, xuất `lo<n>_fixed.json` | lo6 | lo1, lo2 | lo3 | lo4 | lo5 |
+| 11/12 21:45–**22:30** | T4 vòng 3 · xác minh; gom `_fixed.json` về máy chung, chạy `batch_report_sau_sua.json` | lo5 + gom file | lo6 | lo1, lo2 + **gộp nhật ký**, `audit_report.py` | lo3 | lo4 |
+| 11/12 **23:30** | T5 báo cáo lỗi model | Nguyên nhân gốc từng lô | Số liệu class × khoảng cách | **`model_defect_report.md` + ≥ 3 phiếu** | Rút mẫu QC (`qc_sample.py draw`) | Khung slide |
+| 12/12 08:00–**09:30** | T6 QC + khóa | `diagnosis.json`, `labkit --checkpoint lock`, **tag `lock-d25`** | QC box lô đang giữ | QC box lô đang giữ | **Tổng hợp `qc.csv`, `decision.md`** | QC box lô đang giữ |
+| 12/12 09:30–**11:00** | T7–T8 slide, báo cáo | `group_report.md`, `verdict_revised.json` nếu đổi | Báo cáo cá nhân | Báo cáo cá nhân | Báo cáo cá nhân | **`present.pdf` 5 slide** + báo cáo cá nhân |
+| 12/12 **11:00** | Nộp nhóm | `labkit --checkpoint submit`, **tag `submit-d25`** | | | | |
+| 12/12 **trước 11:59** | Nộp LMS | Mỗi người tự nộp URL fork | ✓ | ✓ | ✓ | ✓ |
+
+Phụ thuộc Day 24: T1 tạm dùng snapshot `r1_L2_K1`. Khi Day 24 chốt v1, P1 chạy lại ba lệnh `cost` của T1 và cập nhật `prelabel_report.md` **trước khi** đặt tag `lock-d25`.
 
 ## 5. Cần có trước giờ lab
 
@@ -77,6 +83,6 @@ Cách đẩy: mỗi người commit **chỉ file mình làm chủ** rồi `git p
 | --- | --- | --- |
 | Cao | Báo nhầm lỗi cả lô ở lô sạch → 0 điểm chẩn đoán lô đó và −1 | Chỉ kết luận khi đạt đủ điều kiện ở mục 4 của `audit_plan.md` (số + so lô khác + mở box xác nhận) |
 | Cao | Vượt 40 lượt soi | P3 giữ sổ, ai mở box phải báo P3 trước |
-| Cao | `labkit` chỉ nhận MSSV toàn chữ số (`[0-9]+`) trong `TEAM.md` và tên báo cáo cá nhân, MSSV nhóm có chữ `A` | Hỏi Coach trước 17:25; **không sửa `labkit`** |
+| Cao | `labkit` chỉ nhận MSSV toàn chữ số (`[0-9]+`) trong `TEAM.md` và tên báo cáo cá nhân, MSSV nhóm có chữ `A` | Hỏi Coach trước khi đặt tag `lock-d25`; **không sửa `labkit`** |
 | Trung bình | Lộ dữ liệu VF / mật khẩu lên fork public | `.gitignore` đã chặn `data/`, `local/`, `*.enc`; P1 soát `git diff --cached --name-only` trước mỗi push |
 | Trung bình | Sửa làm lô tệ hơn | Bản thử để ở `local/`, chỉ thay `ket-qua/lo<n>_fixed.json` khi chỉ số tốt lên |
