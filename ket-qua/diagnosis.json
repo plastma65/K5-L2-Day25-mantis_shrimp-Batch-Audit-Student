@@ -1,0 +1,73 @@
+{
+  "group": "MANTIS-SHRIMP",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "Cyclist, Pedestrian",
+      "fix": {},
+      "evidence": "NHÁP vòng 1: Cyclist tâm box − tâm điểm (+0,17; −0,21) m, dài 0,27 m, 82 % cùng hướng (n=61); chờ vòng 2 mở box",
+      "verdict": "",
+      "root_cause": "",
+      "opened": 0,
+      "final_file": ""
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "NHÁP vòng 1: không chỉ số vượt ngưỡng; chờ vòng 2",
+      "verdict": "",
+      "root_cause": "",
+      "opened": 0,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "NHÁP vòng 1: không chỉ số vượt ngưỡng; chờ vòng 2",
+      "verdict": "",
+      "root_cause": "",
+      "opened": 0,
+      "final_file": ""
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {},
+      "evidence": "NHÁP vòng 1: Car 3,54 x 1,49 x 1,27, 0 % trong Bảng 4.3 (n=135); chờ vòng 2",
+      "verdict": "",
+      "root_cause": "",
+      "opened": 0,
+      "final_file": ""
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "NHÁP vòng 1: không chỉ số vượt ngưỡng; chờ vòng 2",
+      "verdict": "",
+      "root_cause": "",
+      "opened": 0,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "all",
+      "fix": {
+        "dz": -0.45
+      },
+      "evidence": "Car đáy − mặt đất +0,518 (n=117), Cyclist +0,555 (n=56), lô khác +0,03…+0,21; soi 3 box: cả 3 lơ lửng +0,56…+0,95 m; sau dz −0,45: Car +0,068, Cyclist +0,105",
+      "verdict": "",
+      "root_cause": "",
+      "opened": 3,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}

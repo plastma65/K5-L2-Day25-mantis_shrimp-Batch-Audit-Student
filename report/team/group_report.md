@@ -1,8 +1,35 @@
 
 # Báo cáo nhóm · Day 25
 
-- Mã nhóm và level
-- Phân công trong [TEAM.md](../../TEAM.md)
-- Bảng 6 batch: chẩn đoán ban đầu, phép sửa giữ lại, kết quả QC, quyết định
-- Dẫn chứng trong [thư mục bài nộp](../../ket-qua/)
-- Kết luận sau phản biện và điều nhóm bỏ sót
+- **Mã nhóm và level:** MANTIS-SHRIMP · L3 · 5 người · máy chung: máy P1
+- **Phân công:** [TEAM.md](../../TEAM.md) (chia vai ngẫu nhiên), lịch và chuyền lô theo vòng ở [plan.md](../../plan.md)
+- **Dẫn chứng:** [thư mục bài nộp](../../ket-qua/): `audit_plan.md`, `prelabel_report.md`, `batch_report.json`, `batch_report_sau_sua.json`, `audit_log.csv`, `fix_log.csv`, `qc.csv`, `decision.md`, `diagnosis.json`, `model_defect_report.md`, `tickets/`
+
+## T1 · Pre-label có tiết kiệm công không
+
+Frame Day 24 `s03f58`, đối chiếu Day 24 v1 (`r2_L2_K2.csv`): pre-label → v1 tốn 3,8 công thay vì 8 khi vẽ mới (tiết kiệm 52,5 %); lượt sửa nhanh 10 box của nhóm còn lệch v1 4,8 công. Model đáng tin ở Car gần < 16 m, không đáng tin ở Cyclist và vật lớn hiếm (Bus). Chi tiết: [prelabel_report.md](../../ket-qua/prelabel_report.md).
+
+## Bảng 6 lô
+
+Số đo vòng 1 lấy từ `batch_checks.py` (luật đã chỉnh, xem mục 5 `audit_plan.md`). "Đáy − mặt đất" là trung vị (z − h/2 − `ground_z`) của Car.
+
+| Lô | Chẩn đoán ban đầu (vòng 1) | Số liệu chính | Phép sửa giữ lại | Kết quả QC | Quyết định |
+|---|---|---|---|---|---|
+| lo1 | nghi `L-XY` | Cyclist: tâm box − tâm điểm (+0,17; −0,21) m, dài 0,27 m, 82 % cùng hướng (n = 61) | _(vòng 2)_ | | |
+| lo2 | chưa có tín hiệu, nghiêng sạch | đáy − mặt đất +0,08; Car dài 4,39 (+9 %) nhưng Cyclist cao 1,48 (−15 %), lệch không cùng chiều | _(vòng 2)_ | | |
+| lo3 | chưa có tín hiệu | đáy − mặt đất +0,05; Car trong Bảng 4.3 0,61 | _(vòng 2)_ | | |
+| lo4 | nghi `L-SIZE` | Car 3,54 × 1,49 × 1,27, **0 %** trong Bảng 4.3 (lô khác 0,51–0,69) | _(vòng 2)_ | | |
+| lo5 | chưa có tín hiệu | đáy − mặt đất +0,14; Pedestrian +0,49 nhưng chỉ 10 box | _(vòng 2)_ | | |
+| lo6 | `L-Z` | đáy − mặt đất Car +0,52, Cyclist +0,56 (lô khác +0,03…+0,21); 3/3 box mở xác nhận | `dz −0,45` mọi class (192 box): Car +0,068, Cyclist +0,105, E2 135 → 73 cờ | | |
+
+## Ngân sách
+
+_(cập nhật từ `python scripts/audit_report.py ket-qua/audit_log.csv` trước khi khóa)_ · đến 03:10 ngày 12/12: 3/40 lượt (lo6, P1).
+
+## Cảnh báo nhầm của script
+
+Luật mẫu `batch_rule_base` so đáy box với tham chiếu README cố định nên cờ `L-Z` cả lo1, lo3, lo4; so với mặt đất quanh box các lô này chỉ lệch +0,05…+0,21 m (Cyclist/Pedestrian đứng trên vỉa hè). Nhóm thêm điều kiện so với `ground_z`.
+
+## Kết luận sau phản biện và điều nhóm bỏ sót
+
+_(điền sau T7–T8)_

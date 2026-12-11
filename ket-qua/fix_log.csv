@@ -1,0 +1,2 @@
+lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo6,lot,all,dz,-0.45,"đáy box cao hơn mặt đất quanh box: trung vị Car +0,52 m, Cyclist +0,56 m (5 lô kia +0,03…+0,21); soi 3 box lo6 cả 3 lơ lửng +0,56…+0,95 m; quét dz -0,30…-0,55, chọn -0,45 để trung vị về mức lô khác",192,"Car +0,518 / Cyclist +0,555 m; 135 cờ E2; batch_rule_base cờ L-Z","Car +0,068 / Cyclist +0,105 m; 73 cờ E2; hết cờ L-Z",chưa: chờ vòng 3 (P2) mở 2 box khác

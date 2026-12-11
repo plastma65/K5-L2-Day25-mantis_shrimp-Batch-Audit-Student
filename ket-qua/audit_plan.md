@@ -81,4 +81,6 @@ Cách rút box:
 
 ## 5. Thay đổi sau khóa (ghi giờ và lý do)
 
--
+- thay đổi 03:10 (12/12): `L-XY` đo trên **Cyclist + Pedestrian** (box ≥ 20 điểm), không đo trên Car vì: LiDAR chỉ quét mặt gần của xe nên tâm điểm lệch 0,8–1,2 m ở **mọi** lô, che mất lệch 0,2–0,3 m. Ngưỡng giữ nguyên (> 0,2 m, cùng hướng ≥ 60 %).
+- thay đổi 03:10 (12/12): `L-Z` cần **cả hai** điều kiện (lệch tham chiếu README > 0,25 m **và** |đáy − `ground_z`| > 0,3 m) vì luật mẫu chỉ so với tham chiếu đã cờ nhầm lo1, lo3, lo4 (Cyclist/Pedestrian đứng trên vỉa hè, so với mặt đất chỉ lệch +0,07…+0,21 m).
+- thay đổi 03:10 (12/12): `L-SIZE` dùng tỉ lệ Car trong Bảng 4.3 < 0,3 (5 lô kia 0,51–0,69); `L-YAW` dùng tỉ lệ Cyclist ngược > 0,45 với ≥ 8 cặp (cao nhất hiện tại 0,41 ở lo3, n = 17, chưa tách khỏi giao thông hai chiều).
