@@ -83,6 +83,7 @@ Phụ thuộc Day 24: ✅ đã có v1 (`r2_L2_K2.csv`, commit `088cf8b`); T1 đ�
 | Mức | Rủi ro | Cách xử lý |
 | --- | --- | --- |
 | Cao | Báo nhầm lỗi cả lô ở lô sạch → 0 điểm chẩn đoán lô đó và −1 | Chỉ kết luận khi đạt đủ điều kiện ở mục 4 của `audit_plan.md` (số + so lô khác + mở box xác nhận) |
+| Cao | T3 (script) trễ: đến 01:40 ngày 12/12 P2 chưa push | P1 chạy bản `batch_checks.py` gốc ra `local/` để đọc trước lo1, lo2. Đến **07:30** P2 vẫn chưa push thì **P1 tự viết các hàm `batch_rule_*` còn thiếu** (L-SIZE, L-XY, L-YAW) và push |
 | Cao | Vượt 40 lượt soi | P3 giữ sổ, ai mở box phải báo P3 trước |
 | Cao | `labkit` chỉ nhận MSSV toàn chữ số (`[0-9]+`) trong `TEAM.md` và tên báo cáo cá nhân, MSSV nhóm có chữ `A` | Hỏi Coach trước khi đặt tag `lock-d25`; **không sửa `labkit`** |
 | Trung bình | Lộ dữ liệu VF / mật khẩu lên fork public | `.gitignore` đã chặn `data/`, `local/`, `*.enc`; P1 soát `git diff --cached --name-only` trước mỗi push |
