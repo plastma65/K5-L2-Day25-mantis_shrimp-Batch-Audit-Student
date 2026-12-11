@@ -1,4 +1,4 @@
-# Báo cáo cá nhân · Day 25 · P1 (Lead) · Trần Tuấn Anh · 2A202603230
+# Báo cáo cá nhân · Day 25 · P1 (Lead) · Trần Tuấn Anh · 03230 (MSSV 2A202603230)
 
 Nhóm MANTIS-SHRIMP · vai P1: lead, T1, kế hoạch, vòng 1 lo1+lo2, vòng 2 lo6, vòng 3 lo5, `diagnosis.json`, khóa và nộp.
 

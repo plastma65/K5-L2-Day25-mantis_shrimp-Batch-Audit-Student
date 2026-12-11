@@ -85,6 +85,6 @@ Phụ thuộc Day 24: ✅ Day 24 đã xong, v1 = `r2_L2_K2.csv` (không đổi);
 | Cao | Báo nhầm lỗi cả lô ở lô sạch → 0 điểm chẩn đoán lô đó và −1 | Chỉ kết luận khi đạt đủ điều kiện ở mục 4 của `audit_plan.md` (số + so lô khác + mở box xác nhận) |
 | Cao | T3 (script) trễ: đến 01:40 ngày 12/12 P2 chưa push | P1 đã đọc trước lo1, lo2 bằng bản gốc và ghi ngưỡng luật ở mục 5 `audit_plan.md`; P1 có bản nháp luật ở máy. Đến **10:00** P2 vẫn chưa push thì P1 dùng bản nháp và push |
 | Cao | Vượt 40 lượt soi | P3 giữ sổ, ai mở box phải báo P3 trước |
-| Cao | `labkit` chỉ nhận MSSV toàn chữ số (`[0-9]+`) trong `TEAM.md` và tên báo cáo cá nhân, MSSV nhóm có chữ `A` | Hỏi Coach trước khi đặt tag `lock-d25`; **không sửa `labkit`** |
+| Cao | `labkit` chỉ nhận MSSV toàn chữ số (`[0-9]+`) trong `TEAM.md` và tên báo cáo cá nhân, MSSV nhóm có chữ `A` | ✅ Theo Coach: dùng **5 số cuối** MSSV (đã đổi `TEAM.md`). Báo cáo cá nhân đặt tên `<5 số cuối>_<HoTen>.md`: 03230, 03344, 03354, 03227, 04046; **không sửa `labkit`** |
 | Trung bình | Lộ dữ liệu VF / mật khẩu lên fork public | `.gitignore` đã chặn `data/`, `local/`, `*.enc`; P1 soát `git diff --cached --name-only` trước mỗi push |
 | Trung bình | Sửa làm lô tệ hơn | Bản thử để ở `local/`, chỉ thay `ket-qua/lo<n>_fixed.json` khi chỉ số tốt lên |

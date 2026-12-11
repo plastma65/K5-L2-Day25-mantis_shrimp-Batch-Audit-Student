@@ -12,11 +12,11 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
-| 2A202603230 | Trần Tuấn Anh | P1 | Lead + hướng dẫn: kế hoạch, mã lỗi, luật quyết định, nguyên nhân gốc; giữ task lo1, lo2 |
-| 2A202603344 | Nguyễn Đức Hạnh | P2 | Script: `batch_checks.py`, `fix_lot.py`, `script_note.md`; giữ task lo3 |
-| 2A202603354 | Nguyễn Tiến Thịnh | P3 | Nhật ký: `audit_log.csv`, `fix_log.csv`, ngân sách, báo cáo lỗi model, phiếu lỗi; giữ task lo4 |
-| 2A202603227 | Doãn Tùng Lâm | P4 | QC: rút mẫu ≥ 60 box, `qc.csv`, `decision.md`; giữ task lo5 |
-| 2A202604046 | Hoàng Mạnh Hùng | P5 | Thành viên thứ 5: nhắc giờ, đổi vòng, soát tên tệp, slide `present.pdf`; giữ task lo6 |
+| 03230 | Trần Tuấn Anh | P1 | Lead + hướng dẫn: kế hoạch, mã lỗi, luật quyết định, nguyên nhân gốc; giữ task lo1, lo2 |
+| 03344 | Nguyễn Đức Hạnh | P2 | Script: `batch_checks.py`, `fix_lot.py`, `script_note.md`; giữ task lo3 |
+| 03354 | Nguyễn Tiến Thịnh | P3 | Nhật ký: `audit_log.csv`, `fix_log.csv`, ngân sách, báo cáo lỗi model, phiếu lỗi; giữ task lo4 |
+| 03227 | Doãn Tùng Lâm | P4 | QC: rút mẫu ≥ 60 box, `qc.csv`, `decision.md`; giữ task lo5 |
+| 04046 | Hoàng Mạnh Hùng | P5 | Thành viên thứ 5: nhắc giờ, đổi vòng, soát tên tệp, slide `present.pdf`; giữ task lo6 |
 
 ## Chia vòng
 
