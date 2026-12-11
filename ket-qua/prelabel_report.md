@@ -2,7 +2,7 @@
 
 Người làm: P1, P5 · Frame Day 24 đã đo: `s03f58` (phần L2 của nhóm Day 24) · pre-label: PointPillars Day 14 (`pp_L2.json` của Day 24, cắt còn frame này, 13 box) · task CVAT 52, job 52.
 
-Bản đối chiếu: snapshot `r1_L2_K1.csv` của Day 24 (nhãn tác giả đã qua người kiểm K1), lưu thành `local/day24_v1.csv`. Day 24 chưa chốt v1 vòng 2 lúc làm T1; khi có v1 thì chạy lại ba lệnh `cost` dưới.
+Bản đối chiếu: nhãn **Day 24 v1** = snapshot `r2_L2_K2.csv` (theo SUBMISSION Day 24: "Bản nhãn v1 là tập `r2_L<n>_K2.csv`"; commit `088cf8b`), lưu thành `local/day24_v1.csv`. Lúc làm T1 v1 chưa có nên đo tạm với `r1_L2_K1.csv`; ngày 12/12 đã chạy lại hai lệnh có v1. Ở frame này v1 khác `r1_L2_K1` ba chỗ: Car `pp_id` 7 quay yaw 180° (1,576 → 4,723), Bus hẹp lại (w 3,44 → 2,79) và quay yaw 180°.
 
 ```sh
 python scripts/prelabel.py cost local/t1_pre.csv local/t1_final.csv --frame s03f58
@@ -13,12 +13,12 @@ python scripts/prelabel.py cost local/t1_final.csv local/day24_v1.csv --frame s0
 | So sánh | Giữ nguyên | Sửa | Xóa | Thêm | Công sửa (0,3·xóa + 1·thêm + 0,5·sửa) |
 |---|---:|---:|---:|---:|---:|
 | pre-label → bản bạn sửa | 11 | 1 | 1 | 0 | 0,8 |
-| pre-label → Day 24 v1 | 6 | 1 | 6 | 1 | 3,3 |
+| pre-label → Day 24 v1 | 5 | 2 | 6 | 1 | 3,8 |
 | bản bạn sửa → Day 24 v1 | 4 | 2 | 6 | 2 | 4,8 |
 
-Vẽ mới toàn bộ tốn 1 × số box: 8 cho bản Day 24 (8 box). Sửa pre-label tiết kiệm được **58,8 %** (3,3 thay vì 8). Nhưng lượt sửa nhanh của nhóm (10 box đầu theo `pp_id`, chỉ dựa trên điểm LiDAR, kích thước và mặt đất, 0,8 công) **chưa đủ**: sau khi sửa vẫn còn 4,8 công so với Day 24, còn **nhiều hơn** pre-label gốc (3,3). Lý do:
+Vẽ mới toàn bộ tốn 1 × số box: 8 cho bản Day 24 (8 box). Sửa pre-label tiết kiệm được **52,5 %** (3,8 thay vì 8; bản đo tạm với `r1_L2_K1` là 3,3 / 58,8 %). Nhưng lượt sửa nhanh của nhóm (10 box đầu theo `pp_id`, chỉ dựa trên điểm LiDAR, kích thước và mặt đất, 0,8 công) **chưa đủ**: sau khi sửa vẫn còn 4,8 công so với Day 24, còn **nhiều hơn** pre-label gốc (3,8). Lý do:
 
-- Nhóm xóa `pp_id` 7 (Car 39,8 m, 30 điểm, ngoài Bảng 4.3) vì nghi box ma, nhưng Day 24 giữ box này là xe thật → xóa nhầm, Day 24 phải thêm lại (+1).
+- Nhóm xóa `pp_id` 7 (Car 39,8 m, 30 điểm, ngoài Bảng 4.3) vì nghi box ma, nhưng Day 24 giữ box này là xe thật (v1 chỉ quay hướng 180°) → xóa nhầm, Day 24 phải thêm lại (+1).
 - Nhóm sửa `pp_id` 4 (Car 21,8 m) từ 3,52 × 1,62 lên 3,80 × 1,70 theo Bảng 4.3, nhưng Day 24 giữ nguyên kích thước gốc → phép sửa thành một lần sửa nữa (+0,5). Xe nhỏ có thật, Bảng 4.3 không phải ranh giới tuyệt đối.
 - Day 24 xóa 4 Cyclist (`pp_id` 6, 8, 9, 10) mà nhóm giữ. Nhóm đo đáy so với nền **trong vòng 2 m** quanh box (vỉa hè, lệch 0,15–0,30 m) nên coi là đạt; `checks.py` đo với mặt đường và cờ E2. Khối điểm của `pp_id` 6 lên tới z = 1,79 m, cao hơn hẳn một người đi xe: dấu hiệu box đặt lên cây/cột mà nhóm đã bỏ qua.
 - Day 24 có một **Bus dài 12,7 m ở 22,9 m** mà model không ra box (E5). Car `pp_id` 5 (bị Day 24 xóa) nằm cách tâm xe buýt 5,4 m, không chồng lên box Bus: model có thể đã thấy một phần xe buýt nhưng đặt sai chỗ và sai class. Nhóm không xét box bị thiếu nên bỏ sót.
