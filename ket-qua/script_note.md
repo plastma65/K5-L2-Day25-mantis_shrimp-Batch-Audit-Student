@@ -47,8 +47,10 @@ Chạy trên `data/` thật ngày 12/12, cảnh báo lô: lo1 `L-XY`, lo4 `L-SIZ
   nền dốc. Trung vị (đáy − mặt đất) của Car bị cờ: lo4 +0,15, lo5 +0,15, lo1 +0,22, lo6 +0,60 m.
   Đây là lý do `batch_rule_base` phải so với lô khác chứ không chỉ so với 0.
 - **`rule_points` (E6) cờ 50 box:** vật ở xa hoặc bị che cũng ít điểm, không phải box ma.
-- **`L-YAW` không cờ lo3 dù tỉ lệ ngược 0,41** (cao nhất 6 lô, lô khác 0,13–0,37): ngưỡng nghi
-  ngờ > 0,45 nên chưa báo. Đây là chỗ nghi ngờ còn mở, cần xem camera chứ không tự kết luận.
+- **`L-YAW` không cờ lo3 dù tỉ lệ ngược 0,41** (cao nhất 6 lô; 5 lô kia 0,13–0,37, trung vị 0,23):
+  ngưỡng nghi ngờ > 0,45 nên chưa báo. Vòng 3 P4 mở 2 box lo3 (`s01f33:p23` Cyclist, `s03f14:p19`
+  Car) nhưng không phải cặp Cyclist–Car mà luật dùng, nên **câu hỏi vẫn mở**: chưa có ảnh camera nào
+  xác nhận Cyclist lo3 quay ngược thật. Ghi nhận là chỗ chưa kiểm, không tự kết luận.
 - **`L-XY` cờ lo1** với bằng chứng mạnh nhất trong các cảnh báo: Cyclist tâm box − tâm điểm
   (+0,22; −0,28) m, 76 % box cùng hướng (n = 58), còn 5 lô kia chỉ 0,01–0,05 m. Đã xác nhận bằng
   cách mở 3 box (xem mục 4) và sửa cả lô.
@@ -95,7 +97,8 @@ lo4 và lo5 chỉ 16–17 % nên không sửa hai lô đó.
   lệch tâm (+0,68; +0,74) m là do LiDAR chỉ quét mặt gần của xe dài, và Car ở cả 6 lô đều lệch
   +0,03…+0,44 m → đặc tính chung của model, không phải lỗi lô.
 
-Ngân sách: 6 lượt của P2 (3 lo1 + 3 lo2), cộng 2 lượt vòng 3 lo6 = **8 lượt P2, cả nhóm 14/40**.
+Ngân sách: 6 lượt của P2 (3 lo1 + 3 lo2), cộng 2 lượt vòng 3 lo6 = **8 lượt P2**. Cả nhóm (sau vòng 3
+của P4): **16/40**, còn 24.
 
 ## 5. Bài học từ harness dữ liệu giả
 

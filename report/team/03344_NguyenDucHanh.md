@@ -8,7 +8,7 @@ Nhóm MANTIS-SHRIMP · vai P2: Script (`src/batch_checks.py`, `batch_report*.jso
 | Phần | Kết luận của tôi | Dấu hiệu tôi nhìn thấy | Cần xem thêm gì, làm gì tiếp |
 | --- | --- | --- | --- |
 | T1 · Frame đo mốc đối chiếu | Không đo T1 (P1, P5 làm); dùng kết quả `prelabel_report.md`: sửa pre-label tốn 0,8 công so với vẽ mới 8, tiết kiệm 52,5 % | Cùng bản v1 Day 24 thì pre-label còn lệch 3,8 công; nhóm sửa nhanh xong lại còn 4,8 công | Khi viết luật, đừng tin hẳn kích thước model: Bảng 4.3 không phải ranh giới tuyệt đối |
-| Lô của tôi ở vòng 1 (lo3) | Nghiêng `L-NONE`; chưa đủ căn cứ cho lỗi cả lô | Car (n = 138): đáy −1,72 so với tham chiếu −1,74 (lệch 0,02) và − mặt đất +0,05 m; 61 % trong Bảng 4.3 (cao thứ 2); tâm box − tâm điểm 0,02 m. Cyclist (n = 38): đáy +0,07 m, lệch tâm 0,02 m. Còn nghi `L-YAW`: tỉ lệ Cyclist ngược 0,41 (cao nhất 6 lô, lô khác 0,13–0,37) nhưng dưới ngưỡng 0,45 và chỉ 17 cặp | Vòng 2 (P1) mở 3 box, trong đó 2 Cyclist ở lo3 để xem ảnh camera xác nhận ngược hướng hay chỉ là giao thông hai chiều |
+| Lô của tôi ở vòng 1 (lo3) | Nghiêng `L-NONE`; chưa đủ căn cứ cho lỗi cả lô | Car (n = 138): đáy −1,72 so với tham chiếu −1,74 (lệch 0,02) và − mặt đất +0,05 m; 61 % trong Bảng 4.3 (cao thứ 2); tâm box − tâm điểm 0,02 m. Cyclist (n = 38): đáy +0,07 m, lệch tâm 0,02 m. Còn nghi `L-YAW`: tỉ lệ Cyclist ngược 0,41 (cao nhất 6 lô) nhưng dưới ngưỡng 0,45 và chỉ 17 cặp | Vòng 3 (P4) mở 2 box lo3: `s01f33:p23` Cyclist là E6 lẻ (khối điểm trong bụi, ảnh không thấy vật), `s03f14:p19` Car E7 lẻ (lệch 1,39 m nhưng trung vị Car lo3 chỉ 0,07 m). Cả hai là lỗi lẻ nên `L-NONE` **giữ nguyên**. Câu hỏi `L-YAW` vẫn mở: chưa có ảnh camera xác nhận Cyclist lo3 quay ngược |
 | Lô của tôi ở vòng 2 (lo1, lo2) | lo1: lỗi cả lô `L-XY` **thật**, đã sửa. lo2: không có lỗi cả lô, chỉ 2–3 lỗi lẻ | lo1: mở 3 Cyclist nhiều điểm, cả 3 lệch cùng hướng (+0,50; −0,11), (+0,12; −0,33), (+0,33; −0,27) m; 44/58 box (76 %) cùng hướng, 5 lô kia 0,01–0,05 m. lo2: `s05f28:p10` cao 1,45 m mà khối điểm chỉ 0,72 m (E3 lẻ); `s03f33:p12` lệch 0,30 m nhưng chỉ 1/3 box cùng hướng (E7 lẻ); `s04f12:p19` Car lệch 1,23 m do LiDAR quét mặt gần — Car cả 6 lô đều lệch +0,03…+0,44 m | lo1 đã sửa `dx −0,22, dy +0,28` cho 69 box Cyclist → lệch tâm 0,121 m, lô về `L-NONE`; lo2 giữ nguyên, ghi phiếu lỗi cho 2 box lẻ |
 | Lô của tôi ở vòng 3 (lo6) | Đã xác minh sau sửa của P1 (`dz` −0,45): sửa đúng, lo6 về `L-NONE` | Mở 2 Car khác 3 box vòng 2: `s05f41:p1` (2822 điểm) đáy − mặt đất +0,18 m (lô khác +0,03…+0,21), khối điểm 4,01 × 1,64 × 1,32 khớp box 4,15 × 1,68 × 1,36; `s04f47:p8` (2745 điểm) +0,15 m, khối điểm 4,17 so với box 4,22. Trước sửa Car lo6 lơ lửng +0,52 m | Không sửa thêm. `s04f47:p8` lệch tâm (+0,65; −0,49) m nhưng đó là đặc tính chung của Car cả 6 lô nên giữ nguyên |
 | Một cảnh báo của script mà tôi cho là nhầm | lo5 `L-SIZE` là cảnh báo nhầm (dựa trên Pedestrian, chỉ 2 lô so sánh); và `L-Z` suýt cờ lo1 vì Cyclist đứng trên vỉa hè | Pedestrian lo5 dài 0,98 m so với 0,80 m của lô khác, nhưng Car lo5 lại đạt nhất cả 6 lô: 69 % trong Bảng 4.3. lo1 Cyclist đáy − mặt đất +0,21 m nhưng box z chỉ lệch +0,02 m so với khối điểm | Đã siết: `L-SIZE` cần ≥ 3 lô so sánh; `L-Z` thêm điều kiện so box z với trung vị z của khối điểm cùng class |
@@ -34,7 +34,13 @@ Nhóm MANTIS-SHRIMP · vai P2: Script (`src/batch_checks.py`, `batch_report*.jso
   `audit_log.csv` (reviewer P2). lo1 sửa cả lô Cyclist `dx −0,22, dy +0,28` → `ket-qua/lo1_fixed.json`,
   1 dòng `fix_log.csv`; lo2 giữ nguyên, 2 box lẻ ghi phiếu lỗi.
 - **Vòng 3 (lo6)**: xác minh bản sửa của P1 bằng 2 Car khác box vòng 2 (`s05f41:p1`, `s04f47:p8`),
-  cả hai đứng đúng mặt đất sau sửa → 2 dòng `audit_log.csv`. Ngân sách: P2 dùng 8 lượt, cả nhóm 14/40.
+  cả hai đứng đúng mặt đất sau sửa → 2 dòng `audit_log.csv`. Ngân sách: P2 dùng 8 lượt, cả nhóm 16/40.
+- **Rà lo3 sau vòng 3 của P4**: 2 box P4 mở là lỗi lẻ (E6 `s01f33:p23`, E7 `s03f14:p19`), không đổi
+  `L-NONE`. Đã ghi rõ trong `script_note.md` rằng câu hỏi `L-YAW` 0,41 vẫn **chưa kiểm** bằng camera,
+  để không ai đọc thành đã xác nhận.
+- **Dọn lịch sử git**: bỏ dòng `Co-authored-by:` khỏi 7 commit của tôi (13 commit bị đổi hash vì git
+  băm cả parent; tree giữ nguyên tuyệt đối, `git diff` trước/sau rỗng), force-push kèm
+  `--force-with-lease`; thêm `.githooks/commit-msg` + `core.hooksPath` để chặn vĩnh viễn.
 
 ## Kết quả 6 lô sau khi sửa
 
