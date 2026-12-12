@@ -61,8 +61,10 @@ Chạy trên `data/` thật ngày 12/12, cảnh báo lô: lo1 `L-XY`, lo4 `L-SIZ
   siết thêm bằng số điểm mà dựa vào lượt mở box.
 
 - **`L-XY` cờ lo1** với bằng chứng mạnh nhất trong các cảnh báo: Cyclist tâm box − tâm điểm
-  (+0,22; −0,28) m, 76 % box cùng hướng (n = 58), còn 5 lô kia chỉ 0,01–0,05 m. Đã xác nhận bằng
-  cách mở 3 box (xem mục 4) và sửa cả lô.
+  (+0,21; −0,23) m, dài 0,31 m (n = 58), còn 5 lô kia chỉ 0,01–0,05 m. Hai cách đếm cùng hướng, ghi rõ
+  để không lẫn: script dùng cos > 0 → **91 %** (53/58); nếu đòi chặt hơn, lệch dưới ~37° (cos > 0,8)
+  thì còn **76 %** (44/58). Cả hai đều cao hơn hẳn 5 lô kia. Đã xác nhận bằng cách mở 3 box (xem mục 4)
+  và sửa cả lô.
 - **`L-Z` suýt cờ lo1 (cảnh báo nhầm tiềm ẩn):** Cyclist lo1 có đáy − mặt đất +0,21 m và lệch
   tham chiếu 0,38 m, đủ hai điều kiện cũ. Nhưng box z chỉ lệch +0,02 m so với trung vị z của khối
   điểm, và 3 box mở ra đều bám đúng độ cao (dz −0,19 / +0,03 / −0,14). Nguyên nhân là Cyclist
@@ -94,8 +96,8 @@ Dùng `scripts/box_view.py` (LiDAR + ảnh camera) trên `data/`, ghi `ket-qua/a
 
 3/3 cùng hướng nên đủ điều kiện sửa cả lô: `--dx -0.22 --dy 0.28` cho 69 box Cyclist. Sau sửa
 Cyclist lệch tâm 0,121 m (ngưỡng 0,2), lo1 về `L-NONE`. Kiểm thêm: lệch cùng hướng ở cả 4 góc
-phương vị nên là phép dịch thật, không phải hiệu ứng che khuất; 44/58 box (76 %) cùng hướng, còn
-lo4 và lo5 chỉ 16–17 % nên không sửa hai lô đó.
+phương vị nên là phép dịch thật, không phải hiệu ứng che khuất; 53/58 box (91 %) cùng hướng theo tiêu
+chí của script, 44/58 (76 %) nếu đòi lệch dưới 37°; lo4 và lo5 chỉ 16–17 % nên không sửa hai lô đó.
 
 **lo2 — 2 Cyclist cao < 1,5 m + 1 Car dài > 4,6 m:** không có lỗi cả lô.
 
