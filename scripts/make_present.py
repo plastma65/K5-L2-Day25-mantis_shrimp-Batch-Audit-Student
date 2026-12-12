@@ -83,19 +83,21 @@ def summarize(entry: dict | None) -> str:
     if not entry:
         return "chưa có"
     ev, rule = entry.get("evidence", {}), entry.get("rule", "")
+    # batch_rule_base also writes flat starter keys (median_base_car …) beside the per-class dicts.
+    classes = {cls: e for cls, e in ev.items() if isinstance(e, dict)}
     parts = []
     if rule == "batch_rule_xy":
-        for cls, e in ev.items():
+        for cls, e in classes.items():
             parts.append(f"{cls}: tâm box − tâm điểm {vn(e['length'])} m, "
                          f"{e['same_direction']:.0%} cùng hướng (n={e['n']}); lô khác {vn(e['peer_length'])} m")
     elif rule == "batch_rule_size":
-        for cls, e in ev.items():
+        for cls, e in classes.items():
             l, w, h = e["median_lwh"]
             pl, pw, ph = e["peer_median_lwh"]
             parts.append(f"{cls} {vn(l)}×{vn(w)}×{vn(h)} m, {e['inside']:.0%} trong Bảng 4.3 (n={e['n']}); "
                          f"lô khác {vn(pl)}×{vn(pw)}×{vn(ph)}, {e['peer_inside']:.0%}")
     elif rule == "batch_rule_base":
-        for cls, e in ev.items():
+        for cls, e in classes.items():
             parts.append(f"{cls} đáy − mặt đất {vn(e['median_base_minus_ground'], sign=True)} m (n={e['n_ground']})")
     else:  # L-NONE: báo vài chỉ số của Car
         base = ev.get("batch_rule_base", {}).get("car")

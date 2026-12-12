@@ -32,8 +32,10 @@ cần bắt lại tự che mình, và độ lệch đo được chỉ còn một
 đã cao hơn mặt đường sẵn. Trên dữ liệu thật, lô sạch lệch −0,13…+0,26 m so với lô khác, còn lo6
 trước sửa lệch +0,58 m.
 
-`L-YAW` chỉ là **dấu hiệu**: giao thông hai chiều cũng cho tỉ lệ cao, nên phải xem ảnh camera
-ít nhất 2 box trước khi kết luận (mục 4 của kế hoạch).
+`L-YAW` chỉ là **dấu hiệu**: giao thông hai chiều, xe đạp đỗ ven đường và box ma trong bụi cây cũng cho
+tỉ lệ cao, nên phải xem ảnh camera ít nhất 2 box trước khi kết luận (mục 4 của kế hoạch). Lượt kiểm lo3
+của P4 là ví dụ đúng: 0,41 cao nhất 6 lô nhưng 0/3 box xác nhận.
+
 
 ## 2. Cảnh báo nhầm đã thấy (batch nào, vì sao)
 
@@ -48,9 +50,16 @@ Chạy trên `data/` thật ngày 12/12, cảnh báo lô: lo1 `L-XY`, lo4 `L-SIZ
   Đây là lý do `batch_rule_base` phải so với lô khác chứ không chỉ so với 0.
 - **`rule_points` (E6) cờ 50 box:** vật ở xa hoặc bị che cũng ít điểm, không phải box ma.
 - **`L-YAW` không cờ lo3 dù tỉ lệ ngược 0,41** (cao nhất 6 lô; 5 lô kia 0,13–0,37, trung vị 0,23):
-  ngưỡng nghi ngờ > 0,45 nên chưa báo. Vòng 3 P4 mở 2 box lo3 (`s01f33:p23` Cyclist, `s03f14:p19`
-  Car) nhưng không phải cặp Cyclist–Car mà luật dùng, nên **câu hỏi vẫn mở**: chưa có ảnh camera nào
-  xác nhận Cyclist lo3 quay ngược thật. Ghi nhận là chỗ chưa kiểm, không tự kết luận.
+  ngưỡng nghi ngờ > 0,45 nên chưa báo. **P4 đã kiểm và đóng câu hỏi ở vòng 3** (3 lượt mở, 0/3 xác
+  nhận): `s03f45:p3` và `s01f33:p6` là box trong hàng cây sau bụi rào, ảnh cam06/cam08 không thấy người
+  hay xe đạp — box ma, hướng không có nghĩa; `s03f14:p25` bị đầu xe che kín nên không đọc được hướng.
+  Vậy 0,41 là **nhiễu từ box rác và xe đạp đỗ**, không phải lỗi cả lô. Ngưỡng > 0,45 giữ nguyên.
+
+  Đo lại để củng cố: bỏ box < 20 điểm (mức chặn `L-XY` đang dùng) thì lo3 **không đổi** (0,412 →
+  0,412, không box nào bị bỏ), còn lo1 giảm 0,257 → 0,214 và lo6 0,370 → 0,333. Box thưa điểm chỉ làm
+  nhiễu lo1/lo6; lo3 cao vì lý do khác, đúng như lượt mở box thấy (vật đỗ, box ma). Vì vậy **không**
+  siết thêm bằng số điểm mà dựa vào lượt mở box.
+
 - **`L-XY` cờ lo1** với bằng chứng mạnh nhất trong các cảnh báo: Cyclist tâm box − tâm điểm
   (+0,22; −0,28) m, 76 % box cùng hướng (n = 58), còn 5 lô kia chỉ 0,01–0,05 m. Đã xác nhận bằng
   cách mở 3 box (xem mục 4) và sửa cả lô.
@@ -119,3 +128,24 @@ chiều: harness giả một mình không đủ.
 
 Lưu ý: lo7 (gieo lỗi yaw) vẫn không bị bắt, nhưng đó là hạn chế của harness — nó gieo yaw ngẫu nhiên
 0 hoặc π nên đảo yaw chỉ xáo lại nhãn, không tạo được lỗi "cả lô quay ngược". Luật `L-YAW` không đổi.
+
+## 6. Hai lỗi trong chính script, tự soát sau khi P4 đóng `L-YAW`
+
+Sửa lúc 16:10–18:20 (12/12).
+
+**Lỗi 1 — lô bị cờ làm mất số của các luật không cờ.** `run()` chỉ ghi `evidence` của luật đã cờ, nên
+lo1 (`L-XY`), lo4 (`L-SIZE`), lo6 (`L-Z`) **không có** số `L-YAW` trong báo cáo. Đúng lúc cần trả lời
+"lo3 0,41 so với các lô khác thế nào" thì chính các lô đó lại mất số. Đã thêm khoá `rules` giữ evidence
+của **mọi** luật cho mọi lô; `evidence` giữ nguyên hình dạng cũ nên `flags.csv` và
+`scripts/make_present.py` không phải đổi. Kết luận 6 lô không đổi.
+
+**Lỗi 2 — đổi tên khoá làm vỡ test có sẵn của repo.** Tôi đổi evidence `L-Z` sang dạng lồng theo class
+(`evidence["car"]["median_base"]`), trong khi test gốc `tests/test_tools.py:73` đọc khoá phẳng
+`median_base_car` của bản starter. Test đỏ, và đây là **lỗi của tôi** chứ không phải test sai — test đó
+do repo cấp. Đã ghi thêm ba khoá phẳng (`median_base_<cls>`, `n_<cls>`, `ref_<cls>`) song song với dict
+theo class, nên cả hai cách đọc đều đúng.
+
+Hai lỗi này không đổi phán quyết nào (`batch_report.json` vẫn lo1 `L-XY`, lo4 `L-SIZE`, lo6 `L-Z`;
+`batch_report_sau_sua.json` sạch cả 6 lô), nhưng chúng chỉ lộ ra khi có người hỏi đúng câu — đáng ghi
+lại hơn là im lặng sửa.
+

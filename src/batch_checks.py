@@ -240,6 +240,10 @@ def batch_rule_base(lot, ctx):
             entry["peer_median_base"] = round(peers[cls]["base"], 3)
             entry["peer_lots"] = peers[cls]["lots"]
         evidence[cls.lower()] = entry
+        # Starter key names, kept so a flag can still be read the way the starter template wrote it.
+        evidence[f"median_base_{cls.lower()}"] = round(median, 3)
+        evidence[f"n_{cls.lower()}"] = len(group)
+        evidence[f"ref_{cls.lower()}"] = ref
         off_ref = abs(median - ref) > Z_REF
         off_ground = bool(grounds) and abs(statistics.median(grounds)) > Z_GROUND
         # No points under the box means the ground test is all we have. Otherwise the base must also sit
@@ -433,16 +437,22 @@ def run(lots, fixed_dir=None):
                              for code in rule(box, ctx))
         entries = []
         evidence = {}
+        flagged = []
         for rule_name, rule in lot_rules:
             result = rule(boxes, ctx)
             if result.get("type") not in LOT_TYPES or not isinstance(result.get("evidence", {}), dict):
                 raise ValueError(f"{rule_name} trả type ngoài {LOT_TYPES} hoặc evidence không phải dict")
             evidence[rule_name] = result.get("evidence", {})
             if result.get("flag"):
-                entries.append({"lot": name, "flag": True, "type": result["type"],
-                                "evidence": result.get("evidence", {}), "rule": rule_name})
+                flagged.append((rule_name, result))
+        for rule_name, result in flagged:
+            # evidence keeps the flagging rule's own numbers, the shape a reader expects. rules carries
+            # every rule, so the numbers behind the rules that stayed silent are not lost on a flagged lot.
+            entries.append({"lot": name, "flag": True, "type": result["type"],
+                            "evidence": result.get("evidence", {}), "rule": rule_name, "rules": evidence})
         # Keep the numbers behind a clean lot too: a verdict of L-NONE is also a claim that needs evidence.
-        report.extend(entries or [{"lot": name, "flag": False, "type": "L-NONE", "evidence": evidence}])
+        report.extend(entries or [{"lot": name, "flag": False, "type": "L-NONE",
+                                   "evidence": evidence, "rules": evidence}])
         table.extend(class_table(name, boxes))
     return report, flags, table
 

@@ -21,15 +21,15 @@ lo2,s04f12,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6b
 lo2,s04f12,p18,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E6,chinh,"47,5 m, 46 điểm; ảnh cam06: box trên rào và bụi cây trước nhà bảo vệ, không có xe"
 lo2,s05f28,p3,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E4,chinh,"21,5 m, box 3,11 × 1,37 × 1,43 gắn nhãn Cyclist; ảnh cam09: là một ô tô SUV đang tới (khối điểm 2,97 × 1,29 m) → sai class"
 lo2,s05f28,p21,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E2,chinh,"32,7 m, 17 điểm, đáy −2,24 so mặt đất −1,43 (−0,80 m), tâm lệch 1,8 m; ảnh cam05: có xe thật sau bụi cỏ nhưng box chìm thấp và lệch (kèm E7)"
-lo3,s01f33,p1,Pedestrian,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s01f33,p18,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s03f45,p4,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s03f45,p8,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s04f59,p1,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s04f59,p6,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s04f59,p17,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s05f12,p29,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s05f24,p7,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
+lo3,s01f33,p1,Pedestrian,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,"T6 QC, 18,0 m, 69 điểm; đáy − mặt đất +0,15 m, lệch tâm 0,06 m, khối điểm 0,58 × 0,87 × 1,26 m so với hộp 0,81 × 0,72 × 1,75 (kích thước hợp Bảng 4.3; rộng điểm 0,87 hơi quá hộp do tay/vật cầm); điểm thấp nhất +0,45 m nên không thấy bàn chân, nhưng khối điểm đúng cỡ người và ở giữa hộp"
+lo3,s01f33,p18,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,E2,nhe,"44,9 m, 24 điểm; đáy − mặt đất +0,58 m > 0,3 m → E2; nhưng vành mặt đất p10–p90 trải 2,23 m ở 45 m nên số đo kém chắc — lấy p10 làm mặt đất vẫn còn +0,40 m; mức nhe vì xa và thưa điểm"
+lo3,s03f45,p4,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,E6,chinh,"24,9 m, 70 điểm; toàn bộ điểm nằm trên +0,55 m so với mặt đất và cột điểm cao tới 4,94 m, rộng 1,10 × 1,03 m — là bụi cây/hàng rào chứ không phải người đi xe; đáy hộp +0,63 m → E6"
+lo3,s03f45,p8,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,"32,2 m, 32 điểm; khối điểm 1,75 × 0,51 m khớp hộp 1,79 × 0,50; đáy − mặt đất +0,19 m, lệch tâm 0,08 m; 29 % điểm ở trên đỉnh hộp (+1,86 tới +3,38 m) là cây phía sau, không phải vật trong hộp"
+lo3,s04f59,p1,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,"21,6 m, 93 điểm; đáy − mặt đất −0,06 m, lệch tâm 0,09 m, khối điểm 1,49 × 0,52 m nằm gọn trong hộp 1,88 × 0,66, điểm từ +0,05 tới +1,58 m"
+lo3,s04f59,p6,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,E6,chinh,"21,4 m, 69 điểm; cả khối điểm chỉ cao 0,03–0,86 m trên mặt đất (68/69 điểm dưới 0,3 m trong khi hộp cao 1,49 m) — là mảng mặt đường/bụi thấp, không có thân xe; tâm hộp lệch 1,91 m → E6"
+lo3,s04f59,p17,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,"46,0 m, 36 điểm; đáy − mặt đất −0,24 m (trong ngưỡng 0,3 m), khối điểm 4,05 × 1,55 m nằm trong hộp 4,53 × 1,87, điểm −0,09…+1,31 m"
+lo3,s05f12,p29,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,E2,chinh,"38,0 m, 35 điểm; đáy − mặt đất +0,67 m > 0,3 m và vành mặt đất p10 chỉ lệch 0,04 m so với ground nên số đo đáng tin → E2; khối điểm 1,41 × 2,34 m có thể lẫn vật bên cạnh"
+lo3,s05f24,p7,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,"24,1 m, 370 điểm; đáy − mặt đất +0,15 m, khối điểm 4,26 × 1,71 m khớp hộp 4,69 × 1,74, điểm 0,07–1,62 m; lệch tâm 1,28 m là đặc tính Car cả lô (trung vị 1,17 m)"
 lo4,s02f06,p13,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,P3,OK,,"xem ảnh: xe; lưu ý LiDAR trong box chỉ là lớp phẳng cao 0,03 m (58 điểm), số và ảnh chưa khớp"
 lo4,s02f06,p21,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,P3,E6,chinh,"xem ảnh: box ma; 28,1 m, 40 điểm"
 lo4,s02f06,p27,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,P3,E6,chinh,"tâm box cách cảm biến 0,5 m: nằm trên chính xe ghi (TK-07), không camera nào thấy; chấm theo vị trí và LiDAR"
