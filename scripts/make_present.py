@@ -156,6 +156,7 @@ def table(fig, rect, header, rows, widths, fontsize=10, wraps=None):
     unit = 1.0 / (sum(lines) + 1.5)
     for (r, c), cell in t.get_celld().items():
         cell.set_edgecolor("#bbb")
+        cell.PAD = 0.03
         if r == 0:
             cell.set_height(unit * 1.5)
             cell.set_facecolor("#e8eef7")
@@ -260,7 +261,7 @@ def slide4(pdf, diag, qc):
         qc_txt = qcs[lot] + (f"; thiếu: {v['qc_shortfall']}" if v.get("qc_shortfall") else "")
         rows.append([lot, verdict, v.get("root_cause", "") or "—", qc_txt, v.get("evidence", "")])
     table(fig, [0.04, 0.33, 0.92, 0.55], ["Lô", "Quyết định", "Nguyên nhân gốc", "QC (qc.csv)", "Vì sao giữ / đổi (số liệu)"],
-          rows, [0.05, 0.1, 0.1, 0.15, 0.6], fontsize=9, wraps=[5, 11, 11, 18, 96])
+          rows, [0.05, 0.1, 0.1, 0.15, 0.6], fontsize=8, wraps=[5, 11, 11, 20, 104])
     fig.text(0.04, 0.27, "Điều tôi bỏ sót / chưa kiểm", fontsize=15, weight="bold")
     bullets(fig, 0.04, 0.22, MANUAL["missed"], fontsize=11, width=150, step=0.038)
     pdf.savefig(fig)
