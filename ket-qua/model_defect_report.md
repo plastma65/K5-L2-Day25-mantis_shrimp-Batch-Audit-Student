@@ -1,6 +1,6 @@
 # Báo cáo lỗi model · Nhóm MANTIS-SHRIMP
 
-> NHÁP (P3) · cập nhật sau vòng 3 (lo1, lo2, lo4, lo6) và sau khi P1 chốt nguyên nhân gốc trong `diagnosis.json`.
+> P3 · cập nhật 16:20 ngày 12/12 theo `audit_log.csv` (28 lượt) và nguyên nhân gốc trong `diagnosis.json`.
 
 ## 1. Tóm tắt
 
@@ -54,6 +54,8 @@ Nhận xét (số đo):
 - **Car lệch tâm xy ở mọi lô** (+0,03…+0,63 m, P2 đo ở lo2 `s04f12:p19`): do LiDAR chỉ quét mặt gần của xe, không phải lỗi lô; chưa đo lại bằng cách khác.
 - **Pedestrian** ở lo3, lo4, lo6 (5–7 box) và **Bus** lo2 (4 box): dưới 8 box, không kết luận cả lô, chưa mở box nào.
 - **Truck** lo2 (8 box trong 50 m): không có lô khác để so, chỉ so Bảng 4.3.
-- **L-YAW:** cao nhất lo3 Cyclist 0,41 (n=17), dưới ngưỡng 0,45; chưa mở camera để kiểm hướng.
+- **L-YAW:** cao nhất lo3 Cyclist 0,41 (n=17), dưới ngưỡng 0,45; P4 mở 3 box lo3 để kiểm, 0/3 xác nhận. Các lô khác chưa mở box để kiểm hướng.
+- **lo5:** chưa mở box nào (vòng 2 và vòng 3) tại thời điểm viết; kết luận `L-NONE` mới dựa trên script.
+- **lo4:** chưa có lượt vòng 3 xác minh bản sửa `L-SIZE`.
 - Box > 50 m: không thuộc phạm vi đánh giá.
 - Lỗi lẻ E5 (thiếu box): script không phát hiện được, chỉ thấy khi mở frame; chưa có lượt dành riêng.
