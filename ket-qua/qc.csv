@@ -1,26 +1,26 @@
 lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
-lo1,s01f29,p4,Car,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,,,,
-lo1,s01f59,p1,Cyclist,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,,,,
-lo1,s01f59,p18,Cyclist,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,,,,
-lo1,s03f21,p13,Car,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,,,,
-lo1,s03f21,p17,Car,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,,,,
-lo1,s03f21,p25,Cyclist,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,,,,
-lo1,s04f15,p10,Car,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,,,,
-lo1,s05f39,p3,Cyclist,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,,,,
-lo1,s05f39,p8,Car,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,,,,
-lo1,s05f39,p12,Car,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,,,,
-lo1,s05f39,p35,Car,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,,,,
-lo2,s01f05,p3,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f05,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f44,p28,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s02f22,p13,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s02f22,p16,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s03f33,p5,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s04f12,p2,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s04f12,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s04f12,p18,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s05f28,p3,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s05f28,p21,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
+lo1,s01f29,p4,Car,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,P1,E6,chinh,"28,9 m, 0 điểm trong box; ảnh cam06: box sau hàng rào và bụi cây, không có xe"
+lo1,s01f59,p1,Cyclist,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,P1,E6,chinh,"18,5 m, 157 điểm thành cột cao 2,39 m trên mặt đất (cao hơn người đi xe), đáy +0,87 m; ảnh cam08 không có người: cột/thân cây"
+lo1,s01f59,p18,Cyclist,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,P1,E6,chinh,"23,2 m, 108 điểm thành cột cao 2,25 m, đáy +0,50 m; ảnh cam08 không có người đi xe: cột/thân cây"
+lo1,s03f21,p13,Car,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,P1,OK,,"42,6 m, 13 điểm, khối điểm 2,33 × 1,33 m cỡ xe; bị một SUV gần che trong ảnh cam06, không thấy rõ nhưng không có dấu hiệu sai"
+lo1,s03f21,p17,Car,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,P1,OK,,"27,5 m, 26 điểm, khối điểm 3,89 × 1,43 m, đáy −0,15 m; ảnh cam05: nằm ở chỗ có xe đỗ gần ngã tư"
+lo1,s03f21,p25,Cyclist,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,P1,OK,,"25,1 m, 88 điểm, khối điểm 1,65 × 0,91 × 1,53 m, đáy −0,14 m, tâm lệch (+0,03; −0,09) sau sửa L-XY; ảnh cam09 không thấy rõ người (có thể lệch thời gian ảnh) nhưng LiDAR đúng cỡ Cyclist"
+lo1,s04f15,p10,Car,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,P1,E6,chinh,"27,4 m, 1 điểm trong box; ảnh cam08: box trên hàng rào và tường xanh công trình, không có xe"
+lo1,s05f39,p3,Cyclist,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,P1,E6,chinh,"25,3 m, 100 điểm nhưng khối điểm chỉ cao 0,77 m, đáy −0,44 m; ảnh cam05: box trong bụi cây cạnh đường, không có người"
+lo1,s05f39,p8,Car,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,P1,E6,chinh,"29,3 m, 41 điểm, đỉnh khối điểm 1,10 m; ảnh cam06: box trong bụi cây, không có xe"
+lo1,s05f39,p12,Car,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,P1,OK,,"32,1 m, 84 điểm, khối điểm 2,88 × 1,48 × 1,26 m, đáy +0,09 m; ảnh cam07: sau bụi cây có xe đỗ, chưa chắc nhưng cỡ khớp xe"
+lo1,s05f39,p35,Car,291c9fd56af4075843080d7d79014e471a76cd3b849cfae4a58f1fc77f106441,P1,E6,chinh,"33,3 m, 50 điểm, đỉnh khối điểm 0,95 m; ảnh cam09: box trên dải bụi cây, không có xe"
+lo2,s01f05,p3,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E6,chinh,"22,4 m, 23 điểm, box 2,45 × 0,78 × 1,15 lơ lửng +0,76 m; ảnh cam07: trước tán cây, không có người đi xe"
+lo2,s01f05,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E6,chinh,"46,8 m, box 4,60 × 2,49 × 2,58 m; ảnh cam05: hàng rào và bụi cây cạnh chòi bảo vệ, không có xe"
+lo2,s01f44,p28,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"13,6 m, 136 điểm, khối điểm 0,60 × 0,53 × 1,36 m, đỉnh 1,67 m, đáy +0,18 m: cỡ người"
+lo2,s02f22,p13,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E4,chinh,"19,3 m, 68 điểm, khối điểm 0,52 × 0,56 × 1,39 m; ảnh cam07: xe máy đỗ trùm chăn chắn gió trên vỉa hè, không có người"
+lo2,s02f22,p16,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E6,chinh,"38,3 m, 28 điểm; ảnh cam06: box trên bảng quảng cáo nhà chờ xe buýt sau một xe gần, không có xe"
+lo2,s03f33,p5,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E6,chinh,"33,3 m, 88 điểm, khối điểm 1,93 × 1,80 m, đỉnh 1,27 m; ảnh cam06: box trong hàng rào cây đỏ, không có xe"
+lo2,s04f12,p2,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E6,chinh,"41,5 m, 47 điểm; ảnh cam06: box trên bãi cỏ, bụi cây sau rào, không có xe"
+lo2,s04f12,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E6,chinh,"14,6 m, 866 điểm nhưng là mặt tường xanh công trình sau rào (khối điểm 4,46 × 1,50 m phẳng theo tường); ảnh cam08 không có xe"
+lo2,s04f12,p18,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E6,chinh,"47,5 m, 46 điểm; ảnh cam06: box trên rào và bụi cây trước nhà bảo vệ, không có xe"
+lo2,s05f28,p3,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E4,chinh,"21,5 m, box 3,11 × 1,37 × 1,43 gắn nhãn Cyclist; ảnh cam09: là một ô tô SUV đang tới (khối điểm 2,97 × 1,29 m) → sai class"
+lo2,s05f28,p21,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E2,chinh,"32,7 m, 17 điểm, đáy −2,24 so mặt đất −1,43 (−0,80 m), tâm lệch 1,8 m; ảnh cam05: có xe thật sau bụi cỏ nhưng box chìm thấp và lệch (kèm E7)"
 lo3,s01f33,p1,Pedestrian,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
 lo3,s01f33,p18,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
 lo3,s03f45,p4,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
