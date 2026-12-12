@@ -31,7 +31,10 @@ GROUP = "MANTIS-SHRIMP"
 # ---- Phần chữ điền tay (sau T7–T8). Mỗi dòng nên có số. ----
 MANUAL = {
     "missed": [
-        "(điền sau khi Coach công bố đáp án ở T7)",
+        "(bổ sung sau khi Coach công bố đáp án ở T7)",
+        "Chưa kiểm: đáy Car lo5 +0,14 m chưa xác nhận trên xe thật: cả 5 box mở ở lo5 (vòng 2, 3) đều là box ma lẻ, chỉ dựa số đo cả lô",
+        "Chưa kiểm: lo4 sau scale 1,176 không có box mở nào xác nhận trực tiếp (2 box vòng 3 là lỗi lẻ); chỉ dựa đo cả lô box/khối điểm 1,03 → 1,20 (5 lô kia 1,15–1,29)",
+        "L-YAW lo3: mở 3 Cyclist, 0/3 xác nhận, 1 box bị che không xác định hướng",
     ],
     "false_alarms": [
         "rule_base (E2) cờ 400 box ở cả 6 lô: vỉa hè, nền dốc lệch +0,15 m ở lo4, lo5 (lo6 +0,60 m)",
@@ -42,11 +45,13 @@ MANUAL = {
     "misses": [
         "E5 thiếu box, E6 box ma, E4 sai class: script chỉ đọc hình học",
         "L-YAW lo3 tỉ lệ ngược 0,41 (lô khác 0,13–0,37) dưới ngưỡng 0,45: còn mở, cần camera",
+        "Box trên chính xe ghi: 31 box tâm < 2,5 m ở cả 6 lô (TK-07), không luật nào bắt; Day 24 pre-label cũng có 19",
     ],
     "lesson": [
         "Model đúng ở số đông nhưng sai đều cả lô thì nhìn từng box sẽ không thấy: lo4 Car 0 % trong Bảng 4.3 so với 51–69 % ở 5 lô kia; lo6 đáy +0,52 m so với +0,03…+0,21 m.",
         "Luôn so một lô với các lô khác của cùng model trước khi tin, rồi mở ≥ 2/3 box để xác nhận.",
         "Ngược lại, cờ từng box (400 cờ E2) không phải bằng chứng lỗi cả lô: phải có số so lô khác.",
+        "Sửa xong cả lô vẫn còn lỗi lẻ nhiều (box ma E6 ở mọi lô, kể cả box trên xe ghi): quyết định lô dựa trên so lô khác, lỗi lẻ ghi phiếu.",
     ],
 }
 
@@ -226,21 +231,36 @@ def slide3(pdf, diag, before):
     plt.close(fig)
 
 
-def slide4(pdf, diag):
+def qc_summary(qc: list[dict]) -> dict[str, str]:
+    """'lỗi/đã chấm' và mã nhiều nhất cho mỗi lô, chỉ tính dòng đã có reviewer và code."""
+    out = {}
+    for lot in LOTS:
+        done = [r for r in qc if r["lot"] == lot and r.get("reviewer", "").strip() and r.get("code", "").strip()]
+        if not done:
+            out[lot] = "chưa chấm"
+            continue
+        errs = Counter(r["code"].strip().upper() for r in done if r["code"].strip().upper() != "OK")
+        top = ", ".join(f"{c} {n}" for c, n in errs.most_common(2))
+        out[lot] = f"{sum(errs.values())}/{len(done)} lỗi" + (f" ({top})" if top else "")
+    return out
+
+
+def slide4(pdf, diag, qc):
     fig = new_slide(pdf, 4, "Quyết định, nguyên nhân gốc, điều bỏ sót")
     lots = final_verdicts(diag)
+    qcs = qc_summary(qc)
     rows = []
     for lot in LOTS:
         v = lots.get(lot, {})
         verdict = v.get("verdict") or "chưa chốt"
         if v.get("revised"):
             verdict += " (đổi)"
-        rows.append([lot, verdict, v.get("root_cause", "") or "—", v.get("qc_shortfall", "") or "",
-                     v.get("evidence", "")])
-    table(fig, [0.04, 0.33, 0.92, 0.55], ["Lô", "Quyết định", "Nguyên nhân gốc", "QC thiếu", "Vì sao giữ / đổi (số liệu)"],
-          rows, [0.05, 0.11, 0.12, 0.1, 0.62], fontsize=9, wraps=[5, 12, 12, 12, 100])
-    fig.text(0.04, 0.27, "Điều tôi bỏ sót", fontsize=15, weight="bold")
-    bullets(fig, 0.04, 0.22, MANUAL["missed"], fontsize=12, width=140, step=0.045)
+        qc_txt = qcs[lot] + (f"; thiếu: {v['qc_shortfall']}" if v.get("qc_shortfall") else "")
+        rows.append([lot, verdict, v.get("root_cause", "") or "—", qc_txt, v.get("evidence", "")])
+    table(fig, [0.04, 0.33, 0.92, 0.55], ["Lô", "Quyết định", "Nguyên nhân gốc", "QC (qc.csv)", "Vì sao giữ / đổi (số liệu)"],
+          rows, [0.05, 0.1, 0.1, 0.15, 0.6], fontsize=9, wraps=[5, 11, 11, 18, 96])
+    fig.text(0.04, 0.27, "Điều tôi bỏ sót / chưa kiểm", fontsize=15, weight="bold")
+    bullets(fig, 0.04, 0.22, MANUAL["missed"], fontsize=11, width=150, step=0.038)
     pdf.savefig(fig)
     plt.close(fig)
 
@@ -276,7 +296,7 @@ def main() -> int:
         slide1(pdf, diag, before, after, fixes)
         slide2(pdf, audit)
         slide3(pdf, diag, before)
-        slide4(pdf, diag)
+        slide4(pdf, diag, load_csv("qc.csv"))
         slide5(pdf)
     print(f"đã ghi {a.out} (5 slide)")
     return 0
