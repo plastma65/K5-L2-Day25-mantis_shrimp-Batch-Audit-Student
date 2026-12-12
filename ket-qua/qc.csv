@@ -50,12 +50,12 @@ lo5,s04f58,p5,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b
 lo5,s04f58,p10,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,"24,7 m, 55 điểm; box 1,85 x 0,76 x 1,76 vs khối điểm 1,60 x 0,58 x 1,51; đáy +0,01 m, lệch tâm 0,03 m"
 lo5,s05f19,p11,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,"12,8 m, 943 điểm; box 4,53 x 1,78 x 1,43 vs khối điểm 4,33 x 1,66 x 1,33; đáy +0,15 m"
 lo5,s05f19,p26,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E6,chinh,"20,3 m, box trùm làn đường trống; 152 điểm là bụi cây bên phải (lệch tâm −0,91; +1,22 m), ảnh không có xe: box ma"
-lo6,s01f43,p5,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,,,,
-lo6,s01f43,p12,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,,,,
-lo6,s01f56,p2,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,,,,
-lo6,s01f56,p6,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,,,,
-lo6,s01f56,p28,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,,,,
-lo6,s02f34,p30,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,,,,
-lo6,s03f57,p14,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,,,,
-lo6,s03f57,p32,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,,,,
-lo6,s05f41,p22,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,,,,
+lo6,s01f43,p5,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,E4,chinh,"10,8 m, 476 điểm; khối điểm 1,69 x 0,69 x 1,49 là mặt sau một xe con màu tối (ảnh cam01), không có Car box nào ôm xe này: sai class Car → Cyclist, kích thước cũng là cỡ Cyclist"
+lo6,s01f43,p12,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,OK,,"30,7 m, score 0,93, 131 điểm; box 4,50 x 1,86 x 1,40, khối điểm cao 1,37 m, đáy − mặt đất +0,07 m; lệch tâm (+0,96; +0,33) do LiDAR chỉ quét mặt gần (lô nào cũng vậy); ảnh cam05 bị xe gần che nên chỉ dựa LiDAR"
+lo6,s01f56,p2,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,E6,chinh,"18,4 m, 92 điểm, đáy − mặt đất +0,39 m, đỉnh khối điểm 2,19 m (quá cao cho người đi xe); ảnh cam06 phần box nhô trên nóc xe phía trước chỉ thấy nhà, cột: nghi box ma trên cột/biển, chưa chắc 100 %"
+lo6,s01f56,p6,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,E6,chinh,"14,3 m, 213 điểm, đỉnh khối điểm 1,93 m; ảnh cam08: box nằm trên bụi cây và thân cây sau bó vỉa, không có người hay xe đạp: box ma (cùng kiểu TK-06)"
+lo6,s01f56,p28,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,E6,chinh,"box trên chính xe ghi (TK-07): tâm cách cảm biến 0,6 m, 439 điểm, khối điểm 2,03 x 1,10 x 0,64 m, không camera nào thấy"
+lo6,s02f34,p30,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,E6,chinh,"39,3 m, 24 điểm, không đo được mặt đất; ảnh cam08: box nằm trong hàng rào cây ven đường, không có người hay xe đạp: box ma"
+lo6,s03f57,p14,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,E6,chinh,"44,2 m, 34 điểm, đỉnh khối điểm chỉ 0,39 m trên mặt đất (Car cao ~1,5 m), đáy box −0,61 m dưới mặt đất; ảnh cam05 là hàng rào cây: không có xe, box ma"
+lo6,s03f57,p32,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,E6,chinh,"12,9 m, 164 điểm, đáy − mặt đất +0,53 m sau dz −0,45; có Cyclist p3 cách 0,9 m nên nghi box trùng; ảnh cam01 phần box nhô trên nóc xe phía trước không thấy người: box thừa, chưa chắc 100 %"
+lo6,s05f41,p22,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,E4,chinh,"6,2 m, 881 điểm là thân xe buýt (ảnh cam09, khối điểm cao 1,60 m, đáy +0,50 m); không có box Bus nào quanh đó: model gán một mảng thân xe buýt là Cyclist (sai class, sai cỡ) và bỏ sót xe buýt (E5); khớp nghi ngờ của P1 ở vòng 2"
