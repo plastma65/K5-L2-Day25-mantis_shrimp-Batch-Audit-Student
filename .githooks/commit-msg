@@ -1,0 +1,12 @@
+#!/bin/sh
+# Chặn trailer "Co-authored-by" trong commit message.
+# Bật một lần cho repo này:  git config core.hooksPath .githooks
+# Không có trailer này thì không có tác nhân nào ngoài chính bạn xuất hiện trong lịch sử.
+
+msg_file="$1"
+if grep -qiE '^[[:space:]]*co-authored-by[[:space:]]*:' "$msg_file"; then
+    echo "Từ chối commit: message còn dòng 'Co-authored-by:'." >&2
+    echo "Xóa dòng đó rồi commit lại (repo này không dùng trailer đồng tác giả)." >&2
+    exit 1
+fi
+exit 0
