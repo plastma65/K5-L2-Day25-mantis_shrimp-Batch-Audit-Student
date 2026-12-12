@@ -6,7 +6,7 @@ Nhóm MANTIS-SHRIMP · vai P3: nhật ký `audit_log.csv`, `fix_log.csv`, sổ n
 
 | Phần | Kết luận của tôi | Dấu hiệu tôi nhìn thấy | Cần xem thêm gì, làm gì tiếp |
 | --- | --- | --- | --- |
-| T1 · Frame đo mốc đối chiếu | _(điền)_ | | |
+| T1 · Frame đo mốc đối chiếu | Sửa pre-label rẻ hơn vẽ mới, nhưng một lượt sửa nhanh chỉ dựa LiDAR là chưa đủ | `s03f58`: pre-label → Day 24 v1 công 3,8 so với vẽ mới 8 (tiết kiệm 52,5 %); bản sửa nhanh của nhóm → v1 còn 4,8 | Xem ảnh camera trước khi xoá hoặc giữ box; soát vật bị thiếu (Bus 12,7 m, E5) |
 | Lô của tôi ở vòng 1 (lo4) | Nghi `L-SIZE` trên Car | Car 3,54 × 1,49 × 1,27 m, nhỏ hơn các lô khác 12–15 %; 0 % trong Bảng 4.3 (lô khác 51–69 %); Cyclist bình thường | Vòng 2 (P4) mở 3 Car gần, thử scale 1,176 giữ đáy → P4 xác nhận 2/3, sau sửa 64 % trong bảng, hết L-SIZE |
 | Lô của tôi ở vòng 2 (lo3) | `L-NONE`, không sửa | Script: Car 4,02 × 1,74 × 1,50 (lệch ≤ 1 %), đáy − mặt đất +0,049. Mở 3 box: `s03f14:p19` xe thật nhưng đáy nổi +0,49 m (E2); `s01f33:p3` box trên không, không có người đi xe (E6); `s03f14:p10` OK. Hai lỗi khác kiểu → lỗi lẻ | Vòng 3 lo3 (P4) mở 2 box khác |
 | Lô của tôi ở vòng 3 (lo1, lo2) | lo2: giữ `L-NONE`. lo1: giữ sửa theo bằng chứng vòng 2, vòng 3 chưa xác minh được | lo2: `s02f22:p19`, `s01f44:p10` đáy +0,23 / +0,03 m, OK. lo1: `s05f39:p31` (hàng rào), `s01f59:p25` (gương ô tô), `s05f39:p39` (cây) đều là box ma E6; `s04f15:p3` chưa chốt được vật | Đội model lọc box Cyclist ma ở lo1; khi QC soát thêm Cyclist lo1 |
