@@ -27,6 +27,9 @@ Nhóm MANTIS-SHRIMP · vai P2: Script (`src/batch_checks.py`, `batch_report*.jso
   `batch_report_sau_sua.json` đủ 6 lô; `ket-qua/flags.csv` 516 cờ box; `python -m labkit
   --checkpoint script --data data` đạt. Kết quả lô: lo1 `L-XY`, lo4 `L-SIZE`, lo6 `L-Z`
   (sau sửa `dz` −0,45 thành `L-NONE`), lo2/lo3/lo5 `L-NONE`.
+- Tạo task CVAT lo3: `D25-MANTIS-SHRIMP-lo3` = task 78, đẩy 183 cuboid (183 có `pp_id`/`pp_score`/`warn`).
+- Môi trường: cài `cvat-sdk==2.83.0` cho khớp CVAT 2.83.0; `check_setup.py --data data
+  --cvat-url http://localhost:8080` báo "Sẵn sàng".
 
 ## Exit ticket
 
