@@ -13,7 +13,7 @@ Nhóm MANTIS-SHRIMP · vai P3: nhật ký `audit_log.csv`, `fix_log.csv`, sổ n
 | Một cảnh báo của script mà tôi cho là nhầm | Cờ `L-Z` của luật mẫu ở lo3 | Luật mẫu so đáy với mốc README; so với mặt đất quanh box thì lo3 thấp nhất các lô (Car +0,049 m) | Dùng thêm điều kiện `ground_z` (mục 5 `audit_plan.md`) |
 | Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | lo1 `s05f39:p31` (`pp_id` 983, Cyclist) | Sau sửa, tâm box chỉ lệch tâm điểm 0,10 m nên trên số trông đúng; ảnh cho thấy box nằm trên hàng rào → E6, phải xoá | Số khớp điểm chưa đủ, phải xem ảnh vật trong box |
 
-Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu: _(điền sau T7)_
+Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu: Tôi đổi cách xác minh: không còn coi box khớp điểm LiDAR là box đúng, phải xem ảnh, vì `lo1 s05f39:p39` chỉ lệch tâm 0,07 m nhưng là cây. Tôi vẫn phân vân về bản sửa `L-XY` của lo1: ở vòng 3 chỉ 1/4 box Cyclist tôi mở là xe thật, nên mẫu xác nhận còn nhỏ.
 
 ## Exit ticket
 
