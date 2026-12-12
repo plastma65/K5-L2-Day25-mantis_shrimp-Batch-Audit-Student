@@ -42,14 +42,14 @@ lo4,s04f07,p2,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a31
 lo4,s04f07,p6,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,,,,
 lo4,s04f27,p2,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,,,,
 lo4,s05f09,p4,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,,,,
-lo5,s01f18,p10,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s01f40,p2,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s02f33,p10,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s04f58,p3,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s04f58,p5,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s04f58,p10,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s05f19,p11,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s05f19,p26,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
+lo5,s01f18,p10,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E6,nhe,"34,4 m, chỉ 1 điểm trong box; ảnh: box nằm sau một xe gần che khuất, không thấy vật: nghi box ma hoặc vật bị che hoàn toàn, chưa chắc"
+lo5,s01f40,p2,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E2,nhe,"39,9 m, 32 điểm (khối 2,31 x 0,50 x 0,92, chỉ một phần); đáy −0,87 m, cao hơn đáy Car tham chiếu −1,74 khoảng 0,9 m; xe gần che, không đo được mặt đất"
+lo5,s02f33,p10,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E6,chinh,"8,3 m, box trùm làn đường trống; 578 điểm là mặt đường và thân cây, đỉnh khối điểm chỉ 0,90 m, đáy box −0,40 m dưới mặt đất; ảnh cam không có xe: box ma"
+lo5,s04f58,p3,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,"7,5 m, score 0,94; box 4,67 x 1,84 x 1,47 vs khối điểm 4,43 x 1,81 x 1,46; đáy +0,20 m"
+lo5,s04f58,p5,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,"9,5 m, score 0,94; box 4,46 x 1,73 x 1,43 vs khối điểm 4,07 x 1,67 x 1,28; đáy +0,18 m; lệch tâm 1,25 m dọc xe do LiDAR chỉ quét mặt gần"
+lo5,s04f58,p10,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,"24,7 m, 55 điểm; box 1,85 x 0,76 x 1,76 vs khối điểm 1,60 x 0,58 x 1,51; đáy +0,01 m, lệch tâm 0,03 m"
+lo5,s05f19,p11,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,"12,8 m, 943 điểm; box 4,53 x 1,78 x 1,43 vs khối điểm 4,33 x 1,66 x 1,33; đáy +0,15 m"
+lo5,s05f19,p26,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E6,chinh,"20,3 m, box trùm làn đường trống; 152 điểm là bụi cây bên phải (lệch tâm −0,91; +1,22 m), ảnh không có xe: box ma"
 lo6,s01f43,p5,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,,,,
 lo6,s01f43,p12,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,,,,
 lo6,s01f56,p2,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,,,,
