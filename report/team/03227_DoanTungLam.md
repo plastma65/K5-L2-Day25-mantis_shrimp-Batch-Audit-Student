@@ -1,0 +1,20 @@
+# Báo cáo cá nhân · Day 25 · P4 (QC) · Doãn Tùng Lâm · 03227 (MSSV 2A202603227)
+
+Nhóm MANTIS-SHRIMP · vai P4: QC (rút mẫu ≥ 60 box, `qc.csv`, `decision.md`); giữ task lo5 (CVAT task 41, 182 box); vòng 1 lo5, vòng 2 lo4, vòng 3 lo3.
+
+## Phiếu cá nhân (điền trước T7)
+
+| Phần | Kết luận của tôi | Dấu hiệu tôi nhìn thấy | Cần xem thêm gì, làm gì tiếp |
+| --- | --- | --- | --- |
+| T1 · Frame đo mốc đối chiếu | Không đo T1 (P1, P5 làm); tôi dùng kết quả `prelabel_report.md`: pre-label tiết kiệm 52,5 % công | Model đáng tin ở Car gần, yếu ở Cyclist và vật lớn hiếm | Khi QC, xem kỹ Cyclist và box xa |
+| Lô của tôi ở vòng 1 (lo5) | Nghiêng `L-NONE`; chưa đủ căn cứ cho lỗi cả lô | Car (n = 123): đáy − mặt đất +0,14 m (4 lô sạch +0,05…+0,09, lo6 +0,52), dưới ngưỡng 0,15; 69 % trong Bảng 4.3 (cao nhất 6 lô); tâm box − tâm điểm 0,01 m; yaw ngược 0,31 (lô khác 0,22–0,38). Cyclist (n = 49): +0,03 m, 94 % trong bảng, lệch tâm 0,02 m. Pedestrian đáy +0,49 m nhưng chỉ 10 box, và điểm thấp nhất trong box cũng cao hơn mặt đất ~như đáy box (ví dụ `s02f33:p18` đáy +1,06, điểm thấp nhất +1,50) nên box bám đúng vật, không phải box lơ lửng | Vòng 2 (P5) mở 3 box ngẫu nhiên, trong đó 1 Car để kiểm đáy +0,14 m và 1 Pedestrian cao (`s02f33:p18` hoặc `s05f19:p7`) xem có phải E4 (vật trên xe/bục) không; 6/10 Pedestrian dài > 0,9 m là E3 lẻ, ghi phiếu |
+| Lô của tôi ở vòng 2 (lo4) | _(điền sau vòng 2)_ | | |
+| Lô của tôi ở vòng 3 (lo3) | _(điền sau vòng 3)_ | | |
+| Một cảnh báo của script mà tôi cho là nhầm | _(điền sau khi có `batch_report.json`)_ | | |
+| Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | _(điền sau QC)_ | | |
+
+Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu: _(điền sau T7)_
+
+## Exit ticket
+
+_(điền sau T8)_
