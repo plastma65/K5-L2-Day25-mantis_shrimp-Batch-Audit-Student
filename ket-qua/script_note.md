@@ -17,16 +17,20 @@ các lô còn lại** cùng class, vì lỗi chung của model thì lô nào cũ
 
 | Quy tắc | Đo gì | Ngưỡng cảnh báo | Mã |
 | --- | --- | --- | --- |
-| `batch_rule_base` | trung vị đáy box (z − h/2) theo class | lệch đáy tham chiếu README > 0,25 m **và** \|đáy − `ground_z`\| > 0,30 m **và** \|đáy − p10 điểm trong footprint\| > 0,30 m | `L-Z` |
+| `batch_rule_base` | trung vị đáy box (z − h/2) theo class | lệch đáy tham chiếu README > 0,25 m **và** \|đáy − `ground_z`\| > 0,30 m **và** \|đáy − p10 điểm trong footprint\| lệch lô khác > 0,30 m | `L-Z` |
 | `batch_rule_size` | trung vị dài/rộng/cao, tỉ lệ box trong Bảng 4.3 | một cạnh lệch > 8 % so với lô khác **và** tỉ lệ trong bảng < 0,3 hoặc thấp hơn lô khác ≥ 0,2, cần ≥ 3 lô so sánh | `L-SIZE` |
 | `batch_rule_xy` | trung vị (tâm box − tâm điểm trong box), Cyclist + Pedestrian, box ≥ 20 điểm | độ dài > 0,2 m, cùng hướng ≥ 60 % box **và** > 1,25 × lô khác | `L-XY` |
 | `batch_rule_yaw` | tỉ lệ Cyclist lệch yaw > 135° so với Car gần nhất trong 8 m | > 0,45 với ≥ 8 cặp **và** cao hơn lô khác ≥ 0,2 | `L-YAW` |
 
 Điều kiện thứ ba của `L-Z` quan trọng vì hai lý do. Thứ nhất, mặt đất lấy trong vành 0–4 m quanh box,
 nên box đứng trên **vỉa hè** trông như bị nâng: lo1 Cyclist có đáy − mặt đất +0,21 m (nghi oan) nhưng
-box bám đúng khối điểm. Thứ hai, phép đo này **không lọc theo z**, lấy p10 của điểm nằm trong
-footprint, nên box bị nâng không thể che mất mặt đường bên dưới nó — nếu lọc theo z thì đúng cái lỗi
-cần bắt lại tự che mình (xem mục 5). Số tham chiếu: lô sạch −0,47…+0,03 m; lo6 trước sửa +0,12…+0,18 m.
+box bám đúng khối điểm. Thứ hai, phép đo này **không lọc theo z** — lấy p10 của điểm nằm trong
+footprint — nên box bị nâng không thể che mất mặt đường bên dưới nó; nếu lọc theo z thì đúng cái lỗi
+cần bắt lại tự che mình, và độ lệch đo được chỉ còn một nửa (xem mục 5).
+
+Đại lượng này là số tuyệt đối nên phải **so với lô khác**, không so với 0: p10 của điểm dưới một vật
+đã cao hơn mặt đường sẵn. Trên dữ liệu thật, lô sạch lệch −0,13…+0,26 m so với lô khác, còn lo6
+trước sửa lệch +0,58 m.
 
 `L-YAW` chỉ là **dấu hiệu**: giao thông hai chiều cũng cho tỉ lệ cao, nên phải xem ảnh camera
 ít nhất 2 box trước khi kết luận (mục 4 của kế hoạch).
@@ -103,6 +107,12 @@ Chính lần đó lộ ra lỗi trong luật của tôi: điều kiện thứ ba
 tức box bị nâng chỉ nhìn thấy nửa trên của khối điểm, nên độ lệch đo được bị giảm đúng một nửa —
 0,55 m gieo vào chỉ còn 0,248 m, dưới ngưỡng 0,30. Đã đổi sang p10 của điểm trong footprint **không
 lọc z**: cùng dữ liệu giả cho +0,58 m, vượt ngưỡng rõ ràng.
+
+Nhưng bản sửa đầu tiên vẫn sai ở chỗ khác, và chỉ dữ liệu **thật** mới lộ ra: tôi so p10 đó với ngưỡng
+tuyệt đối 0,30 m, trong khi p10 của điểm dưới một vật đã cao hơn mặt đường sẵn. Kết quả là lo6 thật
+trước sửa chỉ lệch +0,18 m và **không còn bị bắt** — luật mất đúng ca nó phải bắt. Đã đổi sang so với
+trung vị của 5 lô còn lại: lo6 lệch +0,58 m, lô sạch chỉ −0,13…+0,26 m. Đây là lý do phải thử cả hai
+chiều: harness giả một mình không đủ.
 
 Lưu ý: lo7 (gieo lỗi yaw) vẫn không bị bắt, nhưng đó là hạn chế của harness — nó gieo yaw ngẫu nhiên
 0 hoặc π nên đảo yaw chỉ xáo lại nhãn, không tạo được lỗi "cả lô quay ngược". Luật `L-YAW` không đổi.

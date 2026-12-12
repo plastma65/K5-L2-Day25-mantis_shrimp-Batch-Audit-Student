@@ -15,7 +15,9 @@
           "n_floor": 98,
           "median_base_minus_floor": -0.278,
           "peer_median_base": -1.699,
-          "peer_lots": 5
+          "peer_lots": 5,
+          "peer_median_base_floor": -0.191,
+          "floor_vs_peer": -0.087
         },
         "cyclist": {
           "n": 69,
@@ -27,7 +29,9 @@
           "n_floor": 64,
           "median_base_minus_floor": -0.185,
           "peer_median_base": -1.442,
-          "peer_lots": 5
+          "peer_lots": 5,
+          "peer_median_base_floor": -0.224,
+          "floor_vs_peer": 0.039
         },
         "pedestrian": {
           "n": 9,
@@ -39,7 +43,9 @@
           "n_floor": 2,
           "median_base_minus_floor": -0.463,
           "peer_median_base": -1.37,
-          "peer_lots": 2
+          "peer_lots": 2,
+          "peer_median_base_floor": -0.332,
+          "floor_vs_peer": -0.13
         }
       },
       "batch_rule_size": {
@@ -127,7 +133,9 @@
           "n_floor": 49,
           "median_base_minus_floor": -0.175,
           "peer_median_base": -1.68,
-          "peer_lots": 5
+          "peer_lots": 5,
+          "peer_median_base_floor": -0.192,
+          "floor_vs_peer": 0.017
         },
         "truck": {
           "n": 8,
@@ -149,7 +157,9 @@
           "n_floor": 23,
           "median_base_minus_floor": -0.09,
           "peer_median_base": -1.34,
-          "peer_lots": 5
+          "peer_lots": 5,
+          "peer_median_base_floor": -0.224,
+          "floor_vs_peer": 0.134
         },
         "pedestrian": {
           "n": 13,
@@ -161,7 +171,9 @@
           "n_floor": 6,
           "median_base_minus_floor": -0.2,
           "peer_median_base": -1.237,
-          "peer_lots": 2
+          "peer_lots": 2,
+          "peer_median_base_floor": -0.464,
+          "floor_vs_peer": 0.264
         }
       },
       "batch_rule_size": {
@@ -258,7 +270,9 @@
           "n_floor": 113,
           "median_base_minus_floor": -0.191,
           "peer_median_base": -1.68,
-          "peer_lots": 5
+          "peer_lots": 5,
+          "peer_median_base_floor": -0.192,
+          "floor_vs_peer": 0.001
         },
         "cyclist": {
           "n": 38,
@@ -270,7 +284,9 @@
           "n_floor": 35,
           "median_base_minus_floor": -0.225,
           "peer_median_base": -1.34,
-          "peer_lots": 5
+          "peer_lots": 5,
+          "peer_median_base_floor": -0.222,
+          "floor_vs_peer": -0.003
         }
       },
       "batch_rule_size": {
@@ -337,7 +353,9 @@
           "n_floor": 126,
           "median_base_minus_floor": -0.192,
           "peer_median_base": -1.68,
-          "peer_lots": 5
+          "peer_lots": 5,
+          "peer_median_base_floor": -0.191,
+          "floor_vs_peer": -0.001
         },
         "cyclist": {
           "n": 30,
@@ -349,7 +367,9 @@
           "n_floor": 28,
           "median_base_minus_floor": -0.222,
           "peer_median_base": -1.442,
-          "peer_lots": 5
+          "peer_lots": 5,
+          "peer_median_base_floor": -0.224,
+          "floor_vs_peer": 0.002
         }
       },
       "batch_rule_size": {
@@ -416,7 +436,9 @@
           "n_floor": 101,
           "median_base_minus_floor": -0.173,
           "peer_median_base": -1.699,
-          "peer_lots": 5
+          "peer_lots": 5,
+          "peer_median_base_floor": -0.192,
+          "floor_vs_peer": 0.019
         },
         "cyclist": {
           "n": 49,
@@ -428,7 +450,9 @@
           "n_floor": 44,
           "median_base_minus_floor": -0.224,
           "peer_median_base": -1.34,
-          "peer_lots": 5
+          "peer_lots": 5,
+          "peer_median_base_floor": -0.222,
+          "floor_vs_peer": -0.002
         },
         "pedestrian": {
           "n": 10,
@@ -440,7 +464,9 @@
           "n_floor": 6,
           "median_base_minus_floor": -0.465,
           "peer_median_base": -1.273,
-          "peer_lots": 2
+          "peer_lots": 2,
+          "peer_median_base_floor": -0.331,
+          "floor_vs_peer": -0.134
         }
       },
       "batch_rule_size": {
@@ -528,7 +554,9 @@
           "n_floor": 105,
           "median_base_minus_floor": -0.27,
           "peer_median_base": -1.699,
-          "peer_lots": 5
+          "peer_lots": 5,
+          "peer_median_base_floor": -0.191,
+          "floor_vs_peer": -0.08
         },
         "cyclist": {
           "n": 59,
@@ -540,7 +568,9 @@
           "n_floor": 54,
           "median_base_minus_floor": -0.335,
           "peer_median_base": -1.442,
-          "peer_lots": 5
+          "peer_lots": 5,
+          "peer_median_base_floor": -0.222,
+          "floor_vs_peer": -0.113
         }
       },
       "batch_rule_size": {

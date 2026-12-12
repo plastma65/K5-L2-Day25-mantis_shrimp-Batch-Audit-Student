@@ -125,8 +125,9 @@ def rule_points(box, ctx):
 MIN_BOXES = 8
 # audit_plan.md 5 (thay đổi 03:10): L-Z needs BOTH a shift from REF_BASE and a shift from the ground.
 Z_REF, Z_GROUND = 0.25, 0.30
-# ...and the base must also sit off the floor of the point cloud under the footprint (kerbs and slopes fool
-# the ground). Measured real lots: -0.47…+0.03 m; lo6 before its fix: +0.12…+0.18 m.
+# ...and the base must also sit off the floor of the point cloud under the footprint, compared with the
+# other lots. The floor is an absolute p10, so it moves with the class: only the peer comparison separates
+# a clean lot (-0.08…-0.28 m here) from lo6 before its fix (+0.12…+0.18 m).
 Z_FLOOR = 0.30
 # L-SIZE: a side off by more than this share of the other lots, and few boxes inside Table 4.3.
 SIZE_DEV, SIZE_INSIDE = 0.08, 0.3
@@ -153,6 +154,12 @@ def lot_stats(boxes, ctx=None):
             entry[f"med_{k}"] = statistics.median(b[k] for b in group)
         entry["inside"] = sum(all(low <= b[k] <= high for k, (low, high) in zip("lwh", SIZES[cls]))
                               for b in group) / len(group)
+        if ctx is not None:
+            # How far the box base sits off the p10 of the points under its own footprint. An absolute
+            # number, so it only means something next to the same class in the other lots.
+            floors = [base(b) - f for b in group if (f := ctx.footprint_floor(b)) is not None]
+            if floors:
+                entry["base_floor"] = statistics.median(floors)
         if ctx is not None and cls == "Cyclist":
             diffs = []
             for b in group:
@@ -199,7 +206,7 @@ def peer_stats(ctx):
         if not rows:
             continue
         peers[cls] = {k: statistics.median(r[k] for r in rows if k in r)
-                      for k in ("base", "med_l", "med_w", "med_h", "inside", "flip_ratio")
+                      for k in ("base", "base_floor", "med_l", "med_w", "med_h", "inside", "flip_ratio")
                       if any(k in r for r in rows)}
         peers[cls]["lots"] = len(rows)
     return peers
@@ -235,8 +242,14 @@ def batch_rule_base(lot, ctx):
         evidence[cls.lower()] = entry
         off_ref = abs(median - ref) > Z_REF
         off_ground = bool(grounds) and abs(statistics.median(grounds)) > Z_GROUND
-        # No points under the box means the ground test is all we have; otherwise both must agree.
-        off_floor = not zs or abs(statistics.median(zs)) > Z_FLOOR
+        # No points under the box means the ground test is all we have. Otherwise the base must also sit
+        # off the floor of its own points by more than it does in the other lots.
+        off_floor = True
+        if zs and cls in peers and "base_floor" in peers[cls]:
+            mine_floor = statistics.median(zs)
+            entry["peer_median_base_floor"] = round(peers[cls]["base_floor"], 3)
+            off_floor = abs(mine_floor - peers[cls]["base_floor"]) > Z_FLOOR
+            entry["floor_vs_peer"] = round(mine_floor - peers[cls]["base_floor"], 3)
         if off_ref and off_ground and off_floor:
             flag = True
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
