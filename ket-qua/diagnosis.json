@@ -4,23 +4,27 @@
     "lo1": {
       "flag": true,
       "type": "L-XY",
-      "scope": "Cyclist, Pedestrian",
-      "fix": {},
-      "evidence": "NHÁP vòng 1: Cyclist tâm box − tâm điểm (+0,17; −0,21) m, dài 0,27 m, 82 % cùng hướng (n=61); chờ vòng 2 mở box",
+      "scope": "Cyclist",
+      "fix": {
+        "class": "Cyclist",
+        "dx": -0.22,
+        "dy": 0.28
+      },
+      "evidence": "Cyclist tâm box − tâm khối điểm trung vị (+0,22; −0,28) m, dài 0,384 m, 76 % cùng hướng (n=58; 5 lô khác 0,01–0,05 m); soi 3 Cyclist: cả 3 lệch cùng hướng (+x, −y); sau dx −0,22, dy +0,28: lệch 0,121 m, batch_report_sau_sua hết L-XY",
       "verdict": "",
       "root_cause": "cảm biến",
-      "opened": 0,
-      "final_file": ""
+      "opened": 3,
+      "final_file": "lo1_fixed.json"
     },
     "lo2": {
       "flag": false,
       "type": "L-NONE",
       "scope": "",
       "fix": {},
-      "evidence": "NHÁP vòng 1: không chỉ số vượt ngưỡng; chờ vòng 2",
+      "evidence": "không chỉ số nào vượt ngưỡng (đáy − mặt đất Car +0,08, Cyclist lệch tâm 0,20 m không cùng hướng); soi 3 box: 1 E3 lẻ (Cyclist cao 1,45 m, khối điểm 0,72 m), 1 E7 lẻ, Car khớp khối điểm → chỉ lỗi lẻ",
       "verdict": "",
       "root_cause": "",
-      "opened": 0,
+      "opened": 3,
       "final_file": ""
     },
     "lo3": {
@@ -28,10 +32,10 @@
       "type": "L-NONE",
       "scope": "",
       "fix": {},
-      "evidence": "NHÁP vòng 1: không chỉ số vượt ngưỡng; chờ vòng 2",
+      "evidence": "không chỉ số nào vượt ngưỡng (Car đáy − mặt đất +0,05, 61 % trong Bảng 4.3, lệch tâm 0,02 m); L-YAW Cyclist ngược 0,41 dưới ngưỡng 0,45 (17 cặp, chưa kiểm camera); vòng 3 soi 2 box: 1 E6 lẻ, 1 E7 lẻ",
       "verdict": "",
       "root_cause": "",
-      "opened": 0,
+      "opened": 2,
       "final_file": ""
     },
     "lo4": {
@@ -69,10 +73,10 @@
       "fix": {
         "dz": -0.45
       },
-      "evidence": "Car đáy − mặt đất +0,518 (n=117), Cyclist +0,555 (n=56), lô khác +0,03…+0,21; soi 3 box: cả 3 lơ lửng +0,56…+0,95 m; sau dz −0,45: Car +0,068, Cyclist +0,105; batch_report_sau_sua hết L-Z",
+      "evidence": "Car đáy − mặt đất +0,518 (n=117), Cyclist +0,555 (n=56), lô khác +0,03…+0,21; soi 3 box: cả 3 lơ lửng +0,56…+0,95 m; sau dz −0,45: Car +0,068, Cyclist +0,105; batch_report_sau_sua hết L-Z; vòng 3 soi 2 Car khác: đáy − mặt đất +0,18, +0,15 m (đúng mặt đất)",
       "verdict": "",
       "root_cause": "quy trình",
-      "opened": 3,
+      "opened": 5,
       "final_file": "lo6_fixed.json"
     }
   }
