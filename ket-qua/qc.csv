@@ -30,17 +30,17 @@ lo3,s04f59,p6,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a
 lo3,s04f59,p17,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
 lo3,s05f12,p29,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
 lo3,s05f24,p7,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo4,s02f06,p13,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,,,,
-lo4,s02f06,p21,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,,,,
+lo4,s02f06,p13,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,P3,OK,,"xem ảnh: xe; lưu ý LiDAR trong box chỉ là lớp phẳng cao 0,03 m (58 điểm), số và ảnh chưa khớp"
+lo4,s02f06,p21,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,P3,E6,chinh,"xem ảnh: box ma; 28,1 m, 40 điểm"
 lo4,s02f06,p27,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,P3,E6,chinh,"tâm box cách cảm biến 0,5 m: nằm trên chính xe ghi (TK-07), không camera nào thấy; chấm theo vị trí và LiDAR"
 lo4,s02f27,p2,Cyclist,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,P3,E6,chinh,"xem ảnh: cây, không có người đi xe; 21,4 m, 111 điểm"
-lo4,s02f27,p14,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,,,,
+lo4,s02f27,p14,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,P3,E6,chinh,"xem ảnh: box ma; 31,4 m, 150 điểm; lưu ý khối điểm 3,80 × 1,75 × 1,48 m cỡ ô tô, số và ảnh chưa khớp"
 lo4,s02f27,p26,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,P3,E6,nhe,"xem ảnh: box ma; xa 43,1 m, chỉ 10 điểm"
 lo4,s03f52,p16,Cyclist,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,P3,E6,chinh,"xem ảnh: box ma; 20,9 m, 93 điểm"
-lo4,s03f52,p18,Pedestrian,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,,,,
-lo4,s04f07,p2,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,,,,
+lo4,s03f52,p18,Pedestrian,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,P3,E6,chinh,"xem ảnh: box trên hàng rào, không có người đi bộ; 30,9 m, đáy − mặt đất −0,38 m"
+lo4,s04f07,p2,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,P3,E6,chinh,"xem ảnh: hàng rào; 14,3 m, khối điểm mỏng 3,05 × 0,53 × 0,76 m"
 lo4,s04f07,p6,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,,,,
-lo4,s04f27,p2,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,,,,
+lo4,s04f27,p2,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,P3,E7,chinh,"xem ảnh: xe thật, box lệch về phía đuôi xe; 13,4 m, tâm box − tâm điểm (+1,16; −0,39) m"
 lo4,s05f09,p4,Car,6f402e953293a157b2f176bb2472a8363f5edb7edcd9df83f499ad9d9f4a3169,P3,OK,,"xem ảnh: xe thật; 46,3 m, 32 điểm, đáy − mặt đất −0,08 m"
 lo5,s01f18,p10,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E6,nhe,"34,4 m, chỉ 1 điểm trong box; ảnh: box nằm sau một xe gần che khuất, không thấy vật: nghi box ma hoặc vật bị che hoàn toàn, chưa chắc"
 lo5,s01f40,p2,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E2,nhe,"39,9 m, 32 điểm (khối 2,31 x 0,50 x 0,92, chỉ một phần); đáy −0,87 m, cao hơn đáy Car tham chiếu −1,74 khoảng 0,9 m; xe gần che, không đo được mặt đất"
