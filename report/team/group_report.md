@@ -37,7 +37,7 @@ Lỗi chung của model (ghi vào `model_defect_report.md`, không phải lỗi 
 
 ## Ngân sách
 
-_(cập nhật từ `python scripts/audit_report.py ket-qua/audit_log.csv` trước khi khóa)_ · đến 15:50 ngày 12/12: 16/40 lượt (lo1 3, lo2 3, lo3 2, lo4 3, lo6 5). Báo cáo sau sửa: **cả 6 lô `L-NONE`**.
+_(cập nhật từ `python scripts/audit_report.py ket-qua/audit_log.csv` trước khi khóa)_ · đến 16:20 ngày 12/12: 28/40 lượt (lo1 7, lo2 5, lo3 8, lo4 3, lo6 5; lo5 chưa mở). Báo cáo sau sửa: **cả 6 lô `L-NONE`**.
 
 ## Cảnh báo nhầm của script
 

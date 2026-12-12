@@ -10,10 +10,10 @@
         "dx": -0.22,
         "dy": 0.28
       },
-      "evidence": "Cyclist tâm box − tâm khối điểm trung vị (+0,22; −0,28) m, dài 0,384 m, 76 % cùng hướng (n=58; 5 lô khác 0,01–0,05 m); soi 3 Cyclist: cả 3 lệch cùng hướng (+x, −y); sau dx −0,22, dy +0,28: lệch 0,121 m, batch_report_sau_sua hết L-XY",
+      "evidence": "Cyclist tâm box − tâm khối điểm trung vị (+0,22; −0,28) m, dài 0,384 m, 76 % cùng hướng (n=58; 5 lô khác 0,01–0,05 m); soi 3 Cyclist: cả 3 lệch cùng hướng (+x, −y); sau dx −0,22, dy +0,28: lệch 0,121 m, batch_report_sau_sua hết L-XY; vòng 3 soi 4 Cyclist trên bản sửa: lệch tâm còn 0,02–0,29 m (đúng), 3 box là E6 lẻ (hàng rào, gương xe)",
       "verdict": "",
       "root_cause": "cảm biến",
-      "opened": 3,
+      "opened": 7,
       "final_file": "lo1_fixed.json"
     },
     "lo2": {
@@ -21,10 +21,10 @@
       "type": "L-NONE",
       "scope": "",
       "fix": {},
-      "evidence": "không chỉ số nào vượt ngưỡng (đáy − mặt đất Car +0,08, Cyclist lệch tâm 0,20 m không cùng hướng); soi 3 box: 1 E3 lẻ (Cyclist cao 1,45 m, khối điểm 0,72 m), 1 E7 lẻ, Car khớp khối điểm → chỉ lỗi lẻ",
+      "evidence": "không chỉ số nào vượt ngưỡng (đáy − mặt đất Car +0,08, Cyclist lệch tâm 0,20 m không cùng hướng); soi 3 box: 1 E3 lẻ (Cyclist cao 1,45 m, khối điểm 0,72 m), 1 E7 lẻ, Car khớp khối điểm → chỉ lỗi lẻ; vòng 3 soi 2 Car: khớp khối điểm",
       "verdict": "",
       "root_cause": "",
-      "opened": 3,
+      "opened": 5,
       "final_file": ""
     },
     "lo3": {
@@ -32,10 +32,10 @@
       "type": "L-NONE",
       "scope": "",
       "fix": {},
-      "evidence": "không chỉ số nào vượt ngưỡng (Car đáy − mặt đất +0,05, 61 % trong Bảng 4.3, lệch tâm 0,02 m); L-YAW Cyclist ngược 0,41 dưới ngưỡng 0,45 (17 cặp, chưa kiểm camera); vòng 3 soi 2 box: 1 E6 lẻ, 1 E7 lẻ",
+      "evidence": "không chỉ số nào vượt ngưỡng (Car đáy − mặt đất +0,05, 61 % trong Bảng 4.3, lệch tâm 0,02 m); L-YAW Cyclist ngược 0,41 dưới ngưỡng 0,45 (17 cặp, kiểm 3 Cyclist ngược: 0/3 xác nhận (xe đỗ, bị che)); vòng 3 soi 2 box: 1 E6 lẻ, 1 E7 lẻ; vòng 2 soi 3 box: 1 E6, 1 E2 lẻ, 1 OK",
       "verdict": "",
       "root_cause": "",
-      "opened": 2,
+      "opened": 8,
       "final_file": ""
     },
     "lo4": {
