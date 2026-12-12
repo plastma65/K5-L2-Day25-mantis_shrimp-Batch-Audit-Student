@@ -106,8 +106,9 @@ lo4 và lo5 chỉ 16–17 % nên không sửa hai lô đó.
   lệch tâm (+0,68; +0,74) m là do LiDAR chỉ quét mặt gần của xe dài, và Car ở cả 6 lô đều lệch
   +0,03…+0,44 m → đặc tính chung của model, không phải lỗi lô.
 
-Ngân sách: 6 lượt của P2 (3 lo1 + 3 lo2), cộng 2 lượt vòng 3 lo6 = **8 lượt P2**. Cả nhóm (sau vòng 3
-của P4): **16/40**, còn 24.
+Ngân sách: 6 lượt của P2 (3 lo1 + 3 lo2) + 2 lượt vòng 3 lo6 = **8 lượt P2**. Cả nhóm đến 18:20 ngày
+12/12: **35/40 lượt**, còn 5. Lượt QC ở T6 không tính vào ngân sách (RULES.md), nên 9 box lo3 tôi chấm
+không tiêu lượt.
 
 ## 5. Bài học từ harness dữ liệu giả
 

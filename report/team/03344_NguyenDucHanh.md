@@ -14,6 +14,17 @@ Nhóm MANTIS-SHRIMP · vai P2: Script (`src/batch_checks.py`, `batch_report*.jso
 | Một cảnh báo của script mà tôi cho là nhầm | lo5 `L-SIZE` là cảnh báo nhầm (dựa trên Pedestrian, chỉ 2 lô so sánh); và `L-Z` suýt cờ lo1 vì Cyclist đứng trên vỉa hè | Pedestrian lo5 dài 0,98 m so với 0,80 m của lô khác, nhưng Car lo5 lại đạt nhất cả 6 lô: 69 % trong Bảng 4.3. lo1 Cyclist đáy − mặt đất +0,21 m nhưng box z chỉ lệch +0,02 m so với khối điểm | Đã siết: `L-SIZE` cần ≥ 3 lô so sánh; `L-Z` thêm điều kiện so box z với trung vị z của khối điểm cùng class |
 | Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | `lo1 s01f29:p37` — định bỏ qua vì box to (434 điểm) và đáy +0,49 m trông như lỗi độ cao | Nhưng đo theo cửa sổ rộng hơn box thì tâm box lệch (+0,50; −0,11) m, còn dz chỉ −0,19: đây là lỗi **ngang**, không phải lỗi cao. Box càng nhiều điểm thì càng dễ thấy lệch ngang thật | Sửa cả lô theo hướng chung của 3/3 box, không sửa riêng box này |
 
+## Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu
+
+Tôi **đổi** cách đo `L-Z`: bỏ ngưỡng tuyệt đối cho p10 của điểm dưới footprint, thay bằng so với trung vị
+cùng class của 5 lô còn lại — vì p10 dưới một vật vốn đã cao hơn mặt đường sẵn.
+
+Nhưng tôi **vẫn phân vân** ở đúng chỗ ngược lại: `ground_z` lấy p5 của vành 0–4 m quanh box, mà ở 30–50 m
+vành đó chỉ còn vài chục điểm và trải rộng 2–4 m (box `s01f33:p18` p10–p90 = 2,23 m). Nghĩa là các box
+xa có thể bị chấm E2 vì mặt đất đo sai chứ không phải box sai — tôi đã gặp đúng ca này ở QC lo3 và phải
+hạ nó xuống mức `nhe`. Nếu làm lại, tôi sẽ chặn `ground_z` theo số điểm tối thiểu trong vành và theo độ
+trải p90−p10, chứ không chỉ theo ngưỡng 12 điểm như hiện tại.
+
 ## Việc đã làm được trên máy này
 
 - Viết thêm 3 quy tắc lô `batch_rule_size`, `batch_rule_xy`, `batch_rule_yaw`, siết `batch_rule_base`
@@ -34,7 +45,8 @@ Nhóm MANTIS-SHRIMP · vai P2: Script (`src/batch_checks.py`, `batch_report*.jso
   `audit_log.csv` (reviewer P2). lo1 sửa cả lô Cyclist `dx −0,22, dy +0,28` → `ket-qua/lo1_fixed.json`,
   1 dòng `fix_log.csv`; lo2 giữ nguyên, 2 box lẻ ghi phiếu lỗi.
 - **Vòng 3 (lo6)**: xác minh bản sửa của P1 bằng 2 Car khác box vòng 2 (`s05f41:p1`, `s04f47:p8`),
-  cả hai đứng đúng mặt đất sau sửa → 2 dòng `audit_log.csv`. Ngân sách: P2 dùng 8 lượt, cả nhóm 16/40.
+  cả hai đứng đúng mặt đất sau sửa → 2 dòng `audit_log.csv`. Ngân sách: P2 dùng 8 lượt; cả nhóm
+  35/40 lượt (còn 5), trong đó lượt QC ở T6 không tính.
 - **Rà lo3 sau vòng 3 của P4**: 2 box P4 mở là lỗi lẻ (E6 `s01f33:p23`, E7 `s03f14:p19`), không đổi
   `L-NONE`. Lượt kiểm `L-YAW` sau đó của P4 (3 box, 0/3 xác nhận) đã **đóng** câu hỏi tỉ lệ 0,41:
   đó là nhiễu từ box ma trong bụi cây và xe đạp đỗ, không phải lỗi cả lô.
@@ -64,8 +76,9 @@ của P4, lo1 nhờ dx/dy của tôi). `python -m labkit --checkpoint script` v�
 
 1. **Lỗi cả lô khác lỗi một box thế nào?** Lỗi cả lô là cùng một kiểu lỗi lặp trên cả class ở một
    lô, nên phải so được với lô khác và sửa bằng một phép biến đổi. Ví dụ `L-Z` ở lo6: trung vị đáy
-   Car −1,19 m so với đáy tham chiếu −1,74 m (lệch 0,55 m) và đáy − mặt đất +0,61 m, trong khi 5 lô
-   kia chỉ +0,03…+0,21 m. Một box lơ lửng thì chỉ là E2 lẻ và ghi phiếu lỗi.
+   Car **−1,230 m** so với đáy tham chiếu −1,74 m (lệch **0,51 m**), và trung vị (đáy − mặt đất)
+   **+0,518 m** (n = 117), trong khi 5 lô kia chỉ **+0,049…+0,143 m**. Một box lơ lửng thì chỉ là E2
+   lẻ và ghi phiếu lỗi.
 2. **Sau một phép sửa, bằng chứng nào để giữ hay hoàn tác?** Giữ khi chỉ số phải về trong ngưỡng
    và 2 box mở lại xác nhận. Ví dụ lo6 sau `dz` −0,45: Car +0,518 → +0,068 m, Cyclist +0,555 →
    +0,105 m, hết cờ `L-Z`; hoàn tác nếu chỉ số xấu đi.
