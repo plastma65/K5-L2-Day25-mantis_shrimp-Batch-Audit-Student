@@ -1,0 +1,22 @@
+# Báo cáo cá nhân · Day 25 · P3 (Nhật ký) · Nguyễn Tiến Thịnh · 03354
+
+Nhóm MANTIS-SHRIMP · vai P3: nhật ký `audit_log.csv`, `fix_log.csv`, sổ ngân sách 40 lượt, `model_defect_report.md`, phiếu lỗi; vòng 1 lo4, vòng 2 lo3, vòng 3 lo1 + lo2.
+
+## Phiếu cá nhân (điền trước T7)
+
+| Phần | Kết luận của tôi | Dấu hiệu tôi nhìn thấy | Cần xem thêm gì, làm gì tiếp |
+| --- | --- | --- | --- |
+| T1 · Frame đo mốc đối chiếu | _(điền)_ | | |
+| Lô của tôi ở vòng 1 (lo4) | Nghi `L-SIZE` trên Car | Car 3,54 × 1,49 × 1,27 m, nhỏ hơn các lô khác 12–15 %; 0 % trong Bảng 4.3 (lô khác 51–69 %); Cyclist bình thường | Vòng 2 (P4) mở 3 Car gần, thử scale 1,176 giữ đáy → P4 xác nhận 2/3, sau sửa 64 % trong bảng, hết L-SIZE |
+| Lô của tôi ở vòng 2 (lo3) | _(điền sau khi mở 3 box)_ | Script: Car 4,02 × 1,74 × 1,50 (lệch ≤ 1 %), đáy − mặt đất +0,049; Cyclist lệch ≤ 2 % | Mở `s03f14:p19`, `s01f33:p3`, `s03f14:p10` |
+| Lô của tôi ở vòng 3 (lo1, lo2) | _(điền sau vòng 3)_ | | |
+| Một cảnh báo của script mà tôi cho là nhầm | Cờ `L-Z` của luật mẫu ở lo3 | Luật mẫu so đáy với mốc README; so với mặt đất quanh box thì lo3 thấp nhất các lô (Car +0,049 m) | Dùng thêm điều kiện `ground_z` (mục 5 `audit_plan.md`) |
+| Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | _(điền)_ | | |
+
+Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu: _(điền sau T7)_
+
+## Exit ticket
+
+1. **Lỗi cả lô khác lỗi một box thế nào?** Lỗi cả lô là cùng một độ lệch lặp lại trên phần lớn box của một lô và tách hẳn khỏi các lô khác. Ví dụ `L-SIZE` ở lo4: trung vị Car 3,54 × 1,49 × 1,27 m trên 135 box, 0 % trong Bảng 4.3, trong khi 5 lô còn lại là 4,04 × 1,74 × 1,50 m, 51–69 % trong bảng; Cyclist cùng lô thì bình thường. Lỗi một box chỉ là vài box lẻ, ví dụ Pedestrian lo5 đáy cao +0,49 m nhưng chỉ có 10 box → ghi phiếu TK-05, không đổi kết luận lô. Ai chạy lại `batch_checks.py` (luật `batch_rule_size`) trên `data/lo4` sẽ thấy cùng số.
+2. **Bằng chứng giữ hay hoàn tác một phép sửa?** Giữ khi chỉ số cả lô về mức các lô khác mà chỉ số khác không xấu đi. lo4 sau scale Car × 1,176 giữ đáy: 3,54 × 1,49 × 1,27 → 4,16 × 1,75 × 1,50 m, Bảng 4.3 0 % → 64 %, cờ E3 49 → 2, đáy − mặt đất +0,091 → +0,094 m (không đổi). Xác minh bằng 2 box Car **khác** 3 box đã mở ở vòng 2, ghi `pass=3`, `opened=Y` trong `audit_log.csv`; nếu box sau sửa to hơn khối điểm rõ rệt thì hoàn tác.
+3. **Lô sau sửa chỉ còn 7 box đủ điều kiện QC?** Xem hết 7 box, chọn **Hold** và giữ đến lúc nộp; ghi `qc_shortfall` (số box thực tế, lý do) và `root_cause` của lô đó trong `diagnosis.json`, đồng thời ghi lý do vào `decision.md`.
