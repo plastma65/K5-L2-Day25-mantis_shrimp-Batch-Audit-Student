@@ -49,7 +49,7 @@ Nhận xét (số đo):
 
 ## 5. Chưa xem
 
-- **lo1 vòng 3:** mở 4 Cyclist khác (2 lượt theo kế hoạch + 2 dự phòng): 3 box ma (E6), 1 box chưa chốt được vật; nên **chưa xác minh được** bản sửa `L-XY` bằng box thật. Bằng chứng giữ sửa hiện là 3 box vòng 2 (P2) và chỉ số script (0,384 → 0,121 m).
+- **lo1 vòng 3:** mở 4 Cyclist khác (2 lượt theo kế hoạch + 2 dự phòng): 3 box ma (E6), 1 box là xe hai bánh thật (`s04f15:p3`) có tâm lệch còn 0,18 m, đáy +0,12 m (box hẹp hơn vật, E3 lẻ). Bản sửa `L-XY` được **1 box thật** xác nhận, cùng 3 box vòng 2 (P2) và chỉ số script (0,384 → 0,121 m); mẫu vòng 3 nhỏ.
 - **Box ma E6:** mới xem 5 box ma, chưa biết tỉ lệ trên từng lô.
 - **Car lệch tâm xy ở mọi lô** (+0,03…+0,63 m, P2 đo ở lo2 `s04f12:p19`): do LiDAR chỉ quét mặt gần của xe, không phải lỗi lô; chưa đo lại bằng cách khác.
 - **Pedestrian** ở lo3, lo4, lo6 (5–7 box) và **Bus** lo2 (4 box): dưới 8 box, không kết luận cả lô, chưa mở box nào.
