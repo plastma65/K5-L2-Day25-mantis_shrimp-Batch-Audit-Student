@@ -22,6 +22,19 @@ Số đo vòng 1 lấy từ `batch_checks.py` (luật đã chỉnh, xem mục 5 
 | lo5 | chưa có tín hiệu | đáy − mặt đất +0,14; Pedestrian +0,49 nhưng chỉ 10 box | _(vòng 2)_ | | |
 | lo6 | `L-Z` | đáy − mặt đất Car +0,52, Cyclist +0,56 (lô khác +0,03…+0,21); 3/3 box mở xác nhận | `dz −0,45` mọi class (192 box): Car +0,068, Cyclist +0,105, E2 135 → 73 cờ | | |
 
+## Nguyên nhân gốc (P1, nháp trước QC)
+
+Theo luật ở mục 4 `audit_plan.md`: lệch đều theo z / kích thước trên **một** lô → `quy trình` (khâu xuất, đổi đơn vị); lệch xy cùng hướng → `cảm biến` (calib); cùng lỗi ở mọi lô → `model`.
+
+| Lô | Lỗi | Nguyên nhân gốc | Vì sao |
+|---|---|---|---|
+| lo6 | `L-Z` | `quy trình` | Mọi class cùng nâng ~0,45–0,55 m chỉ ở lo6; 5 lô khác cùng model đặt đáy đúng → không phải model, là gốc z sai ở khâu xuất lô này |
+| lo4 | `L-SIZE` | `quy trình` | Chỉ Car co đúng một hệ số ~0,85 (dài −12 %, rộng −14 %, cao −15 %); Cyclist, Pedestrian lo4 và Car 5 lô khác bình thường → phép co giãn áp nhầm khi xuất |
+| lo1 | `L-XY` | `cảm biến` | Box lệch cùng một vectơ ~(+0,21; −0,23) m so với khối điểm ở 91 % Cyclist; 5 lô khác 0,02 m → lệch calib/đổi trục LiDAR của lô này |
+| lo2, lo3, lo5 | `L-NONE` | – | Chỉ ghi nếu QC dẫn tới Hold |
+
+Lỗi chung của model (ghi vào `model_defect_report.md`, không phải lỗi lô): Cyclist quay ngược so với Car gần nhất 0,13–0,41 ở mọi lô; E2 đáy lệch > 0,3 m ở cả 6 lô (vỉa hè, nền dốc); Pedestrian dài > 0,9 m ở nhiều lô.
+
 ## Ngân sách
 
 _(cập nhật từ `python scripts/audit_report.py ket-qua/audit_log.csv` trước khi khóa)_ · đến 14:30 ngày 12/12: 6/40 lượt (lo6: 3 · P1, lo4: 3 · P4). Báo cáo sau sửa: chỉ còn lo1 `L-XY` (chưa sửa).
