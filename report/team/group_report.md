@@ -18,13 +18,13 @@ Số đo vòng 1 lấy từ `batch_checks.py` (luật đã chỉnh, xem mục 5 
 | lo1 | nghi `L-XY` | Cyclist: tâm box − tâm điểm (+0,17; −0,21) m, dài 0,27 m, 82 % cùng hướng (n = 61) | _(vòng 2)_ | | |
 | lo2 | chưa có tín hiệu, nghiêng sạch | đáy − mặt đất +0,08; Car dài 4,39 (+9 %) nhưng Cyclist cao 1,48 (−15 %), lệch không cùng chiều | _(vòng 2)_ | | |
 | lo3 | chưa có tín hiệu | đáy − mặt đất +0,05; Car trong Bảng 4.3 0,61 | _(vòng 2)_ | | |
-| lo4 | nghi `L-SIZE` | Car 3,54 × 1,49 × 1,27, **0 %** trong Bảng 4.3 (lô khác 0,51–0,69) | _(vòng 2)_ | | |
+| lo4 | `L-SIZE` (Car) | Car 3,54 × 1,49 × 1,27, **0 %** trong Bảng 4.3 (lô khác 0,51–0,69); 2/3 Car mở: box nhỏ hơn khối điểm 12–15 % | Car `scale 1,176` (l, w, h) + `keep-base` (135 box): 4,16 × 1,75 × 1,50, 64 % trong bảng, E3 49 → 2 cờ, hết cờ lô | | |
 | lo5 | chưa có tín hiệu | đáy − mặt đất +0,14; Pedestrian +0,49 nhưng chỉ 10 box | _(vòng 2)_ | | |
 | lo6 | `L-Z` | đáy − mặt đất Car +0,52, Cyclist +0,56 (lô khác +0,03…+0,21); 3/3 box mở xác nhận | `dz −0,45` mọi class (192 box): Car +0,068, Cyclist +0,105, E2 135 → 73 cờ | | |
 
 ## Ngân sách
 
-_(cập nhật từ `python scripts/audit_report.py ket-qua/audit_log.csv` trước khi khóa)_ · đến 03:10 ngày 12/12: 3/40 lượt (lo6, P1).
+_(cập nhật từ `python scripts/audit_report.py ket-qua/audit_log.csv` trước khi khóa)_ · đến 14:30 ngày 12/12: 6/40 lượt (lo6: 3 · P1, lo4: 3 · P4). Báo cáo sau sửa: chỉ còn lo1 `L-XY` (chưa sửa).
 
 ## Cảnh báo nhầm của script
 

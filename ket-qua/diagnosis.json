@@ -38,12 +38,18 @@
       "flag": true,
       "type": "L-SIZE",
       "scope": "Car",
-      "fix": {},
-      "evidence": "NHÁP vòng 1: Car 3,54 x 1,49 x 1,27, 0 % trong Bảng 4.3 (n=135); chờ vòng 2",
+      "fix": {
+        "class": "Car",
+        "scale_l": 1.176,
+        "scale_w": 1.176,
+        "scale_h": 1.176,
+        "keep_base": true
+      },
+      "evidence": "Car 3,54 x 1,49 x 1,27, 0 % trong Bảng 4.3 (n=135; lô khác 4,04 x 1,74 x 1,50, 57 %); soi 3 Car: 2/3 box nhỏ hơn khối điểm 12–15 %; sau scale 1,176 keep-base: 4,16 x 1,75 x 1,50, 64 % trong bảng, cờ E3 49 → 2, batch_report_sau_sua hết L-SIZE",
       "verdict": "",
       "root_cause": "",
-      "opened": 0,
-      "final_file": ""
+      "opened": 3,
+      "final_file": "lo4_fixed.json"
     },
     "lo5": {
       "flag": false,
@@ -63,7 +69,7 @@
       "fix": {
         "dz": -0.45
       },
-      "evidence": "Car đáy − mặt đất +0,518 (n=117), Cyclist +0,555 (n=56), lô khác +0,03…+0,21; soi 3 box: cả 3 lơ lửng +0,56…+0,95 m; sau dz −0,45: Car +0,068, Cyclist +0,105",
+      "evidence": "Car đáy − mặt đất +0,518 (n=117), Cyclist +0,555 (n=56), lô khác +0,03…+0,21; soi 3 box: cả 3 lơ lửng +0,56…+0,95 m; sau dz −0,45: Car +0,068, Cyclist +0,105; batch_report_sau_sua hết L-Z",
       "verdict": "",
       "root_cause": "",
       "opened": 3,

@@ -76,17 +76,17 @@
             1.56
           ],
           "peer_median_lwh": [
-            4.02,
-            1.73,
+            4.04,
+            1.74,
             1.5
           ],
           "dev": {
-            "l": 0.091,
-            "w": 0.057,
-            "h": 0.043
+            "l": 0.086,
+            "w": 0.052,
+            "h": 0.042
           },
           "inside": 0.51,
-          "peer_inside": 0.57,
+          "peer_inside": 0.61,
           "peer_lots": 5
         },
         "pedestrian": {
@@ -181,17 +181,17 @@
             1.5
           ],
           "peer_median_lwh": [
-            4.04,
-            1.73,
+            4.12,
+            1.74,
             1.5
           ],
           "dev": {
-            "l": -0.005,
-            "w": 0.005,
-            "h": -0.0
+            "l": -0.024,
+            "w": -0.002,
+            "h": -0.002
           },
           "inside": 0.61,
-          "peer_inside": 0.53,
+          "peer_inside": 0.57,
           "peer_lots": 5
         }
       },
@@ -222,32 +222,78 @@
   },
   {
     "lot": "lo4",
-    "flag": true,
-    "type": "L-SIZE",
+    "flag": false,
+    "type": "L-NONE",
     "evidence": {
-      "car": {
-        "n": 135,
-        "median_lwh": [
-          3.54,
-          1.49,
-          1.27
-        ],
-        "peer_median_lwh": [
-          4.04,
-          1.74,
-          1.5
-        ],
-        "dev": {
-          "l": -0.123,
-          "w": -0.144,
-          "h": -0.148
+      "batch_rule_base": {
+        "car": {
+          "n": 135,
+          "median_base": -1.699,
+          "ref": -1.74,
+          "dev_ref": 0.041,
+          "n_ground": 126,
+          "median_base_minus_ground": 0.094,
+          "peer_median_base": -1.68,
+          "peer_lots": 5
         },
-        "inside": 0.0,
-        "peer_inside": 0.57,
-        "peer_lots": 5
+        "cyclist": {
+          "n": 30,
+          "median_base": -1.139,
+          "ref": -1.56,
+          "dev_ref": 0.421,
+          "n_ground": 30,
+          "median_base_minus_ground": 0.213,
+          "peer_median_base": -1.442,
+          "peer_lots": 5
+        }
+      },
+      "batch_rule_size": {
+        "car": {
+          "n": 135,
+          "median_lwh": [
+            4.16,
+            1.75,
+            1.5
+          ],
+          "peer_median_lwh": [
+            4.04,
+            1.74,
+            1.5
+          ],
+          "dev": {
+            "l": 0.031,
+            "w": 0.006,
+            "h": 0.002
+          },
+          "inside": 0.64,
+          "peer_inside": 0.57,
+          "peer_lots": 5
+        }
+      },
+      "batch_rule_xy": {
+        "cyclist": {
+          "n": 29,
+          "median_vector": [
+            0.017,
+            -0.047
+          ],
+          "length": 0.05,
+          "same_direction": 0.31,
+          "peer_length": 0.02,
+          "peer_median_vector": [
+            0.012,
+            -0.015
+          ],
+          "peer_lots": 5
+        }
+      },
+      "batch_rule_yaw": {
+        "cyclist_car_pairs": 15,
+        "median_yaw_diff_deg": 42.5,
+        "share_over_135_deg": 0.2,
+        "peer_share_over_135_deg": 0.31375661375661373
       }
-    },
-    "rule": "batch_rule_size"
+    }
   },
   {
     "lot": "lo5",
@@ -295,17 +341,17 @@
             1.5
           ],
           "peer_median_lwh": [
-            4.02,
-            1.73,
+            4.04,
+            1.74,
             1.5
           ],
           "dev": {
-            "l": 0.024,
-            "w": 0.008,
-            "h": 0.006
+            "l": 0.019,
+            "w": 0.002,
+            "h": 0.005
           },
           "inside": 0.69,
-          "peer_inside": 0.53,
+          "peer_inside": 0.57,
           "peer_lots": 5
         },
         "pedestrian": {
@@ -391,17 +437,17 @@
             1.5
           ],
           "peer_median_lwh": [
-            4.04,
+            4.12,
             1.74,
             1.5
           ],
           "dev": {
-            "l": -0.011,
-            "w": -0.009,
-            "h": 0.0
+            "l": -0.03,
+            "w": -0.011,
+            "h": -0.002
           },
           "inside": 0.53,
-          "peer_inside": 0.57,
+          "peer_inside": 0.61,
           "peer_lots": 5
         }
       },
