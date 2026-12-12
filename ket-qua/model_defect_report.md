@@ -1,10 +1,10 @@
 # Báo cáo lỗi model · Nhóm MANTIS-SHRIMP
 
-> P3 · cập nhật 16:20 ngày 12/12 theo `audit_log.csv` (28 lượt) và nguyên nhân gốc trong `diagnosis.json`.
+> P3 · cập nhật 16:20 ngày 12/12 theo `audit_log.csv` (35 lượt) và nguyên nhân gốc trong `diagnosis.json`.
 
 ## 1. Tóm tắt
 
-6 lô pre-label 3D (LiDAR), 1 092 box. Ba lô có lỗi cả lô: **lo6 `L-Z`** (mọi class nổi ~0,45 m trên mặt đất), **lo4 `L-SIZE`** (Car co nhỏ đều ~15 %), **lo1 `L-XY`** (Cyclist lệch cùng hướng (+0,22; −0,28) m, dài 0,384 m; P2 mở 3/3 box xác nhận). lo2, lo3, lo5 không có chỉ số vượt ngưỡng trên class đủ box nên giữ `L-NONE` (lo2: P2 mở 3 box, chỉ lỗi lẻ); lo5 có Pedestrian đáy cao +0,49 m nhưng chỉ 10 box nên chỉ ghi phiếu (TK-05). Đã sửa lo6 (`dz −0,45`), lo4 (Car `× 1,176`, giữ đáy) và lo1 (Cyclist `dx −0,22, dy +0,28`); sau sửa `batch_report_sau_sua.json` hết cờ ở cả ba lô. Có box Cyclist ma trên hàng rào, gương ô tô (E6, TK-06: 5 box ở lo1, lo3), là lỗi lẻ, không phải lỗi lô. Đã dùng 28/40 lượt mở box (tới 16:00).
+6 lô pre-label 3D (LiDAR), 1 092 box. Ba lô có lỗi cả lô: **lo6 `L-Z`** (mọi class nổi ~0,45 m trên mặt đất), **lo4 `L-SIZE`** (Car co nhỏ đều ~15 %), **lo1 `L-XY`** (Cyclist lệch cùng hướng (+0,22; −0,28) m, dài 0,384 m; P2 mở 3/3 box xác nhận). lo2, lo3, lo5 không có chỉ số vượt ngưỡng trên class đủ box nên giữ `L-NONE` (lo2: P2 mở 3 box, chỉ lỗi lẻ); lo5 có Pedestrian đáy cao +0,49 m nhưng chỉ 10 box nên chỉ ghi phiếu (TK-05). Đã sửa lo6 (`dz −0,45`), lo4 (Car `× 1,176`, giữ đáy) và lo1 (Cyclist `dx −0,22, dy +0,28`); sau sửa `batch_report_sau_sua.json` hết cờ ở cả ba lô. Có box Cyclist ma trên hàng rào, gương ô tô (E6, TK-06: 5 box ở lo1, lo3), là lỗi lẻ, không phải lỗi lô. 31 box nằm ngay trên chính xe ghi (< 2,5 m) ở cả 6 lô cũng là lỗi model (TK-07). Đã dùng 35/40 lượt mở box (tới 17:05).
 
 ## 2. Lỗi theo class × khoảng cách × batch
 
@@ -55,7 +55,8 @@ Nhận xét (số đo):
 - **Pedestrian** ở lo3, lo4, lo6 (5–7 box) và **Bus** lo2 (4 box): dưới 8 box, không kết luận cả lô, chưa mở box nào.
 - **Truck** lo2 (8 box trong 50 m): không có lô khác để so, chỉ so Bảng 4.3.
 - **L-YAW:** cao nhất lo3 Cyclist 0,41 (n=17), dưới ngưỡng 0,45; P4 mở 3 box lo3 để kiểm, 0/3 xác nhận. Các lô khác chưa mở box để kiểm hướng.
-- **lo5:** chưa mở box nào (vòng 2 và vòng 3) tại thời điểm viết; kết luận `L-NONE` mới dựa trên script.
-- **lo4:** chưa có lượt vòng 3 xác minh bản sửa `L-SIZE`.
+- **lo5:** vòng 2 (P5) mở 3 box, cả 3 là box ma (E6), không box nào kiểm được đáy Car +0,14 m; vòng 3 (P1) mở 2 Car 5–30 m, cả 2 là box ma trên bụi cây dải phân cách. Đáy Car +0,14 m vẫn chưa được box thật nào kiểm; kết luận `L-NONE` dựa trên script (không chỉ số vượt ngưỡng).
+- **Box trên xe ghi (TK-07):** 31 box < 2,5 m ở cả 6 lô, mới mở 2.
+- **lo4 vòng 3 (P5):** 2 box rút ngẫu nhiên đều là lỗi lẻ (bụi cây E6, xe buýt sau rào E4), không kiểm được hệ số bằng box; P5 đo cả lô (n=46, không tốn lượt) thấy tỉ lệ box/khối điểm về gần khoảng lô khác → giữ `× 1,176`.
 - Box > 50 m: không thuộc phạm vi đánh giá.
 - Lỗi lẻ E5 (thiếu box): script không phát hiện được, chỉ thấy khi mở frame; chưa có lượt dành riêng.
