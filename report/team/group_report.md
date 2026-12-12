@@ -39,6 +39,10 @@ Lỗi chung của model (ghi vào `model_defect_report.md`, không phải lỗi 
 
 _(cập nhật từ `python scripts/audit_report.py ket-qua/audit_log.csv` trước khi khóa)_ · đến 16:20 ngày 12/12: 28/40 lượt (lo1 7, lo2 5, lo3 8, lo4 3, lo6 5; lo5 chưa mở). Báo cáo sau sửa: **cả 6 lô `L-NONE`**.
 
+## Luật quyết định (P1)
+
+Giữ bảng Release / Hold / Rework của README, thêm một luật cho box ma (E6) vì lỗi này có ở mọi lô: lô có tỉ lệ E6 `chinh` trong QC ≥ 2 lần trung vị 5 lô còn lại → Rework (`model`); còn lại Release và ghi E6 vào báo cáo lỗi model. Chi tiết và lý do: mục 5 `audit_plan.md` (thay đổi 17:05).
+
 ## Cảnh báo nhầm của script
 
 Luật mẫu `batch_rule_base` so đáy box với tham chiếu README cố định nên cờ `L-Z` cả lo1, lo3, lo4; so với mặt đất quanh box các lô này chỉ lệch +0,05…+0,21 m (Cyclist/Pedestrian đứng trên vỉa hè). Nhóm thêm điều kiện so với `ground_z`.
