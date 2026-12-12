@@ -2,3 +2,6 @@ lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
 lo6,s05f41,p7,Car,2,P1,Y,E2,chinh,lot,Y,"đáy -1,17 so với mặt đất -1,74 (+0,57 m); ảnh cam01: box lơ lửng trên nóc xe taxi; sau dz -0,45 còn +0,12"
 lo6,s01f43,p19,Car,2,P1,Y,E2,chinh,lot,Y,"đáy -1,30 so với mặt đất -1,86 (+0,56 m); khối điểm 4,6 x 1,7 m, cao 1,48 m trên mặt đất = xe thật; ảnh cam09 không khớp vị trí nên chỉ dựa LiDAR"
 lo6,s05f41,p22,Cyclist,2,P1,Y,E2,chinh,lot,Y,"đáy -0,81 so với mặt đất -1,76 (+0,95 m); ảnh cam09 chỉ thấy thân xe buýt, nghi thêm E6/E4 lẻ, chưa xóa: đề nghị vòng 3 xem lại"
+lo4,s04f07,p6,Car,2,P4,Y,E3,chinh,lot,Y,"pp_id 156, task xem 42; box 4,06 x 1,58 x 1,29, khối điểm 4,65 x 1,68 (box/vật: dài 0,87, rộng 0,94); đo từ LiDAR quanh box"
+lo4,s04f27,p7,Car,2,P4,Y,E3,nhe,lot,Y,"pp_id 405; box 3,92 x 1,57 x 1,23, khối điểm 4,19 x 1,07 (dài 0,93); chỉ thấy một mặt xe nên rộng không đo được, không tính xác nhận"
+lo4,s05f09,p5,Car,2,P4,Y,E3,chinh,lot,Y,"pp_id 419; box 4,00 x 1,52 x 1,24, khối điểm 4,55 x 1,65 (dài 0,88, rộng 0,92); 2/3 box xác nhận box Car nhỏ hơn vật ~12-15 %"
