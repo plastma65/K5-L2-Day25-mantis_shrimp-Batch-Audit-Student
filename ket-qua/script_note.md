@@ -27,7 +27,21 @@ các lô còn lại** cùng class, vì lỗi chung của model thì lô nào cũ
 
 ## 2. Cảnh báo nhầm đã thấy (batch nào, vì sao)
 
-<!-- cần lần chạy trên data thật để điền số: (lô, giá trị, vì sao nhầm) -->
+Chạy trên `data/` thật ngày 12/12, cảnh báo lô: lo1 `L-XY`, lo4 `L-SIZE`, lo6 `L-Z`; lo2, lo3, lo5 `L-NONE`.
+
+- **lo5 `L-SIZE` (đã sửa, không còn cảnh báo):** cờ dựa trên Pedestrian (n = 10, dài 0,98 m so với
+  lô khác 0,80 m, chỉ 2 lô so sánh) dù Car của lo5 đạt nhất cả 6 lô (69 % trong Bảng 4.3, trung vị
+  4,12 × 1,74 × 1,50 gần lô khác). Với class hiếm, 2 lô so sánh không đủ để kết luận. Đã siết: cần
+  ≥ 3 lô so sánh trước khi cờ `L-SIZE`.
+- **`rule_base` (E2) cờ 400 box ở cả 6 lô**, kể cả lô sạch: ngưỡng 0,3 m quá chặt cho vỉa hè và
+  nền dốc. Trung vị (đáy − mặt đất) của Car bị cờ: lo4 +0,15, lo5 +0,15, lo1 +0,22, lo6 +0,60 m.
+  Đây là lý do `batch_rule_base` phải so với lô khác chứ không chỉ so với 0.
+- **`rule_points` (E6) cờ 50 box:** vật ở xa hoặc bị che cũng ít điểm, không phải box ma.
+- **`L-YAW` không cờ lo3 dù tỉ lệ ngược 0,41** (cao nhất 6 lô, lô khác 0,13–0,37): ngưỡng nghi
+  ngờ > 0,45 nên chưa báo. Đây là chỗ nghi ngờ còn mở, cần xem camera chứ không tự kết luận.
+- **`L-XY` cờ lo1** với bằng chứng mạnh nhất trong các cảnh báo: Cyclist tâm box − tâm điểm
+  (+0,21; −0,23) m, dài 0,31 m, 91 % box cùng hướng (n = 58), còn 5 lô kia chỉ 0,02 m. Nhưng
+  Cyclist là vật mỏng nên điểm LiDAR chỉ quét mặt gần: cần mở box xác nhận trước khi kết luận.
 
 ## 3. Thứ script không bắt được và cách nhóm bù bằng cách mở box
 

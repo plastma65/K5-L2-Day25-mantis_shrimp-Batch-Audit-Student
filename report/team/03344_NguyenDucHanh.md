@@ -8,10 +8,10 @@ Nhóm MANTIS-SHRIMP · vai P2: Script (`src/batch_checks.py`, `batch_report*.jso
 | Phần | Kết luận của tôi | Dấu hiệu tôi nhìn thấy | Cần xem thêm gì, làm gì tiếp |
 | --- | --- | --- | --- |
 | T1 · Frame đo mốc đối chiếu | Không đo T1 (P1, P5 làm); dùng kết quả `prelabel_report.md`: sửa pre-label tốn 0,8 công so với vẽ mới 8, tiết kiệm 52,5 % | Cùng bản v1 Day 24 thì pre-label còn lệch 3,8 công; nhóm sửa nhanh xong lại còn 4,8 công | Khi viết luật, đừng tin hẳn kích thước model: Bảng 4.3 không phải ranh giới tuyệt đối |
-| Lô của tôi ở vòng 1 (lo3) | Chưa kết luận: chờ `batch_report.json` chạy trên data thật | Script chạy được trên data giả; phần data thật cần mở gói | Chạy `batch_checks.py` trên `data/` rồi đọc `evidence` của lo3 |
-| Lô của tôi ở vòng 2 (lo1, lo2) | Chưa làm: cần mở box trong CVAT | Ngân sách 3 box mỗi lô ở vòng 2 | Hỏi P3 còn bao nhiêu lượt trước khi mở |
-| Lô của tôi ở vòng 3 (lo6) | Chưa làm: xác minh sau sửa của P1 (`dz` −0,45) | `fix_log.csv` ghi Car +0,518 → +0,068 m, Cyclist +0,555 → +0,105 m | Mở 2 box khác box vòng 2 để xác minh |
-| Một cảnh báo của script mà tôi cho là nhầm | Trên data giả: `L-XY` từng cờ cả lô sạch vì mọi box đều lệch tâm điểm cùng một chiều (bias của model) | Ví dụ lo2, lo3, lo5 sạch vẫn bị cờ khi chỉ so với 0 | Đã sửa: so thêm với trung vị các lô còn lại (tỉ lệ, không phải hiệu số tuyệt đối) |
+| Lô của tôi ở vòng 1 (lo3) | Nghiêng `L-NONE`; chưa đủ căn cứ cho lỗi cả lô | Car (n = 138): đáy −1,72 so với tham chiếu −1,74 (lệch 0,02) và − mặt đất +0,05 m; 61 % trong Bảng 4.3 (cao thứ 2); tâm box − tâm điểm 0,02 m. Cyclist (n = 38): đáy +0,07 m, lệch tâm 0,02 m. Còn nghi `L-YAW`: tỉ lệ Cyclist ngược 0,41 (cao nhất 6 lô, lô khác 0,13–0,37) nhưng dưới ngưỡng 0,45 và chỉ 17 cặp | Vòng 2 (P1) mở 3 box, trong đó 2 Cyclist ở lo3 để xem ảnh camera xác nhận ngược hướng hay chỉ là giao thông hai chiều |
+| Lô của tôi ở vòng 2 (lo1, lo2) | Chưa làm: cần mở box trong CVAT | lo1 bị cờ `L-XY` (Cyclist lệch tâm điểm 0,31 m, 91 % cùng hướng, n = 58; lô khác 0,02 m); lo2 `L-NONE` (Car đáy −1,75, lệch 0,01) | Hỏi P3 còn bao nhiêu lượt trước khi mở; ưu tiên 2 Cyclist lo1 |
+| Lô của tôi ở vòng 3 (lo6) | Xác minh sau sửa của P1 (`dz` −0,45): báo cáo sau sửa đã hết cờ `L-Z` | Car +0,518 → +0,068 m, Cyclist +0,555 → +0,105 m; `batch_report_sau_sua.json` ghi lo6 `L-NONE` | Mở 2 box khác box vòng 2 (2 box khác) để xác minh bằng mắt |
+| Một cảnh báo của script mà tôi cho là nhầm | lo5 `L-SIZE` là cảnh báo nhầm (dựa trên Pedestrian, chỉ 2 lô so sánh) | Pedestrian lo5 dài 0,98 m so với 0,80 m của lô khác, nhưng Car lo5 lại đạt nhất cả 6 lô: 69 % trong Bảng 4.3, trung vị 4,12 × 1,74 × 1,50 | Đã siết luật: cần ≥ 3 lô so sánh mới cờ `L-SIZE`; lo5 giờ `L-NONE` |
 | Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | _(điền sau vòng 2)_ | | |
 
 ## Việc đã làm được trên máy này
@@ -23,8 +23,10 @@ Nhóm MANTIS-SHRIMP · vai P2: Script (`src/batch_checks.py`, `batch_report*.jso
 - Lô sạch cũng giữ `evidence`: phán quyết `L-NONE` cũng là một kết luận cần số.
 - Thử bằng dữ liệu giả (`local/make_fake_data.py`, không nộp) có cài lỗi `L-Z`, `L-SIZE`, `L-XY`:
   script bắt đúng các lô đó và không cờ lô sạch; thử cả lô 2 box và lô thiếu Pedestrian, không crash.
-- Chưa chạy được trên data thật: máy này chưa có `data/` (gói `d25-lots.enc` đã tải đủ
-  163 952 712 byte nhưng cần mật khẩu của Coach để mở).
+- Chạy trên data thật (sau khi mở gói bằng mật khẩu Coach): `ket-qua/batch_report.json` và
+  `batch_report_sau_sua.json` đủ 6 lô; `ket-qua/flags.csv` 516 cờ box; `python -m labkit
+  --checkpoint script --data data` đạt. Kết quả lô: lo1 `L-XY`, lo4 `L-SIZE`, lo6 `L-Z`
+  (sau sửa `dz` −0,45 thành `L-NONE`), lo2/lo3/lo5 `L-NONE`.
 
 ## Exit ticket
 

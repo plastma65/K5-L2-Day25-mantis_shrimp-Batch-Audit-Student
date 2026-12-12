@@ -231,8 +231,10 @@ def batch_rule_size(lot, ctx):
             "inside": round(inside, 2), "peer_inside": round(peers[cls]["inside"], 2),
             "peer_lots": peers[cls]["lots"]}
         # audit_plan.md 5 (03:10): Car inside Table 4.3 below 0.3, while the other lots sit at 0.51–0.69.
-        if max(abs(v) for v in dev.values()) > SIZE_DEV and (inside < SIZE_INSIDE
-                                                            or inside < peers[cls]["inside"] - 0.2):
+        # Needs at least 3 lots to compare with: a rare class (Pedestrian) with 2 peers is not evidence.
+        enough = peers[cls]["lots"] >= 3
+        if max(abs(v) for v in dev.values()) > SIZE_DEV and enough and (
+                inside < SIZE_INSIDE or inside < peers[cls]["inside"] - 0.2):
             flag = True
     return {"flag": flag, "type": "L-SIZE" if flag else "L-NONE", "evidence": evidence}
 
