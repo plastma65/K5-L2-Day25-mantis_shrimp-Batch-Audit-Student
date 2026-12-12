@@ -17,15 +17,16 @@ các lô còn lại** cùng class, vì lỗi chung của model thì lô nào cũ
 
 | Quy tắc | Đo gì | Ngưỡng cảnh báo | Mã |
 | --- | --- | --- | --- |
-| `batch_rule_base` | trung vị đáy box (z − h/2) theo class | lệch đáy tham chiếu README > 0,25 m **và** \|đáy − `ground_z`\| > 0,30 m **và** > 0,30 m so với trung vị điểm của class | `L-Z` |
+| `batch_rule_base` | trung vị đáy box (z − h/2) theo class | lệch đáy tham chiếu README > 0,25 m **và** \|đáy − `ground_z`\| > 0,30 m **và** \|đáy − p10 điểm trong footprint\| > 0,30 m | `L-Z` |
 | `batch_rule_size` | trung vị dài/rộng/cao, tỉ lệ box trong Bảng 4.3 | một cạnh lệch > 8 % so với lô khác **và** tỉ lệ trong bảng < 0,3 hoặc thấp hơn lô khác ≥ 0,2, cần ≥ 3 lô so sánh | `L-SIZE` |
 | `batch_rule_xy` | trung vị (tâm box − tâm điểm trong box), Cyclist + Pedestrian, box ≥ 20 điểm | độ dài > 0,2 m, cùng hướng ≥ 60 % box **và** > 1,25 × lô khác | `L-XY` |
 | `batch_rule_yaw` | tỉ lệ Cyclist lệch yaw > 135° so với Car gần nhất trong 8 m | > 0,45 với ≥ 8 cặp **và** cao hơn lô khác ≥ 0,2 | `L-YAW` |
 
-Điều kiện thứ ba của `L-Z` (so box z với trung vị z của khối điểm cùng class) quan trọng: mặt đất
-lấy trong vành 0–4 m quanh box nên box đứng trên **vỉa hè** trông như bị nâng. So với khối điểm thì
-không phụ thuộc mặt đất. Ví dụ lo1 Cyclist có đáy − mặt đất +0,21 m (nghi oan) nhưng box z chỉ lệch
-+0,02 m so với điểm; lo6 Cyclist lệch +0,33 m, tức lỗi thật.
+Điều kiện thứ ba của `L-Z` quan trọng vì hai lý do. Thứ nhất, mặt đất lấy trong vành 0–4 m quanh box,
+nên box đứng trên **vỉa hè** trông như bị nâng: lo1 Cyclist có đáy − mặt đất +0,21 m (nghi oan) nhưng
+box bám đúng khối điểm. Thứ hai, phép đo này **không lọc theo z**, lấy p10 của điểm nằm trong
+footprint, nên box bị nâng không thể che mất mặt đường bên dưới nó — nếu lọc theo z thì đúng cái lỗi
+cần bắt lại tự che mình (xem mục 5). Số tham chiếu: lô sạch −0,47…+0,03 m; lo6 trước sửa +0,12…+0,18 m.
 
 `L-YAW` chỉ là **dấu hiệu**: giao thông hai chiều cũng cho tỉ lệ cao, nên phải xem ảnh camera
 ít nhất 2 box trước khi kết luận (mục 4 của kế hoạch).
@@ -90,4 +91,18 @@ lo4 và lo5 chỉ 16–17 % nên không sửa hai lô đó.
   lệch tâm (+0,68; +0,74) m là do LiDAR chỉ quét mặt gần của xe dài, và Car ở cả 6 lô đều lệch
   +0,03…+0,44 m → đặc tính chung của model, không phải lỗi lô.
 
-Ngân sách: 6 lượt của P2 (3 lo1 + 3 lo2), cộng 6 lượt đã dùng trước đó = **12/40**.
+Ngân sách: 6 lượt của P2 (3 lo1 + 3 lo2), cộng 2 lượt vòng 3 lo6 = **8 lượt P2, cả nhóm 14/40**.
+
+## 5. Bài học từ harness dữ liệu giả
+
+`local/make_fake_data.py` gieo lỗi vào **box** chứ không vào vật (điểm LiDAR là vật sạch). Lần đầu
+tôi gieo cả điểm lẫn box nên lo6 giả không bị bắt — harness không tái hiện được lỗi `L-Z` thật. Sửa
+harness thì lo6 giả bị bắt đúng.
+
+Chính lần đó lộ ra lỗi trong luật của tôi: điều kiện thứ ba ban đầu lọc điểm theo `|z − box.z| ≤ h/2`,
+tức box bị nâng chỉ nhìn thấy nửa trên của khối điểm, nên độ lệch đo được bị giảm đúng một nửa —
+0,55 m gieo vào chỉ còn 0,248 m, dưới ngưỡng 0,30. Đã đổi sang p10 của điểm trong footprint **không
+lọc z**: cùng dữ liệu giả cho +0,58 m, vượt ngưỡng rõ ràng.
+
+Lưu ý: lo7 (gieo lỗi yaw) vẫn không bị bắt, nhưng đó là hạn chế của harness — nó gieo yaw ngẫu nhiên
+0 hoặc π nên đảo yaw chỉ xáo lại nhãn, không tạo được lỗi "cả lô quay ngược". Luật `L-YAW` không đổi.

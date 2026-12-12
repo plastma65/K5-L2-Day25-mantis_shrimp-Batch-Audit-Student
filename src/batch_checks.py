@@ -38,6 +38,8 @@ SIZES = {
 REF_BASE = {"Car": -1.74, "Truck": -1.65, "Bus": -1.73, "Cyclist": -1.56, "Pedestrian": -1.46}
 LOT_TYPES = ("L-YAW", "L-SIZE", "L-Z", "L-XY", "L-OTHER", "L-NONE")
 MAX_RANGE = 50.0
+# Points inside a footprint needed before its 10th percentile is used as a floor.
+FLOOR_MIN_POINTS = 30
 
 
 class LotContext:
@@ -68,6 +70,16 @@ class LotContext:
     def points_in(self, box):
         pts, u, v = self.footprint(box)
         return pts[(u <= box["l"] / 2) & (v <= box["w"] / 2) & (abs(pts[:, 2] - box["z"]) <= box["h"] / 2)]
+
+    def footprint_floor(self, box, min_pts=FLOOR_MIN_POINTS):
+        """10th percentile z of the points inside the footprint, ignoring z entirely.
+
+        A lifted box would hide the road underneath itself if we filtered by z, so this window only uses
+        the outline: the road and the feet of the object stay visible whatever the box z says.
+        """
+        pts, u, v = self.footprint(box)
+        z = pts[(u <= box["l"] / 2) & (v <= box["w"] / 2), 2]
+        return float(np.percentile(z, 10)) if len(z) >= min_pts else None
 
     def ground_z(self, box):
         """5th percentile of the ring 0–4 m around the footprint, or None when the ring is too sparse."""
@@ -113,8 +125,9 @@ def rule_points(box, ctx):
 MIN_BOXES = 8
 # audit_plan.md 5 (thay đổi 03:10): L-Z needs BOTH a shift from REF_BASE and a shift from the ground.
 Z_REF, Z_GROUND = 0.25, 0.30
-# ...and the box z must also sit off the point cluster of its class (kerbs and slopes fool the ground).
-Z_MIN_POINTS, Z_POINTS = 40, 0.30
+# ...and the base must also sit off the floor of the point cloud under the footprint (kerbs and slopes fool
+# the ground). Measured real lots: -0.47…+0.03 m; lo6 before its fix: +0.12…+0.18 m.
+Z_FLOOR = 0.30
 # L-SIZE: a side off by more than this share of the other lots, and few boxes inside Table 4.3.
 SIZE_DEV, SIZE_INSIDE = 0.08, 0.3
 # L-XY: measured on Cyclist + Pedestrian, boxes with enough points to trust the point centre.
@@ -193,11 +206,12 @@ def peer_stats(ctx):
 
 
 def batch_rule_base(lot, ctx):
-    """L-Z: median box base is off the README reference, the ground, and the points of the class.
+    """L-Z: median box base is off the README reference, the ground, and the points under the box.
 
     The ground is sampled around the footprint, so a box that merely stands on a kerb or a slope can
-    look high without being wrong. When a class has enough points, its box z must also sit away from
-    the median point z of its own cluster: that comparison does not depend on the ground at all.
+    look high without being wrong. The floor test instead takes the 10th percentile of the points inside
+    the footprint with no z filter, so it does not depend on the sampled ground, and a lifted box cannot
+    hide the road beneath itself the way a z filter would.
     """
     peers = peer_stats(ctx)
     evidence, flag = {}, False
@@ -207,24 +221,23 @@ def batch_rule_base(lot, ctx):
             continue
         median = statistics.median(base(b) for b in group)
         grounds = [base(b) - g for b in group if (g := ctx.ground_z(b)) is not None]
-        zs = [b["z"] - float(np.median(ctx.points_in(b)[:, 2])) for b in group
-              if len(ctx.points_in(b)) >= Z_MIN_POINTS]
+        zs = [base(b) - f for b in group if (f := ctx.footprint_floor(b)) is not None]
         entry = {"n": len(group), "median_base": round(median, 3), "ref": ref, "dev_ref": round(median - ref, 3)}
         if grounds:
             entry["n_ground"] = len(grounds)
             entry["median_base_minus_ground"] = round(statistics.median(grounds), 3)
         if zs:
-            entry["n_points"] = len(zs)
-            entry["median_z_minus_point_z"] = round(statistics.median(zs), 3)
+            entry["n_floor"] = len(zs)
+            entry["median_base_minus_floor"] = round(statistics.median(zs), 3)
         if cls in peers:
             entry["peer_median_base"] = round(peers[cls]["base"], 3)
             entry["peer_lots"] = peers[cls]["lots"]
         evidence[cls.lower()] = entry
         off_ref = abs(median - ref) > Z_REF
         off_ground = bool(grounds) and abs(statistics.median(grounds)) > Z_GROUND
-        # No points to check against means the ground test is all we have; otherwise both must agree.
-        off_points = not zs or abs(statistics.median(zs)) > Z_POINTS
-        if off_ref and off_ground and off_points:
+        # No points under the box means the ground test is all we have; otherwise both must agree.
+        off_floor = not zs or abs(statistics.median(zs)) > Z_FLOOR
+        if off_ref and off_ground and off_floor:
             flag = True
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
