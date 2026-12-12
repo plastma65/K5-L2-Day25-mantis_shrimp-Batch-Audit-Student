@@ -1,26 +1,115 @@
 [
   {
     "lot": "lo1",
-    "flag": true,
-    "type": "L-XY",
+    "flag": false,
+    "type": "L-NONE",
     "evidence": {
-      "cyclist": {
-        "n": 58,
-        "median_vector": [
-          0.209,
-          -0.234
-        ],
-        "length": 0.314,
-        "same_direction": 0.91,
-        "peer_length": 0.02,
-        "peer_median_vector": [
-          0.012,
-          -0.015
-        ],
-        "peer_lots": 5
+      "batch_rule_base": {
+        "car": {
+          "n": 141,
+          "median_base": -1.627,
+          "ref": -1.74,
+          "dev_ref": 0.113,
+          "n_ground": 131,
+          "median_base_minus_ground": 0.068,
+          "n_points": 85,
+          "median_z_minus_point_z": -0.054,
+          "peer_median_base": -1.699,
+          "peer_lots": 5
+        },
+        "cyclist": {
+          "n": 69,
+          "median_base": -1.183,
+          "ref": -1.56,
+          "dev_ref": 0.377,
+          "n_ground": 67,
+          "median_base_minus_ground": 0.306,
+          "n_points": 57,
+          "median_z_minus_point_z": 0.029,
+          "peer_median_base": -1.442,
+          "peer_lots": 5
+        },
+        "pedestrian": {
+          "n": 9,
+          "median_base": -1.14,
+          "ref": -1.46,
+          "dev_ref": 0.32,
+          "n_ground": 9,
+          "median_base_minus_ground": 0.125,
+          "n_points": 2,
+          "median_z_minus_point_z": 0.059,
+          "peer_median_base": -1.37,
+          "peer_lots": 2
+        }
+      },
+      "batch_rule_size": {
+        "car": {
+          "n": 141,
+          "median_lwh": [
+            4.04,
+            1.73,
+            1.49
+          ],
+          "peer_median_lwh": [
+            4.12,
+            1.74,
+            1.5
+          ],
+          "dev": {
+            "l": -0.019,
+            "w": -0.007,
+            "h": -0.007
+          },
+          "inside": 0.57,
+          "peer_inside": 0.61,
+          "peer_lots": 5
+        },
+        "pedestrian": {
+          "n": 9,
+          "median_lwh": [
+            0.88,
+            0.82,
+            1.72
+          ],
+          "peer_median_lwh": [
+            0.85,
+            0.71,
+            1.71
+          ],
+          "dev": {
+            "l": 0.032,
+            "w": 0.149,
+            "h": 0.007
+          },
+          "inside": 0.67,
+          "peer_inside": 0.6,
+          "peer_lots": 2
+        }
+      },
+      "batch_rule_xy": {
+        "cyclist": {
+          "n": 66,
+          "median_vector": [
+            0.087,
+            -0.084
+          ],
+          "length": 0.121,
+          "same_direction": 0.74,
+          "peer_length": 0.02,
+          "peer_median_vector": [
+            0.012,
+            -0.015
+          ],
+          "peer_lots": 5
+        }
+      },
+      "batch_rule_yaw": {
+        "cyclist_car_pairs": 34,
+        "median_yaw_diff_deg": 93.8,
+        "share_over_135_deg": 0.26,
+        "peer_share_over_135_deg": 0.2851851851851852
       }
-    },
-    "rule": "batch_rule_xy"
+    }
   },
   {
     "lot": "lo2",
@@ -35,6 +124,8 @@
           "dev_ref": -0.013,
           "n_ground": 55,
           "median_base_minus_ground": 0.079,
+          "n_points": 45,
+          "median_z_minus_point_z": -0.145,
           "peer_median_base": -1.68,
           "peer_lots": 5
         },
@@ -44,7 +135,9 @@
           "ref": -1.65,
           "dev_ref": -0.015,
           "n_ground": 6,
-          "median_base_minus_ground": -0.08
+          "median_base_minus_ground": -0.08,
+          "n_points": 8,
+          "median_z_minus_point_z": -0.209
         },
         "cyclist": {
           "n": 30,
@@ -53,6 +146,8 @@
           "dev_ref": 0.118,
           "n_ground": 28,
           "median_base_minus_ground": 0.116,
+          "n_points": 19,
+          "median_z_minus_point_z": 0.082,
           "peer_median_base": -1.34,
           "peer_lots": 5
         },
@@ -63,6 +158,8 @@
           "dev_ref": 0.053,
           "n_ground": 13,
           "median_base_minus_ground": 0.169,
+          "n_points": 5,
+          "median_z_minus_point_z": 0.047,
           "peer_median_base": -1.237,
           "peer_lots": 2
         }
@@ -158,6 +255,8 @@
           "dev_ref": 0.021,
           "n_ground": 130,
           "median_base_minus_ground": 0.049,
+          "n_points": 93,
+          "median_z_minus_point_z": -0.017,
           "peer_median_base": -1.68,
           "peer_lots": 5
         },
@@ -168,6 +267,8 @@
           "dev_ref": 0.014,
           "n_ground": 37,
           "median_base_minus_ground": 0.065,
+          "n_points": 30,
+          "median_z_minus_point_z": 0.08,
           "peer_median_base": -1.34,
           "peer_lots": 5
         }
@@ -216,7 +317,7 @@
         "cyclist_car_pairs": 17,
         "median_yaw_diff_deg": 107.9,
         "share_over_135_deg": 0.41,
-        "peer_share_over_135_deg": 0.22857142857142856
+        "peer_share_over_135_deg": 0.2323529411764706
       }
     }
   },
@@ -233,6 +334,8 @@
           "dev_ref": 0.041,
           "n_ground": 126,
           "median_base_minus_ground": 0.094,
+          "n_points": 109,
+          "median_z_minus_point_z": -0.005,
           "peer_median_base": -1.68,
           "peer_lots": 5
         },
@@ -243,6 +346,8 @@
           "dev_ref": 0.421,
           "n_ground": 30,
           "median_base_minus_ground": 0.213,
+          "n_points": 24,
+          "median_z_minus_point_z": 0.073,
           "peer_median_base": -1.442,
           "peer_lots": 5
         }
@@ -291,7 +396,7 @@
         "cyclist_car_pairs": 15,
         "median_yaw_diff_deg": 42.5,
         "share_over_135_deg": 0.2,
-        "peer_share_over_135_deg": 0.31375661375661373
+        "peer_share_over_135_deg": 0.3175381263616558
       }
     }
   },
@@ -308,6 +413,8 @@
           "dev_ref": 0.12,
           "n_ground": 114,
           "median_base_minus_ground": 0.143,
+          "n_points": 80,
+          "median_z_minus_point_z": -0.029,
           "peer_median_base": -1.699,
           "peer_lots": 5
         },
@@ -318,6 +425,8 @@
           "dev_ref": -0.023,
           "n_ground": 49,
           "median_base_minus_ground": 0.026,
+          "n_points": 35,
+          "median_z_minus_point_z": 0.078,
           "peer_median_base": -1.34,
           "peer_lots": 5
         },
@@ -328,6 +437,8 @@
           "dev_ref": 0.127,
           "n_ground": 10,
           "median_base_minus_ground": 0.494,
+          "n_points": 4,
+          "median_z_minus_point_z": -0.08,
           "peer_median_base": -1.273,
           "peer_lots": 2
         }
@@ -397,7 +508,7 @@
         "cyclist_car_pairs": 23,
         "median_yaw_diff_deg": 54.3,
         "share_over_135_deg": 0.13,
-        "peer_share_over_135_deg": 0.31375661375661373
+        "peer_share_over_135_deg": 0.3175381263616558
       }
     }
   },
@@ -414,6 +525,8 @@
           "dev_ref": 0.06,
           "n_ground": 117,
           "median_base_minus_ground": 0.068,
+          "n_points": 90,
+          "median_z_minus_point_z": -0.111,
           "peer_median_base": -1.699,
           "peer_lots": 5
         },
@@ -424,6 +537,8 @@
           "dev_ref": 0.22,
           "n_ground": 56,
           "median_base_minus_ground": 0.105,
+          "n_points": 46,
+          "median_z_minus_point_z": 0.017,
           "peer_median_base": -1.442,
           "peer_lots": 5
         }
@@ -472,7 +587,7 @@
         "cyclist_car_pairs": 27,
         "median_yaw_diff_deg": 91.7,
         "share_over_135_deg": 0.37,
-        "peer_share_over_135_deg": 0.22857142857142856
+        "peer_share_over_135_deg": 0.2323529411764706
       }
     }
   }

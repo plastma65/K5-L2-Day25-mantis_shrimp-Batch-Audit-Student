@@ -9,10 +9,10 @@ Nhóm MANTIS-SHRIMP · vai P2: Script (`src/batch_checks.py`, `batch_report*.jso
 | --- | --- | --- | --- |
 | T1 · Frame đo mốc đối chiếu | Không đo T1 (P1, P5 làm); dùng kết quả `prelabel_report.md`: sửa pre-label tốn 0,8 công so với vẽ mới 8, tiết kiệm 52,5 % | Cùng bản v1 Day 24 thì pre-label còn lệch 3,8 công; nhóm sửa nhanh xong lại còn 4,8 công | Khi viết luật, đừng tin hẳn kích thước model: Bảng 4.3 không phải ranh giới tuyệt đối |
 | Lô của tôi ở vòng 1 (lo3) | Nghiêng `L-NONE`; chưa đủ căn cứ cho lỗi cả lô | Car (n = 138): đáy −1,72 so với tham chiếu −1,74 (lệch 0,02) và − mặt đất +0,05 m; 61 % trong Bảng 4.3 (cao thứ 2); tâm box − tâm điểm 0,02 m. Cyclist (n = 38): đáy +0,07 m, lệch tâm 0,02 m. Còn nghi `L-YAW`: tỉ lệ Cyclist ngược 0,41 (cao nhất 6 lô, lô khác 0,13–0,37) nhưng dưới ngưỡng 0,45 và chỉ 17 cặp | Vòng 2 (P1) mở 3 box, trong đó 2 Cyclist ở lo3 để xem ảnh camera xác nhận ngược hướng hay chỉ là giao thông hai chiều |
-| Lô của tôi ở vòng 2 (lo1, lo2) | Chưa làm: cần mở box trong CVAT | lo1 bị cờ `L-XY` (Cyclist lệch tâm điểm 0,31 m, 91 % cùng hướng, n = 58; lô khác 0,02 m); lo2 `L-NONE` (Car đáy −1,75, lệch 0,01) | Hỏi P3 còn bao nhiêu lượt trước khi mở; ưu tiên 2 Cyclist lo1 |
-| Lô của tôi ở vòng 3 (lo6) | Xác minh sau sửa của P1 (`dz` −0,45): báo cáo sau sửa đã hết cờ `L-Z` | Car +0,518 → +0,068 m, Cyclist +0,555 → +0,105 m; `batch_report_sau_sua.json` ghi lo6 `L-NONE` | Mở 2 box khác box vòng 2 (2 box khác) để xác minh bằng mắt |
-| Một cảnh báo của script mà tôi cho là nhầm | lo5 `L-SIZE` là cảnh báo nhầm (dựa trên Pedestrian, chỉ 2 lô so sánh) | Pedestrian lo5 dài 0,98 m so với 0,80 m của lô khác, nhưng Car lo5 lại đạt nhất cả 6 lô: 69 % trong Bảng 4.3, trung vị 4,12 × 1,74 × 1,50 | Đã siết luật: cần ≥ 3 lô so sánh mới cờ `L-SIZE`; lo5 giờ `L-NONE` |
-| Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | _(điền sau vòng 2)_ | | |
+| Lô của tôi ở vòng 2 (lo1, lo2) | lo1: lỗi cả lô `L-XY` **thật**, đã sửa. lo2: không có lỗi cả lô, chỉ 2–3 lỗi lẻ | lo1: mở 3 Cyclist nhiều điểm, cả 3 lệch cùng hướng (+0,50; −0,11), (+0,12; −0,33), (+0,33; −0,27) m; 44/58 box (76 %) cùng hướng, 5 lô kia 0,01–0,05 m. lo2: `s05f28:p10` cao 1,45 m mà khối điểm chỉ 0,72 m (E3 lẻ); `s03f33:p12` lệch 0,30 m nhưng chỉ 1/3 box cùng hướng (E7 lẻ); `s04f12:p19` Car lệch 1,23 m do LiDAR quét mặt gần — Car cả 6 lô đều lệch +0,03…+0,44 m | lo1 đã sửa `dx −0,22, dy +0,28` cho 69 box Cyclist → lệch tâm 0,121 m, lô về `L-NONE`; lo2 giữ nguyên, ghi phiếu lỗi cho 2 box lẻ |
+| Lô của tôi ở vòng 3 (lo6) | Xác minh sau sửa của P1 (`dz` −0,45): báo cáo sau sửa đã hết cờ `L-Z` | Car +0,518 → +0,068 m, Cyclist +0,555 → +0,105 m; thêm kiểm độc lập: box z − trung vị z khối điểm còn +0,21 / +0,33 m trước sửa; `batch_report_sau_sua.json` ghi lo6 `L-NONE` | Mở 2 box khác box vòng 2 để xác minh bằng mắt (vòng 3 do P5 làm) |
+| Một cảnh báo của script mà tôi cho là nhầm | lo5 `L-SIZE` là cảnh báo nhầm (dựa trên Pedestrian, chỉ 2 lô so sánh); và `L-Z` suýt cờ lo1 vì Cyclist đứng trên vỉa hè | Pedestrian lo5 dài 0,98 m so với 0,80 m của lô khác, nhưng Car lo5 lại đạt nhất cả 6 lô: 69 % trong Bảng 4.3. lo1 Cyclist đáy − mặt đất +0,21 m nhưng box z chỉ lệch +0,02 m so với khối điểm | Đã siết: `L-SIZE` cần ≥ 3 lô so sánh; `L-Z` thêm điều kiện so box z với trung vị z của khối điểm cùng class |
+| Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | `lo1 s01f29:p37` — định bỏ qua vì box to (434 điểm) và đáy +0,49 m trông như lỗi độ cao | Nhưng đo theo cửa sổ rộng hơn box thì tâm box lệch (+0,50; −0,11) m, còn dz chỉ −0,19: đây là lỗi **ngang**, không phải lỗi cao. Box càng nhiều điểm thì càng dễ thấy lệch ngang thật | Sửa cả lô theo hướng chung của 3/3 box, không sửa riêng box này |
 
 ## Việc đã làm được trên máy này
 
@@ -30,6 +30,15 @@ Nhóm MANTIS-SHRIMP · vai P2: Script (`src/batch_checks.py`, `batch_report*.jso
 - Tạo task CVAT lo3: `D25-MANTIS-SHRIMP-lo3` = task 78, đẩy 183 cuboid (183 có `pp_id`/`pp_score`/`warn`).
 - Môi trường: cài `cvat-sdk==2.83.0` cho khớp CVAT 2.83.0; `check_setup.py --data data
   --cvat-url http://localhost:8080` báo "Sẵn sàng".
+- **Vòng 2 (lo1, lo2)**: 6 lượt mở box bằng `scripts/box_view.py` (LiDAR + ảnh camera), ghi 6 dòng
+  `audit_log.csv` (reviewer P2). lo1 sửa cả lô Cyclist `dx −0,22, dy +0,28` → `ket-qua/lo1_fixed.json`,
+  1 dòng `fix_log.csv`; lo2 giữ nguyên, 2 box lẻ ghi phiếu lỗi. Ngân sách 12/40.
+
+## Kết quả 6 lô sau khi sửa
+
+`batch_report_sau_sua.json`: **cả 6 lô `L-NONE`** (lo6 nhờ `dz` −0,45 của P1, lo4 nhờ scale 1,176
+của P4, lo1 nhờ dx/dy của tôi). `python -m labkit --checkpoint script` và `--checkpoint audit`
+đều đạt.
 
 ## Exit ticket
 

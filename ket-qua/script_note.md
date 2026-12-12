@@ -17,10 +17,15 @@ các lô còn lại** cùng class, vì lỗi chung của model thì lô nào cũ
 
 | Quy tắc | Đo gì | Ngưỡng cảnh báo | Mã |
 | --- | --- | --- | --- |
-| `batch_rule_base` | trung vị đáy box (z − h/2) theo class | lệch đáy tham chiếu README > 0,25 m **và** \|đáy − `ground_z`\| > 0,30 m | `L-Z` |
-| `batch_rule_size` | trung vị dài/rộng/cao, tỉ lệ box trong Bảng 4.3 | một cạnh lệch > 8 % so với lô khác **và** tỉ lệ trong bảng < 0,3 hoặc thấp hơn lô khác ≥ 0,2 | `L-SIZE` |
+| `batch_rule_base` | trung vị đáy box (z − h/2) theo class | lệch đáy tham chiếu README > 0,25 m **và** \|đáy − `ground_z`\| > 0,30 m **và** > 0,30 m so với trung vị điểm của class | `L-Z` |
+| `batch_rule_size` | trung vị dài/rộng/cao, tỉ lệ box trong Bảng 4.3 | một cạnh lệch > 8 % so với lô khác **và** tỉ lệ trong bảng < 0,3 hoặc thấp hơn lô khác ≥ 0,2, cần ≥ 3 lô so sánh | `L-SIZE` |
 | `batch_rule_xy` | trung vị (tâm box − tâm điểm trong box), Cyclist + Pedestrian, box ≥ 20 điểm | độ dài > 0,2 m, cùng hướng ≥ 60 % box **và** > 1,25 × lô khác | `L-XY` |
 | `batch_rule_yaw` | tỉ lệ Cyclist lệch yaw > 135° so với Car gần nhất trong 8 m | > 0,45 với ≥ 8 cặp **và** cao hơn lô khác ≥ 0,2 | `L-YAW` |
+
+Điều kiện thứ ba của `L-Z` (so box z với trung vị z của khối điểm cùng class) quan trọng: mặt đất
+lấy trong vành 0–4 m quanh box nên box đứng trên **vỉa hè** trông như bị nâng. So với khối điểm thì
+không phụ thuộc mặt đất. Ví dụ lo1 Cyclist có đáy − mặt đất +0,21 m (nghi oan) nhưng box z chỉ lệch
++0,02 m so với điểm; lo6 Cyclist lệch +0,33 m, tức lỗi thật.
 
 `L-YAW` chỉ là **dấu hiệu**: giao thông hai chiều cũng cho tỉ lệ cao, nên phải xem ảnh camera
 ít nhất 2 box trước khi kết luận (mục 4 của kế hoạch).
@@ -40,8 +45,12 @@ Chạy trên `data/` thật ngày 12/12, cảnh báo lô: lo1 `L-XY`, lo4 `L-SIZ
 - **`L-YAW` không cờ lo3 dù tỉ lệ ngược 0,41** (cao nhất 6 lô, lô khác 0,13–0,37): ngưỡng nghi
   ngờ > 0,45 nên chưa báo. Đây là chỗ nghi ngờ còn mở, cần xem camera chứ không tự kết luận.
 - **`L-XY` cờ lo1** với bằng chứng mạnh nhất trong các cảnh báo: Cyclist tâm box − tâm điểm
-  (+0,21; −0,23) m, dài 0,31 m, 91 % box cùng hướng (n = 58), còn 5 lô kia chỉ 0,02 m. Nhưng
-  Cyclist là vật mỏng nên điểm LiDAR chỉ quét mặt gần: cần mở box xác nhận trước khi kết luận.
+  (+0,22; −0,28) m, 76 % box cùng hướng (n = 58), còn 5 lô kia chỉ 0,01–0,05 m. Đã xác nhận bằng
+  cách mở 3 box (xem mục 4) và sửa cả lô.
+- **`L-Z` suýt cờ lo1 (cảnh báo nhầm tiềm ẩn):** Cyclist lo1 có đáy − mặt đất +0,21 m và lệch
+  tham chiếu 0,38 m, đủ hai điều kiện cũ. Nhưng box z chỉ lệch +0,02 m so với trung vị z của khối
+  điểm, và 3 box mở ra đều bám đúng độ cao (dz −0,19 / +0,03 / −0,14). Nguyên nhân là Cyclist
+  đứng trên vỉa hè. Đã thêm điều kiện thứ ba để `L-Z` không cờ lo1.
 
 ## 3. Thứ script không bắt được và cách nhóm bù bằng cách mở box
 
@@ -53,3 +62,32 @@ Chạy trên `data/` thật ngày 12/12, cảnh báo lô: lo1 `L-XY`, lo4 `L-SIZ
   trong dòng xe cùng chiều vẫn lọt.
 - Lỗi cả lô chỉ trên class ít box (< 8) không bao giờ được cảnh báo, đúng như kế hoạch: ghi phiếu
   lỗi thay vì kết luận.
+
+## 4. Kết quả mở box vòng 2 (6 lượt, P2)
+
+Dùng `scripts/box_view.py` (LiDAR + ảnh camera) trên `data/`, ghi `ket-qua/audit_log.csv`.
+
+**lo1 — 3 Cyclist nhiều điểm (> 200):** cả 3 box lệch cùng một hướng, đo bằng cửa sổ rộng hơn box
+để không tự thiên lệch:
+
+| Box | Điểm | Lệch tâm (m) | dz (box − điểm) |
+| --- | ---: | --- | --- |
+| `s01f29:p37` | 434 | (+0,50; −0,11), dài 0,51 | −0,19 |
+| `s03f49:p21` | 249 | (+0,12; −0,33), dài 0,35 | +0,03 |
+| `s05f39:p23` | 212 | (+0,33; −0,27), dài 0,42 | −0,14 |
+
+3/3 cùng hướng nên đủ điều kiện sửa cả lô: `--dx -0.22 --dy 0.28` cho 69 box Cyclist. Sau sửa
+Cyclist lệch tâm 0,121 m (ngưỡng 0,2), lo1 về `L-NONE`. Kiểm thêm: lệch cùng hướng ở cả 4 góc
+phương vị nên là phép dịch thật, không phải hiệu ứng che khuất; 44/58 box (76 %) cùng hướng, còn
+lo4 và lo5 chỉ 16–17 % nên không sửa hai lô đó.
+
+**lo2 — 2 Cyclist cao < 1,5 m + 1 Car dài > 4,6 m:** không có lỗi cả lô.
+
+- `s05f28:p10` Cyclist: lệch tâm (−0,05; −0,06) m bình thường, nhưng cao 1,45 m trong khi khối
+  điểm chỉ cao 0,72 m và rộng 0,55 m → E3 lẻ (mức `nhe`).
+- `s03f33:p12` Cyclist: lệch (−0,19; −0,23) m nhưng chỉ 1/3 box lo2 lệch hướng này → E7 lẻ.
+- `s04f12:p19` Car: kích thước khớp khối điểm (4,91 × 2,37 × 2,00 so với 4,45 × 2,24 × 1,99);
+  lệch tâm (+0,68; +0,74) m là do LiDAR chỉ quét mặt gần của xe dài, và Car ở cả 6 lô đều lệch
+  +0,03…+0,44 m → đặc tính chung của model, không phải lỗi lô.
+
+Ngân sách: 6 lượt của P2 (3 lo1 + 3 lo2), cộng 6 lượt đã dùng trước đó = **12/40**.

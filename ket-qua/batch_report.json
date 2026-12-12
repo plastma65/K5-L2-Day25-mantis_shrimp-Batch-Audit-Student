@@ -35,6 +35,8 @@
           "dev_ref": -0.013,
           "n_ground": 55,
           "median_base_minus_ground": 0.079,
+          "n_points": 45,
+          "median_z_minus_point_z": -0.145,
           "peer_median_base": -1.627,
           "peer_lots": 5
         },
@@ -44,7 +46,9 @@
           "ref": -1.65,
           "dev_ref": -0.015,
           "n_ground": 6,
-          "median_base_minus_ground": -0.08
+          "median_base_minus_ground": -0.08,
+          "n_points": 8,
+          "median_z_minus_point_z": -0.209
         },
         "cyclist": {
           "n": 30,
@@ -53,6 +57,8 @@
           "dev_ref": 0.118,
           "n_ground": 28,
           "median_base_minus_ground": 0.116,
+          "n_points": 19,
+          "median_z_minus_point_z": 0.082,
           "peer_median_base": -1.183,
           "peer_lots": 5
         },
@@ -63,6 +69,8 @@
           "dev_ref": 0.053,
           "n_ground": 13,
           "median_base_minus_ground": 0.169,
+          "n_points": 5,
+          "median_z_minus_point_z": 0.047,
           "peer_median_base": -1.237,
           "peer_lots": 2
         }
@@ -158,6 +166,8 @@
           "dev_ref": 0.021,
           "n_ground": 130,
           "median_base_minus_ground": 0.049,
+          "n_points": 93,
+          "median_z_minus_point_z": -0.017,
           "peer_median_base": -1.627,
           "peer_lots": 5
         },
@@ -168,6 +178,8 @@
           "dev_ref": 0.014,
           "n_ground": 37,
           "median_base_minus_ground": 0.065,
+          "n_points": 30,
+          "median_z_minus_point_z": 0.08,
           "peer_median_base": -1.183,
           "peer_lots": 5
         }
@@ -262,6 +274,8 @@
           "dev_ref": 0.12,
           "n_ground": 114,
           "median_base_minus_ground": 0.143,
+          "n_points": 80,
+          "median_z_minus_point_z": -0.029,
           "peer_median_base": -1.699,
           "peer_lots": 5
         },
@@ -272,6 +286,8 @@
           "dev_ref": -0.023,
           "n_ground": 49,
           "median_base_minus_ground": 0.026,
+          "n_points": 35,
+          "median_z_minus_point_z": 0.078,
           "peer_median_base": -1.183,
           "peer_lots": 5
         },
@@ -282,6 +298,8 @@
           "dev_ref": 0.127,
           "n_ground": 10,
           "median_base_minus_ground": 0.494,
+          "n_points": 4,
+          "median_z_minus_point_z": -0.08,
           "peer_median_base": -1.273,
           "peer_lots": 2
         }
@@ -367,6 +385,8 @@
         "dev_ref": 0.51,
         "n_ground": 117,
         "median_base_minus_ground": 0.518,
+        "n_points": 85,
+        "median_z_minus_point_z": 0.212,
         "peer_median_base": -1.699,
         "peer_lots": 5
       },
@@ -377,6 +397,8 @@
         "dev_ref": 0.67,
         "n_ground": 56,
         "median_base_minus_ground": 0.555,
+        "n_points": 46,
+        "median_z_minus_point_z": 0.329,
         "peer_median_base": -1.442,
         "peer_lots": 5
       }

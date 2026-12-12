@@ -113,6 +113,8 @@ def rule_points(box, ctx):
 MIN_BOXES = 8
 # audit_plan.md 5 (thay đổi 03:10): L-Z needs BOTH a shift from REF_BASE and a shift from the ground.
 Z_REF, Z_GROUND = 0.25, 0.30
+# ...and the box z must also sit off the point cluster of its class (kerbs and slopes fool the ground).
+Z_MIN_POINTS, Z_POINTS = 40, 0.30
 # L-SIZE: a side off by more than this share of the other lots, and few boxes inside Table 4.3.
 SIZE_DEV, SIZE_INSIDE = 0.08, 0.3
 # L-XY: measured on Cyclist + Pedestrian, boxes with enough points to trust the point centre.
@@ -191,7 +193,12 @@ def peer_stats(ctx):
 
 
 def batch_rule_base(lot, ctx):
-    """L-Z: median box base is off both the README reference and the ground under the box."""
+    """L-Z: median box base is off the README reference, the ground, and the points of the class.
+
+    The ground is sampled around the footprint, so a box that merely stands on a kerb or a slope can
+    look high without being wrong. When a class has enough points, its box z must also sit away from
+    the median point z of its own cluster: that comparison does not depend on the ground at all.
+    """
     peers = peer_stats(ctx)
     evidence, flag = {}, False
     for cls, ref in REF_BASE.items():
@@ -200,15 +207,24 @@ def batch_rule_base(lot, ctx):
             continue
         median = statistics.median(base(b) for b in group)
         grounds = [base(b) - g for b in group if (g := ctx.ground_z(b)) is not None]
+        zs = [b["z"] - float(np.median(ctx.points_in(b)[:, 2])) for b in group
+              if len(ctx.points_in(b)) >= Z_MIN_POINTS]
         entry = {"n": len(group), "median_base": round(median, 3), "ref": ref, "dev_ref": round(median - ref, 3)}
         if grounds:
             entry["n_ground"] = len(grounds)
             entry["median_base_minus_ground"] = round(statistics.median(grounds), 3)
+        if zs:
+            entry["n_points"] = len(zs)
+            entry["median_z_minus_point_z"] = round(statistics.median(zs), 3)
         if cls in peers:
             entry["peer_median_base"] = round(peers[cls]["base"], 3)
             entry["peer_lots"] = peers[cls]["lots"]
         evidence[cls.lower()] = entry
-        if abs(median - ref) > Z_REF and grounds and abs(statistics.median(grounds)) > Z_GROUND:
+        off_ref = abs(median - ref) > Z_REF
+        off_ground = bool(grounds) and abs(statistics.median(grounds)) > Z_GROUND
+        # No points to check against means the ground test is all we have; otherwise both must agree.
+        off_points = not zs or abs(statistics.median(zs)) > Z_POINTS
+        if off_ref and off_ground and off_points:
             flag = True
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
