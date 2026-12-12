@@ -13,7 +13,7 @@ Nhóm MANTIS-SHRIMP · vai P1: lead, T1, kế hoạch, vòng 1 lo1+lo2, vòng 2 
 | Một cảnh báo của script mà tôi cho là nhầm | Cờ `L-Z` của luật mẫu ở lo1, lo3, lo4 | Luật mẫu so đáy với tham chiếu README cố định; lo1 Cyclist −1,18 so với −1,56 nhưng so với mặt đất quanh box chỉ +0,21 m (vỉa hè) | Thêm điều kiện so với `ground_z` (ghi ở mục 5 `audit_plan.md`) |
 | Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | T1 `s03f58` `pp_id` 6 (Cyclist) | Tôi giữ vì đáy gần nền trong 2 m, nhưng khối điểm lên tới z = 1,79 m, Day 24 v1 xóa (box đặt lên cây/cột) | Đo chiều cao khối điểm, không chỉ đo đáy |
 
-Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu: _(điền sau T7)_
+Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu: tôi **đổi** cách chấm box. Ở vòng 1–2 tôi coi box có nhiều điểm LiDAR và đáy sát mặt đất là box đúng; khi chấm QC 22 box lo1, lo2 tôi thấy 14 box là box ma (E6) dù vẫn có điểm, ví dụ `lo1 s01f59:p1` có 157 điểm nhưng khối điểm là cột cao 2,39 m, còn `lo2 s04f12:p4` có 866 điểm trên tường công trình. Từ đó tôi đo thêm chiều cao đỉnh khối điểm và luôn xem ảnh camera. Tôi **còn phân vân** về bản sửa `L-XY` lo1: số đo cả lô rõ (lệch 0,384 → 0,121 m, 5 lô kia 0,01–0,05 m), nhưng sau sửa mới có 2 box Cyclist thật được xác nhận (vòng 3 và QC `s03f21:p25` lệch (+0,03; −0,09) m), vì phần lớn box mở ra là box ma. Nếu còn lượt (nhóm dư 5/40), tôi sẽ mở thêm 3 Cyclist lo1 có ≥ 80 điểm.
 
 ## Exit ticket
 

@@ -49,4 +49,15 @@ Luật mẫu `batch_rule_base` so đáy box với tham chiếu README cố đị
 
 ## Kết luận sau phản biện và điều nhóm bỏ sót
 
-_(điền sau T7–T8)_
+**Quyết định giữ nguyên: cả 6 lô Release**, không tạo `verdict_revised.json`. Đến lúc nộp nhóm không nhận được đáp án lỗi thật của từng lô hay vòng phản biện với nhóm khác, nên không có căn cứ mới để đổi. Lý do giữ, theo số liệu:
+
+- **3 lô đã sửa không còn lỗi cả lô.** `batch_report_sau_sua.json` cả 6 lô `L-NONE`. lo6: Car đáy − mặt đất +0,518 → +0,068 m, QC lo6 không còn E2. lo4: Car trong Bảng 4.3 0 % → 64 %, QC lo4 không còn E3. lo1: Cyclist lệch tâm 0,384 → 0,121 m.
+- **Lỗi lặp trong QC là lỗi chung của model, không phải lỗi lô.** E6 `chinh` chiếm 0,22–0,67 mẫu QC ở cả 6 lô; lô cao nhất (lo6 0,67) chỉ gấp 1,14 lần trung vị các lô kia, dưới ngưỡng 2 lần của luật nhóm. Ghi ở `model_defect_report.md`, TK-05, TK-06, TK-07.
+- Mã khác E6 không vượt 30 % mẫu ở lô nào (cao nhất E4 lo6 2/9 = 22 %).
+
+**Điều nhóm bỏ sót (slide 4):**
+
+1. **Tin LiDAR khi chưa xem ảnh.** Vòng 1–2 nhóm đo box bằng số điểm và đáy box; đến QC mới thấy box ma chiếm phần lớn lỗi (33/60 box E6, 31 ở mức `chinh`), nhiều box vẫn có hàng trăm điểm vì đặt lên cột, tường, bụi cây. Script `batch_checks.py` không có luật cho box ma nên không cảnh báo.
+2. **Bằng chứng sau sửa còn mỏng.** Vòng 3 rút ngẫu nhiên nên nhiều box mở ra là box ma, không đo được phép sửa: lo1 mới xác nhận 2 Cyclist thật, lo4 phải chuyển sang đo cả lô (tỉ số box/khối điểm 1,03 → 1,20). Nên rút vòng 3 trong các box có ≥ 80 điểm và khối điểm đúng dáng vật.
+3. **Luật box ma đặt muộn (17:05)**, sau khi đã có QC lo1, lo2, lo5, lo6. Luật nên có trong `audit_plan.md` từ đầu, cùng cách chấm mức E6 `chinh` / `nhe`.
+4. **Ngân sách còn dư 5/40** mà không dùng để mở thêm box xác nhận lo1, lô có bằng chứng sau sửa ít nhất.
