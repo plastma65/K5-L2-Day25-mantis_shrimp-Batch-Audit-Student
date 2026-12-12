@@ -43,8 +43,9 @@ MAX_RANGE = 50.0
 class LotContext:
     """Point clouds and boxes of one lot. Every method takes a box and uses that box's frame."""
 
-    def __init__(self, lot_dir, boxes):
+    def __init__(self, lot_dir, boxes, fixed_dir=None):
         self.lot_dir = Path(lot_dir)
+        self.fixed_dir = Path(fixed_dir) if fixed_dir else None
         self.by_frame = {}
         for box in boxes:
             self.by_frame.setdefault(box["frame"], []).append(box)
@@ -108,23 +109,225 @@ def rule_points(box, ctx):
 
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
+# A class counts only when the lot has at least this many boxes of it (audit_plan.md, "đủ box").
+MIN_BOXES = 8
+# audit_plan.md 5 (thay đổi 03:10): L-Z needs BOTH a shift from REF_BASE and a shift from the ground.
+Z_REF, Z_GROUND = 0.25, 0.30
+# L-SIZE: a side off by more than this share of the other lots, and few boxes inside Table 4.3.
+SIZE_DEV, SIZE_INSIDE = 0.08, 0.3
+# L-XY: measured on Cyclist + Pedestrian, boxes with enough points to trust the point centre.
+XY_CLASSES, XY_MIN_POINTS, XY_LEN, XY_SHARE = ("Cyclist", "Pedestrian"), 20, 0.2, 0.6
+# L-YAW: Cyclist yawed against the nearest Car, needs enough pairs before believing the ratio.
+YAW_PAIRS, YAW_RATIO = 8, 0.45
+
+_PEER_CACHE = {}
+
+
+def lot_stats(boxes, ctx=None):
+    """Per class: how many boxes, median l/w/h and base, share inside Table 4.3.
+
+    With ctx, also the share of Cyclists yawed over 135° against the nearest Car.
+    """
+    stats = {}
+    for cls in SIZES:
+        group = [b for b in boxes if b["label"] == cls]
+        if not group:
+            continue
+        entry = {"n": len(group), "base": statistics.median(base(b) for b in group)}
+        for k in "lwh":
+            entry[f"med_{k}"] = statistics.median(b[k] for b in group)
+        entry["inside"] = sum(all(low <= b[k] <= high for k, (low, high) in zip("lwh", SIZES[cls]))
+                              for b in group) / len(group)
+        if ctx is not None and cls == "Cyclist":
+            diffs = []
+            for b in group:
+                cars = [o for o in ctx.neighbors(b, 8.0) if o["label"] == "Car"]
+                if not cars:
+                    continue
+                near = min(cars, key=lambda o: math.hypot(o["x"] - b["x"], o["y"] - b["y"]))
+                d = abs((b["yaw"] - near["yaw"] + math.pi) % math.tau - math.pi)
+                diffs.append(min(d, math.tau - d))
+            if len(diffs) >= YAW_PAIRS:
+                entry["flip_ratio"] = sum(d > math.radians(135) for d in diffs) / len(diffs)
+        stats[cls] = entry
+    return stats
+
+
+def peer_stats(ctx):
+    """Median over the OTHER lots of the same data dir, so a warning can say "worse than the rest".
+
+    Only prelabel.json is read (no point cloud), and the result is cached per data dir.
+    """
+    root = Path(ctx.lot_dir).parent
+    fixed = ctx.fixed_dir
+    key = (str(root.resolve()), str(fixed.resolve()) if fixed else "")
+    if key not in _PEER_CACHE:
+        cache = {}
+        for lot_dir in sorted(root.glob("lo*")):
+            path = lot_dir / "prelabel.json"
+            if not path.is_file():
+                continue
+            # Compare like with like: after a fix, peers are read from their fixed file too.
+            if fixed and (fixed / f"{lot_dir.name}_fixed.json").is_file():
+                path = fixed / f"{lot_dir.name}_fixed.json"
+            try:
+                boxes = read_lot(path)
+                cache[lot_dir.name] = lot_stats(boxes, LotContext(lot_dir, boxes))
+            except (OSError, ValueError, KeyError):
+                continue
+        _PEER_CACHE[key] = cache
+    mine = Path(ctx.lot_dir).name
+    others = [s for name, s in _PEER_CACHE[key].items() if name != mine]
+    peers = {}
+    for cls in SIZES:
+        rows = [s[cls] for s in others if cls in s and s[cls]["n"] >= MIN_BOXES]
+        if not rows:
+            continue
+        peers[cls] = {k: statistics.median(r[k] for r in rows if k in r)
+                      for k in ("base", "med_l", "med_w", "med_h", "inside", "flip_ratio")
+                      if any(k in r for r in rows)}
+        peers[cls]["lots"] = len(rows)
+    return peers
+
+
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
+    """L-Z: median box base is off both the README reference and the ground under the box."""
+    peers = peer_stats(ctx)
     evidence, flag = {}, False
     for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
-        if len(values) < 5:
+        group = [b for b in lot if b["label"] == cls]
+        if len(group) < MIN_BOXES:
             continue
-        median = round(statistics.median(values), 3)
-        evidence[f"median_base_{cls.lower()}"] = median
-        evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
+        median = statistics.median(base(b) for b in group)
+        grounds = [base(b) - g for b in group if (g := ctx.ground_z(b)) is not None]
+        entry = {"n": len(group), "median_base": round(median, 3), "ref": ref, "dev_ref": round(median - ref, 3)}
+        if grounds:
+            entry["n_ground"] = len(grounds)
+            entry["median_base_minus_ground"] = round(statistics.median(grounds), 3)
+        if cls in peers:
+            entry["peer_median_base"] = round(peers[cls]["base"], 3)
+            entry["peer_lots"] = peers[cls]["lots"]
+        evidence[cls.lower()] = entry
+        if abs(median - ref) > Z_REF and grounds and abs(statistics.median(grounds)) > Z_GROUND:
             flag = True
-            evidence[f"ref_{cls.lower()}"] = ref
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    """L-SIZE: a median side differs from the other lots and few boxes fit Table 4.3."""
+    peers = peer_stats(ctx)
+    evidence, flag = {}, False
+    for cls in ("Car", "Truck", "Pedestrian"):
+        group = [b for b in lot if b["label"] == cls]
+        if len(group) < MIN_BOXES or cls not in peers:
+            continue
+        med = {k: statistics.median(b[k] for b in group) for k in "lwh"}
+        inside = sum(all(low <= b[k] <= high for k, (low, high) in zip("lwh", SIZES[cls])) for b in group) / len(group)
+        dev = {k: (med[k] - peers[cls][f"med_{k}"]) / peers[cls][f"med_{k}"] for k in "lwh"}
+        evidence[cls.lower()] = {
+            "n": len(group), "median_lwh": [round(med[k], 2) for k in "lwh"],
+            "peer_median_lwh": [round(peers[cls][f"med_{k}"], 2) for k in "lwh"],
+            "dev": {k: round(v, 3) for k, v in dev.items()},
+            "inside": round(inside, 2), "peer_inside": round(peers[cls]["inside"], 2),
+            "peer_lots": peers[cls]["lots"]}
+        # audit_plan.md 5 (03:10): Car inside Table 4.3 below 0.3, while the other lots sit at 0.51–0.69.
+        if max(abs(v) for v in dev.values()) > SIZE_DEV and (inside < SIZE_INSIDE
+                                                            or inside < peers[cls]["inside"] - 0.2):
+            flag = True
+    return {"flag": flag, "type": "L-SIZE" if flag else "L-NONE", "evidence": evidence}
+
+
+def xy_vector(boxes, ctx, cls):
+    """Median (box centre - centre of its points) for one class, plus how many boxes point the same way."""
+    vecs = []
+    for b in boxes:
+        if b["label"] != cls:
+            continue
+        pts = ctx.points_in(b)
+        if len(pts) < XY_MIN_POINTS:
+            continue
+        vecs.append((b["x"] - float(np.median(pts[:, 0])), b["y"] - float(np.median(pts[:, 1]))))
+    if len(vecs) < MIN_BOXES:
+        return None
+    mx, my = statistics.median(v[0] for v in vecs), statistics.median(v[1] for v in vecs)
+    same = sum(1 for x, y in vecs if math.hypot(x, y) > 0.1 and x * mx + y * my > 0) / len(vecs)
+    return {"n": len(vecs), "median_vector": [round(mx, 3), round(my, 3)],
+            "length": round(math.hypot(mx, my), 3), "same_direction": round(same, 2)}
+
+
+def peer_xy(ctx, cls):
+    """Same measurement on the other lots, so a bias shared by the whole model is not blamed on one lot."""
+    root = Path(ctx.lot_dir).parent
+    key = ("xy", str(root.resolve()), str(ctx.fixed_dir.resolve()) if ctx.fixed_dir else "", cls)
+    if key not in _PEER_CACHE:
+        lengths, vecs = [], []
+        for lot_dir in sorted(root.glob("lo*")):
+            if lot_dir.name == Path(ctx.lot_dir).name or not (lot_dir / "prelabel.json").is_file():
+                continue
+            path = lot_dir / "prelabel.json"
+            if ctx.fixed_dir and (ctx.fixed_dir / f"{lot_dir.name}_fixed.json").is_file():
+                path = ctx.fixed_dir / f"{lot_dir.name}_fixed.json"
+            try:
+                boxes = read_lot(path)
+                got = xy_vector(boxes, LotContext(lot_dir, boxes), cls)
+            except (OSError, ValueError, KeyError):
+                continue
+            if got:
+                lengths.append(got["length"])
+                vecs.append(got["median_vector"])
+        _PEER_CACHE[key] = (round(statistics.median(lengths), 3) if lengths else None,
+                            [round(statistics.median(v[i] for v in vecs), 3) for i in (0, 1)] if vecs else None,
+                            len(lengths))
+    return _PEER_CACHE[key]
+
+
+def batch_rule_xy(lot, ctx):
+    """L-XY: box centre sits to one side of the LiDAR points inside it, and more than in the other lots."""
+    evidence, flag = {}, False
+    for cls in XY_CLASSES:
+        got = xy_vector(lot, ctx, cls)
+        if not got:
+            continue
+        peer_len, peer_vec, peer_lots = peer_xy(ctx, cls)
+        got.update(peer_length=peer_len, peer_median_vector=peer_vec, peer_lots=peer_lots)
+        evidence[cls.lower()] = got
+        # Over 0.2 m from the points, same side for most boxes, and clearly more than the other lots.
+        # The last condition is a ratio: the model's own point-centre bias is not a lot fault.
+        if (got["length"] > XY_LEN and got["same_direction"] >= XY_SHARE
+                and (peer_len is None or got["length"] > 1.25 * peer_len)):
+            flag = True
+    return {"flag": flag, "type": "L-XY" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_yaw(lot, ctx):
+    """L-YAW: Cyclist yawed more than 135° against the nearest Car, and more than in the other lots.
+
+    A hint only: two-way traffic also gives a high ratio, so confirm at least 2 boxes on camera.
+    """
+    peers = peer_stats(ctx)
+    evidence, flag = {}, False
+    pairs, flipped = [], 0
+    for b in lot:
+        if b["label"] != "Cyclist":
+            continue
+        cars = [o for o in ctx.neighbors(b, 8.0) if o["label"] == "Car"]
+        if not cars:
+            continue
+        near = min(cars, key=lambda o: math.hypot(o["x"] - b["x"], o["y"] - b["y"]))
+        diff = abs((b["yaw"] - near["yaw"] + math.pi) % math.tau - math.pi)
+        diff = min(diff, math.tau - diff)
+        pairs.append(diff)
+        flipped += diff > math.radians(135)
+    if len(pairs) < YAW_PAIRS:
+        return {"flag": False, "type": "L-NONE", "evidence": {"cyclist_car_pairs": len(pairs)}}
+    ratio = flipped / len(pairs)
+    peer = peers.get("Cyclist", {}).get("flip_ratio")
+    evidence["cyclist_car_pairs"] = len(pairs)
+    evidence["median_yaw_diff_deg"] = round(math.degrees(statistics.median(pairs)), 1)
+    evidence["share_over_135_deg"] = round(ratio, 2)
+    evidence["peer_share_over_135_deg"] = peer
+    flag = ratio > YAW_RATIO and (peer is None or ratio > peer + 0.2)
+    return {"flag": flag, "type": "L-YAW" if flag else "L-NONE", "evidence": evidence}
 
 
 def read_lot(path):
@@ -173,26 +376,29 @@ def class_table(name, boxes):
     return rows
 
 
-def run(lots):
+def run(lots, fixed_dir=None):
     box_rules = [(n, f) for n, f in globals().items() if n.startswith("rule_") and callable(f)]
     lot_rules = [(n, f) for n, f in globals().items() if n.startswith("batch_rule_") and callable(f)]
     report, flags, table = [], [], []
     for name, (lot_dir, path) in lots.items():
         boxes = read_lot(path)
-        ctx = LotContext(lot_dir, boxes)
+        ctx = LotContext(lot_dir, boxes, fixed_dir)
         for box in boxes:
             for rule_name, rule in box_rules:
                 flags.extend((name, box["frame"], box["box_id"], box["label"], code, rule_name)
                              for code in rule(box, ctx))
         entries = []
+        evidence = {}
         for rule_name, rule in lot_rules:
             result = rule(boxes, ctx)
             if result.get("type") not in LOT_TYPES or not isinstance(result.get("evidence", {}), dict):
                 raise ValueError(f"{rule_name} trả type ngoài {LOT_TYPES} hoặc evidence không phải dict")
+            evidence[rule_name] = result.get("evidence", {})
             if result.get("flag"):
                 entries.append({"lot": name, "flag": True, "type": result["type"],
                                 "evidence": result.get("evidence", {}), "rule": rule_name})
-        report.extend(entries or [{"lot": name, "flag": False, "type": "L-NONE", "evidence": {}}])
+        # Keep the numbers behind a clean lot too: a verdict of L-NONE is also a claim that needs evidence.
+        report.extend(entries or [{"lot": name, "flag": False, "type": "L-NONE", "evidence": evidence}])
         table.extend(class_table(name, boxes))
     return report, flags, table
 
@@ -205,7 +411,7 @@ def main():
     parser.add_argument("--flags", type=Path, help="ghi cờ từng box ra CSV")
     args = parser.parse_args()
     try:
-        report, flags, table = run(find_lots(args.data, args.fixed))
+        report, flags, table = run(find_lots(args.data, args.fixed), args.fixed)
     except (OSError, ValueError, KeyError) as exc:
         parser.exit(2, f"{exc}\n")
     args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
