@@ -49,10 +49,10 @@
         "scale_h": 1.176,
         "keep_base": true
       },
-      "evidence": "Car 3,54 x 1,49 x 1,27, 0 % trong Bảng 4.3 (n=135; lô khác 4,04 x 1,74 x 1,50, 57 %); soi 3 Car: 2/3 box nhỏ hơn khối điểm 12–15 %; sau scale 1,176 keep-base: 4,16 x 1,75 x 1,50, 64 % trong bảng, cờ E3 49 → 2, batch_report_sau_sua hết L-SIZE",
+      "evidence": "Car 3,54 x 1,49 x 1,27, 0 % trong Bảng 4.3 (n=135; lô khác 4,04 x 1,74 x 1,50, 57 %); soi 3 Car: 2/3 box nhỏ hơn khối điểm 12–15 %; sau scale 1,176 keep-base: 4,16 x 1,75 x 1,50, 64 % trong bảng, cờ E3 49 → 2, batch_report_sau_sua hết L-SIZE; vòng 3 (P5) soi 2 Car khác: lỗi lẻ (E6, E4) không đo được kích thước, đo cả lô box/khối điểm 1,03 → 1,20 nên giữ scale 1,176",
       "verdict": "",
       "root_cause": "quy trình",
-      "opened": 3,
+      "opened": 5,
       "final_file": "lo4_fixed.json"
     },
     "lo5": {
@@ -60,10 +60,10 @@
       "type": "L-NONE",
       "scope": "",
       "fix": {},
-      "evidence": "NHÁP vòng 1: không chỉ số vượt ngưỡng; chờ vòng 2",
+      "evidence": "không chỉ số nào vượt ngưỡng (Car đáy − mặt đất +0,14, 69 % trong Bảng 4.3, lệch tâm 0,01 m); Pedestrian đáy +0,49 nhưng chỉ 10 box (TK-05); vòng 2 soi 3 box + vòng 3 soi 2 Car: cả 5 là box ma lẻ (trên xe ghi, cây, bụi cây), tỉ lệ Car khối điểm thấp lo5 0,09 bằng lô khác 0–0,13 → lỗi chung của model, không phải lỗi lô",
       "verdict": "",
       "root_cause": "",
-      "opened": 0,
+      "opened": 5,
       "final_file": ""
     },
     "lo6": {
