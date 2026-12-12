@@ -8,10 +8,10 @@ Nhóm MANTIS-SHRIMP · vai P3: nhật ký `audit_log.csv`, `fix_log.csv`, sổ n
 | --- | --- | --- | --- |
 | T1 · Frame đo mốc đối chiếu | _(điền)_ | | |
 | Lô của tôi ở vòng 1 (lo4) | Nghi `L-SIZE` trên Car | Car 3,54 × 1,49 × 1,27 m, nhỏ hơn các lô khác 12–15 %; 0 % trong Bảng 4.3 (lô khác 51–69 %); Cyclist bình thường | Vòng 2 (P4) mở 3 Car gần, thử scale 1,176 giữ đáy → P4 xác nhận 2/3, sau sửa 64 % trong bảng, hết L-SIZE |
-| Lô của tôi ở vòng 2 (lo3) | _(điền sau khi mở 3 box)_ | Script: Car 4,02 × 1,74 × 1,50 (lệch ≤ 1 %), đáy − mặt đất +0,049; Cyclist lệch ≤ 2 % | Mở `s03f14:p19`, `s01f33:p3`, `s03f14:p10` |
-| Lô của tôi ở vòng 3 (lo1, lo2) | _(điền sau vòng 3)_ | | |
+| Lô của tôi ở vòng 2 (lo3) | `L-NONE`, không sửa | Script: Car 4,02 × 1,74 × 1,50 (lệch ≤ 1 %), đáy − mặt đất +0,049. Mở 3 box: `s03f14:p19` xe thật nhưng đáy nổi +0,49 m (E2); `s01f33:p3` box trên không, không có người đi xe (E6); `s03f14:p10` OK. Hai lỗi khác kiểu → lỗi lẻ | Vòng 3 lo3 (P4) mở 2 box khác |
+| Lô của tôi ở vòng 3 (lo1, lo2) | lo2: giữ `L-NONE`. lo1: giữ sửa theo bằng chứng vòng 2, vòng 3 chưa xác minh được | lo2: `s02f22:p19`, `s01f44:p10` đáy +0,23 / +0,03 m, OK. lo1: `s05f39:p31` (hàng rào), `s01f59:p25` (gương ô tô), `s05f39:p39` (cây) đều là box ma E6; `s04f15:p3` chưa chốt được vật | Đội model lọc box Cyclist ma ở lo1; khi QC soát thêm Cyclist lo1 |
 | Một cảnh báo của script mà tôi cho là nhầm | Cờ `L-Z` của luật mẫu ở lo3 | Luật mẫu so đáy với mốc README; so với mặt đất quanh box thì lo3 thấp nhất các lô (Car +0,049 m) | Dùng thêm điều kiện `ground_z` (mục 5 `audit_plan.md`) |
-| Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | _(điền)_ | | |
+| Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | lo1 `s05f39:p31` (`pp_id` 983, Cyclist) | Sau sửa, tâm box chỉ lệch tâm điểm 0,10 m nên trên số trông đúng; ảnh cho thấy box nằm trên hàng rào → E6, phải xoá | Số khớp điểm chưa đủ, phải xem ảnh vật trong box |
 
 Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu: _(điền sau T7)_
 

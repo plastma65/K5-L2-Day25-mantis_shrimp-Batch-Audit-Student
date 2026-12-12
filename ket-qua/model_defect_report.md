@@ -4,7 +4,7 @@
 
 ## 1. Tóm tắt
 
-6 lô pre-label 3D (LiDAR), 1 092 box. Ba lô có lỗi cả lô: **lo6 `L-Z`** (mọi class nổi ~0,45 m trên mặt đất), **lo4 `L-SIZE`** (Car co nhỏ đều ~15 %), **lo1 `L-XY`** (Cyclist lệch cùng hướng (+0,22; −0,28) m, dài 0,384 m; P2 mở 3/3 box xác nhận). lo2, lo3, lo5 không có chỉ số vượt ngưỡng trên class đủ box nên giữ `L-NONE` (lo2: P2 mở 3 box, chỉ lỗi lẻ); lo5 có Pedestrian đáy cao +0,49 m nhưng chỉ 10 box nên chỉ ghi phiếu (TK-05). Đã sửa lo6 (`dz −0,45`), lo4 (Car `× 1,176`, giữ đáy) và lo1 (Cyclist `dx −0,22, dy +0,28`); sau sửa `batch_report_sau_sua.json` hết cờ ở cả ba lô. Đã dùng 12/40 lượt mở box (tới 15:20).
+6 lô pre-label 3D (LiDAR), 1 092 box. Ba lô có lỗi cả lô: **lo6 `L-Z`** (mọi class nổi ~0,45 m trên mặt đất), **lo4 `L-SIZE`** (Car co nhỏ đều ~15 %), **lo1 `L-XY`** (Cyclist lệch cùng hướng (+0,22; −0,28) m, dài 0,384 m; P2 mở 3/3 box xác nhận). lo2, lo3, lo5 không có chỉ số vượt ngưỡng trên class đủ box nên giữ `L-NONE` (lo2: P2 mở 3 box, chỉ lỗi lẻ); lo5 có Pedestrian đáy cao +0,49 m nhưng chỉ 10 box nên chỉ ghi phiếu (TK-05). Đã sửa lo6 (`dz −0,45`), lo4 (Car `× 1,176`, giữ đáy) và lo1 (Cyclist `dx −0,22, dy +0,28`); sau sửa `batch_report_sau_sua.json` hết cờ ở cả ba lô. Có box Cyclist ma trên hàng rào, gương ô tô (E6, TK-06: 5 box ở lo1, lo3), là lỗi lẻ, không phải lỗi lô. Đã dùng 28/40 lượt mở box (tới 16:00).
 
 ## 2. Lỗi theo class × khoảng cách × batch
 
@@ -49,7 +49,8 @@ Nhận xét (số đo):
 
 ## 5. Chưa xem
 
-- **lo1:** vòng 3 (2 box Cyclist khác trên bản đã sửa) chưa xong.
+- **lo1 vòng 3:** mở 4 Cyclist khác (2 lượt theo kế hoạch + 2 dự phòng): 3 box ma (E6), 1 box chưa chốt được vật; nên **chưa xác minh được** bản sửa `L-XY` bằng box thật. Bằng chứng giữ sửa hiện là 3 box vòng 2 (P2) và chỉ số script (0,384 → 0,121 m).
+- **Box ma E6:** mới xem 5 box ma, chưa biết tỉ lệ trên từng lô.
 - **Car lệch tâm xy ở mọi lô** (+0,03…+0,63 m, P2 đo ở lo2 `s04f12:p19`): do LiDAR chỉ quét mặt gần của xe, không phải lỗi lô; chưa đo lại bằng cách khác.
 - **Pedestrian** ở lo3, lo4, lo6 (5–7 box) và **Bus** lo2 (4 box): dưới 8 box, không kết luận cả lô, chưa mở box nào.
 - **Truck** lo2 (8 box trong 50 m): không có lô khác để so, chỉ so Bảng 4.3.
