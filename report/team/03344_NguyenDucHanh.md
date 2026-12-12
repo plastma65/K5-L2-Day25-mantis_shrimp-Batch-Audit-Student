@@ -74,13 +74,44 @@ của P4, lo1 nhờ dx/dy của tôi). `python -m labkit --checkpoint script` v�
 
 ## Exit ticket
 
-1. **Lỗi cả lô khác lỗi một box thế nào?** Lỗi cả lô là cùng một kiểu lỗi lặp trên cả class ở một
-   lô, nên phải so được với lô khác và sửa bằng một phép biến đổi. Ví dụ `L-Z` ở lo6: trung vị đáy
-   Car **−1,230 m** so với đáy tham chiếu −1,74 m (lệch **0,51 m**), và trung vị (đáy − mặt đất)
-   **+0,518 m** (n = 117), trong khi 5 lô kia chỉ **+0,049…+0,143 m**. Một box lơ lửng thì chỉ là E2
-   lẻ và ghi phiếu lỗi.
-2. **Sau một phép sửa, bằng chứng nào để giữ hay hoàn tác?** Giữ khi chỉ số phải về trong ngưỡng
-   và 2 box mở lại xác nhận. Ví dụ lo6 sau `dz` −0,45: Car +0,518 → +0,068 m, Cyclist +0,555 →
-   +0,105 m, hết cờ `L-Z`; hoàn tác nếu chỉ số xấu đi.
-3. **Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC?** Chọn **Hold**, ghi `qc_shortfall` trong
-   `diagnosis.json` (ví dụ "Còn 7 box trong bán kính 50 m sau sửa"), giữ Hold đến lúc nộp.
+1. **Lỗi cả lô khác lỗi một box thế nào?** Lỗi cả lô là lệch **lặp trên cả class**, đủ lớn để so với 5
+   lô còn lại, và sửa được bằng **một** phép biến đổi cho mọi box. Lỗi một box chỉ là một vật/hộp sai
+   lẻ, không đổi chẩn đoán lô.
+
+   Ví dụ ở **lo2** (lô tôi mở 3 box): Car dài trung vị **4,39 m** so với 4,02 m của 5 lô kia, tức lệch
+   **+9,1 %**; nhưng tỉ lệ Car trong Bảng 4.3 là **51 %** so với **57 %** của các lô kia và độ lệch chỉ
+   **0,01** so với đáy tham chiếu. Vì lệch **không cùng chiều** (dài hơn nhưng rộng/cao chỉ lệch 5,7 %
+   và 4,3 %) và **không** rõ hơn lô khác, đây **không** phải `L-SIZE` — lo2 giữ `L-NONE`. Cùng chỉ số
+   đó ở lo4 cho Car 3,54 × 1,49 × 1,27, lệch **−12,3 / −14,4 / −14,8 %** cả ba cạnh và **0 %** trong
+   bảng → mới là `L-SIZE`.
+
+   Trong cùng lo2, `s05f28:p10` (Cyclist) cao **1,45 m** nhưng khối điểm chỉ cao **0,72 m**, rộng
+   0,55 m → chỉ là **E3 lẻ** (`nhe`), ghi phiếu lỗi và lo2 vẫn `L-NONE`.
+
+   Người khác kiểm lại được: `batch_report.json` lô lỗi cả lô có `flag=true` kèm `rule` và trường
+   `peer_median_lwh`; box lẻ chỉ có dòng trong `flags.csv`, không có mục nào trong báo cáo lô.
+
+2. **Sau một phép sửa, bằng chứng nào cho bạn giữ hay hoàn tác?** Giữ khi chỉ số **về trong ngưỡng**
+   *và* **box khác** (mở ở vòng 3, `opened=Y`) đo lại cũng đúng; hoàn tác nếu chỉ số xấu đi hoặc box
+   khác vẫn lệch.
+
+   Phép sửa của tôi ở **lo1** (`dx −0,22, dy +0,28` cho 69 Cyclist): trung vị lệch tâm
+   **0,384 m → 0,121 m** (ngưỡng 0,2), hết cờ `L-XY`. Ba nơi đối chiếu: dòng `fix_log.csv` ghi
+   `before`/`after`/`rechecked`; `batch_report_sau_sua.json` phải hết cờ đúng lô đó; và box **khác**
+   box vòng 2 — P3 mở 4 Cyclist trên `lo1_fixed.json` và đo tâm box − tâm điểm:
+   `s05f39:p31` (+0,06; −0,08), `s01f59:p25` (+0,24; −0,16), `s05f39:p39` (+0,02; −0,07),
+   `s04f15:p3` (−0,17; −0,07) m, đều về quanh 0 chứ không còn 0,3–0,5 m như trước sửa.
+
+   Đổi lại: tôi xác minh phép sửa `dz −0,45` của P1 ở lo6 bằng 2 Car khác box vòng 2 —
+   `s05f41:p1` đáy − mặt đất **+0,18 m** và `s04f47:p8` **+0,15 m**, khớp khối điểm 4,01 và 4,17 m;
+   nếu hai box này vẫn lơ lửng thì phải hoàn tác `dz`.
+
+3. **Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC?** Chọn **Hold** và giữ đến lúc nộp — thiếu mẫu thì
+   không được tự nâng lên Release. Ghi ba nơi: `"qc_shortfall"` (số box thực tế + lý do, ví dụ
+   `"Còn 7 box trong bán kính 50 m sau sửa"`) và `"root_cause"` trong `diagnosis.json` của lô đó; số
+   box và lý do trong `decision.md`.
+
+   Tôi đã đọc luồng này trong `labkit`: `qc_sample.py draw` **lấy hết** box của lô thiếu và bù từ lô
+   khác cho đủ 60 (in cảnh báo ra stderr), còn `--checkpoint lock` chỉ **in cảnh báo** giữ Hold chứ
+   không báo lỗi — nên nếu không ghi `qc_shortfall` thì Hold thành im lặng và dễ bị bỏ qua.
+
