@@ -15,14 +15,14 @@ Số đo vòng 1 lấy từ `batch_checks.py` (luật đã chỉnh, xem mục 5 
 
 | Lô | Chẩn đoán ban đầu (vòng 1) | Số liệu chính | Phép sửa giữ lại | Kết quả QC | Quyết định |
 |---|---|---|---|---|---|
-| lo1 | `L-XY` (Cyclist) | Cyclist: tâm box − tâm điểm (+0,22; −0,28) m, dài 0,38 m, 76 % cùng hướng (n = 58; lô khác 0,01–0,05); 3/3 box mở cùng hướng | Cyclist `dx −0,22, dy +0,28` (69 box): lệch 0,384 → 0,121 m, hết cờ lô | | |
-| lo2 | `L-NONE` | đáy − mặt đất +0,08; Car dài 4,39 (+9 %) nhưng Cyclist cao 1,48 (−15 %), lệch không cùng chiều; 3 box mở chỉ lỗi lẻ (E3, E7) | không sửa | | |
-| lo3 | `L-NONE` | đáy − mặt đất +0,05; Car trong Bảng 4.3 0,61; Cyclist ngược 0,41 (dưới ngưỡng, chưa kiểm camera); vòng 3 mở 2 box: lỗi lẻ E6, E7 | không sửa | | |
-| lo4 | `L-SIZE` (Car) | Car 3,54 × 1,49 × 1,27, **0 %** trong Bảng 4.3 (lô khác 0,51–0,69); 2/3 Car mở: box nhỏ hơn khối điểm 12–15 % | Car `scale 1,176` (l, w, h) + `keep-base` (135 box): 4,16 × 1,75 × 1,50, 64 % trong bảng, E3 49 → 2 cờ, hết cờ lô | | |
-| lo5 | chưa có tín hiệu | đáy − mặt đất +0,14; Pedestrian +0,49 nhưng chỉ 10 box | _(vòng 2)_ | | |
-| lo6 | `L-Z` | đáy − mặt đất Car +0,52, Cyclist +0,56 (lô khác +0,03…+0,21); 3/3 box mở xác nhận; vòng 3: 2 Car khác đứng đúng mặt đất (+0,18, +0,15) | `dz −0,45` mọi class (192 box): Car +0,068, Cyclist +0,105, E2 135 → 73 cờ | | |
+| lo1 | `L-XY` (Cyclist) | Cyclist: tâm box − tâm điểm (+0,22; −0,28) m, dài 0,38 m, 76 % cùng hướng (n = 58; lô khác 0,01–0,05); 3/3 box mở cùng hướng | Cyclist `dx −0,22, dy +0,28` (69 box): lệch 0,384 → 0,121 m, hết cờ lô | 7/11 lỗi chính, đều E6 (0,64) | **Release** |
+| lo2 | `L-NONE` | đáy − mặt đất +0,08; Car dài 4,39 (+9 %) nhưng Cyclist cao 1,48 (−15 %), lệch không cùng chiều; 3 box mở chỉ lỗi lẻ (E3, E7) | không sửa | 10/11: E6 7, E4 2, E2 1 (E6 0,64) | **Release** |
+| lo3 | `L-NONE` | đáy − mặt đất +0,05; Car trong Bảng 4.3 0,61; Cyclist ngược 0,41 (dưới ngưỡng, chưa kiểm camera); vòng 3 mở 2 box: lỗi lẻ E6, E7 | không sửa | 3/9: E6 2, E2 1 (E6 0,22) | **Release** |
+| lo4 | `L-SIZE` (Car) | Car 3,54 × 1,49 × 1,27, **0 %** trong Bảng 4.3 (lô khác 0,51–0,69); 2/3 Car mở: box nhỏ hơn khối điểm 12–15 % | Car `scale 1,176` (l, w, h) + `keep-base` (135 box): 4,16 × 1,75 × 1,50, 64 % trong bảng, E3 49 → 2 cờ, hết cờ lô | 9/12: E6 7, E2 1, E7 1; không còn E3 (E6 0,58) | **Release** |
+| lo5 | `L-NONE` | đáy − mặt đất +0,14; Pedestrian +0,49 nhưng chỉ 10 box | không sửa (vòng 2–3 mở 5 box: đều box ma lẻ) | 2/8: E6 2 (E6 0,25) | **Release** |
+| lo6 | `L-Z` | đáy − mặt đất Car +0,52, Cyclist +0,56 (lô khác +0,03…+0,21); 3/3 box mở xác nhận; vòng 3: 2 Car khác đứng đúng mặt đất (+0,18, +0,15) | `dz −0,45` mọi class (192 box): Car +0,068, Cyclist +0,105, E2 135 → 73 cờ | 8/9: E6 6, E4 2; không còn E2 (E6 0,67) | **Release** |
 
-## Nguyên nhân gốc (P1, nháp trước QC)
+## Nguyên nhân gốc (P1)
 
 Theo luật ở mục 4 `audit_plan.md`: lệch đều theo z / kích thước trên **một** lô → `quy trình` (khâu xuất, đổi đơn vị); lệch xy cùng hướng → `cảm biến` (calib); cùng lỗi ở mọi lô → `model`.
 
@@ -31,13 +31,13 @@ Theo luật ở mục 4 `audit_plan.md`: lệch đều theo z / kích thước t
 | lo6 | `L-Z` | `quy trình` | Mọi class cùng nâng ~0,45–0,55 m chỉ ở lo6; 5 lô khác cùng model đặt đáy đúng → không phải model, là gốc z sai ở khâu xuất lô này |
 | lo4 | `L-SIZE` | `quy trình` | Chỉ Car co đúng một hệ số ~0,85 (dài −12 %, rộng −14 %, cao −15 %); Cyclist, Pedestrian lo4 và Car 5 lô khác bình thường → phép co giãn áp nhầm khi xuất |
 | lo1 | `L-XY` | `cảm biến` | Box lệch cùng một vectơ ~(+0,22; −0,28) m so với khối điểm ở 76 % Cyclist (3/3 box mở xác nhận); 5 lô khác 0,01–0,05 m → lệch calib/đổi trục LiDAR của lô này |
-| lo2, lo3, lo5 | `L-NONE` | – | Chỉ ghi nếu QC dẫn tới Hold |
+| lo2, lo3, lo5 | `L-NONE` | – | Cả 6 lô Release nên không cần `root_cause` bắt buộc; lỗi chung của model (box ma E6, box trên xe ghi, Cyclist ngược) ghi ở `model_defect_report.md`, TK-05/06/07 |
 
 Lỗi chung của model (ghi vào `model_defect_report.md`, không phải lỗi lô): Cyclist quay ngược so với Car gần nhất 0,13–0,41 ở mọi lô; E2 đáy lệch > 0,3 m ở cả 6 lô (vỉa hè, nền dốc); Pedestrian dài > 0,9 m ở nhiều lô.
 
 ## Ngân sách
 
-_(cập nhật từ `python scripts/audit_report.py ket-qua/audit_log.csv` trước khi khóa)_ · đến 16:20 ngày 12/12: 28/40 lượt (lo1 7, lo2 5, lo3 8, lo4 3, lo6 5; lo5 chưa mở). Báo cáo sau sửa: **cả 6 lô `L-NONE`**.
+Theo `python scripts/audit_report.py ket-qua/audit_log.csv` lúc khóa (19:30 ngày 12/12): **35/40 lượt** (lo1 7, lo2 5, lo3 8, lo4 5, lo5 5, lo6 5), còn dư 5. Báo cáo sau sửa: **cả 6 lô `L-NONE`**.
 
 ## Luật quyết định (P1)
 
